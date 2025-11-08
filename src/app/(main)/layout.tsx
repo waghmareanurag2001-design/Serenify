@@ -48,6 +48,8 @@ function AppSidebar() {
         <Link href="/dashboard" className="flex items-center gap-2">
            <svg
               xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -56,9 +58,15 @@ function AppSidebar() {
               strokeLinejoin="round"
               className="h-6 w-6 text-primary"
             >
-              <path d="M12 22c-3-3-4-4-4-8 0-4.4 3.6-8 8-8s8 3.6 8 8c0 4-1 5-4 8" />
-              <path d="M12 22c3-3 4-4 4-8 0-4.4-3.6-8-8-8s-8 3.6-8 8c0 4 1 5 4 8" />
-              <path d="M2 14c5.5-3.5 14.5-3.5 20 0" />
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M12 2v2"></path>
+              <path d="m4.93 4.93 1.41 1.41"></path>
+              <path d="M2 12h2"></path>
+              <path d="m4.93 19.07 1.41-1.41"></path>
+              <path d="M12 20v2"></path>
+              <path d="m19.07 19.07-1.41-1.41"></path>
+              <path d="M22 12h-2"></path>
+              <path d="m19.07 4.93-1.41 1.41"></path>
             </svg>
           <span className="font-headline text-2xl font-semibold text-foreground">Serenify</span>
         </Link>
@@ -93,6 +101,8 @@ function MobileHeader() {
          <Link href="/dashboard" className="flex items-center gap-2">
            <svg
               xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -101,9 +111,15 @@ function MobileHeader() {
               strokeLinejoin="round"
               className="h-6 w-6 text-primary"
             >
-              <path d="M12 22c-3-3-4-4-4-8 0-4.4 3.6-8 8-8s8 3.6 8 8c0 4-1 5-4 8" />
-              <path d="M12 22c3-3 4-4 4-8 0-4.4-3.6-8-8-8s-8 3.6-8 8c0 4 1 5 4 8" />
-              <path d="M2 14c5.5-3.5 14.5-3.5 20 0" />
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M12 2v2"></path>
+              <path d="m4.93 4.93 1.41 1.41"></path>
+              <path d="M2 12h2"></path>
+              <path d="m4.93 19.07 1.41-1.41"></path>
+              <path d="M12 20v2"></path>
+              <path d="m19.07 19.07-1.41-1.41"></path>
+              <path d="M22 12h-2"></path>
+              <path d="m19.07 4.93-1.41 1.41"></path>
             </svg>
           <span className="font-headline text-xl font-semibold text-foreground">Serenify</span>
         </Link>
