@@ -17,7 +17,7 @@ const meditationVideos = [
   {
     title: "Guided Meditation for Anxiety & Stress",
     description: "Let go of worries and release tension with this calming 20-minute session.",
-    videoId: "O-6f5-W4GlM",
+    videoId: "inpok4MKVLM",
   },
   {
     title: "Morning Meditation for a Positive Day",
@@ -28,6 +28,26 @@ const meditationVideos = [
     title: "Deep Sleep Guided Meditation",
     description: "Drift into a peaceful and restorative sleep with this gentle guided session.",
     videoId: "1Y2c1z81Egw",
+  },
+  {
+    title: "5-Minute Meditation You Can Do Anywhere",
+    description: "A quick and effective meditation to recenter yourself during a busy day.",
+    videoId: "inpok4MKVLM",
+  },
+  {
+    title: "Gratitude Meditation",
+    description: "Cultivate a sense of gratitude and appreciation with this heartfelt guided meditation.",
+    videoId: "21j_OC9-Q84",
+  },
+  {
+    title: "Meditation for Focus and Concentration",
+    description: "Enhance your mental clarity and focus with this guided session.",
+    videoId: "Z_T83y4g1pI",
+  },
+  {
+    title: "Mindful Walking Meditation",
+    description: "Connect with your body and surroundings with this guided walking meditation.",
+    videoId: "Qd_a_f2h7_E",
   },
 ];
 
