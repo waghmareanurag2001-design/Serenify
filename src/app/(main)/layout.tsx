@@ -70,8 +70,9 @@ function AppSidebar() {
         <SidebarMenu>
           {menuItems.map((item) => (
             <SidebarMenuItem key={item.label}>
-              <Link href={item.href} passHref legacyBehavior>
+              <Link href={item.href} passHref>
                 <SidebarMenuButton
+                  as="div"
                   isActive={pathname === item.href}
                   tooltip={item.label}
                   onClick={handleLinkClick}
