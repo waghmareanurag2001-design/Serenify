@@ -62,11 +62,11 @@ function AppSidebar() {
               strokeLinejoin="round"
               className="h-8 w-8 text-primary"
             >
-              <path d="M14.2 19.3c-1.2 1.2-3 2-4.2 2-3.3 0-6-2.7-6-6 0-1.2.8-3 2-4.2" />
-              <path d="M9.8 4.7c1.2-1.2 3-2 4.2-2 3.3 0 6 2.7 6 6 0 1.2-.8 3-2 4.2" />
-              <path d="m12 12-4.2-4.2" />
+              <path d="M14.5 17.5c-1.5 1.5-3.5 2.5-5.5 2.5-4.14 0-7.5-3.36-7.5-7.5 0-1.5 1-3.5 2.5-5.5" />
+              <path d="M9.5 6.5c1.5-1.5 3.5-2.5 5.5-2.5 4.14 0 7.5 3.36 7.5 7.5 0 1.5-1 3.5-2.5 5.5" />
+              <path d="M12 12 6.5 6.5" />
               <path d="M12 12h.01" />
-              <path d="m12 12 4.2 4.2" />
+              <path d="M12 12 17.5 17.5" />
             </svg>
           <span className="font-headline text-2xl font-semibold text-foreground">Serenify</span>
         </Link>
@@ -75,17 +75,17 @@ function AppSidebar() {
         <SidebarMenu>
           {menuItems.map((item) => (
             <SidebarMenuItem key={item.label}>
-              <Link href={item.href} passHref>
-                <SidebarMenuButton
-                  as="div"
-                  isActive={pathname === item.href}
-                  tooltip={item.label}
-                  onClick={handleLinkClick}
-                >
+              <SidebarMenuButton
+                asChild
+                isActive={pathname === item.href}
+                tooltip={item.label}
+                onClick={handleLinkClick}
+              >
+                <Link href={item.href}>
                   <item.icon />
                   <span>{item.label}</span>
-                </SidebarMenuButton>
-              </Link>
+                </Link>
+              </SidebarMenuButton>
             </SidebarMenuItem>
           ))}
         </SidebarMenu>
@@ -111,11 +111,11 @@ function MobileHeader() {
               strokeLinejoin="round"
               className="h-8 w-8 text-primary"
             >
-              <path d="M14.2 19.3c-1.2 1.2-3 2-4.2 2-3.3 0-6-2.7-6-6 0-1.2.8-3 2-4.2" />
-              <path d="M9.8 4.7c1.2-1.2 3-2 4.2-2 3.3 0 6 2.7 6 6 0 1.2-.8 3-2 4.2" />
-              <path d="m12 12-4.2-4.2" />
+              <path d="M14.5 17.5c-1.5 1.5-3.5 2.5-5.5 2.5-4.14 0-7.5-3.36-7.5-7.5 0-1.5 1-3.5 2.5-5.5" />
+              <path d="M9.5 6.5c1.5-1.5 3.5-2.5 5.5-2.5 4.14 0 7.5 3.36 7.5 7.5 0 1.5-1 3.5-2.5 5.5" />
+              <path d="M12 12 6.5 6.5" />
               <path d="M12 12h.01" />
-              <path d="m12 12 4.2 4.2" />
+              <path d="M12 12 17.5 17.5" />
             </svg>
           <span className="font-headline text-xl font-semibold text-foreground">Serenify</span>
         </Link>

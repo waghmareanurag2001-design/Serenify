@@ -159,12 +159,11 @@ export default function SignupPage() {
                 strokeLinejoin="round"
                 className="w-12 h-12 text-primary"
               >
-                <path d="M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" />
-                <path d="M12 21A9 9 0 1 0 3 8.3" />
-                <path d="M12 22a9 9 0 0 0 9-9" />
-                <path d="M12 3a9 9 0 0 0-9 9" />
-                <path d="m3 8.3 2.5 2.6" />
-                <path d="M5.54 11 3 8.3C4.51 4.31 7.92 2 12 2a9.96 9.96 0 0 1 6.33 2.24" />
+                <path d="M14.5 17.5c-1.5 1.5-3.5 2.5-5.5 2.5-4.14 0-7.5-3.36-7.5-7.5 0-1.5 1-3.5 2.5-5.5" />
+                <path d="M9.5 6.5c1.5-1.5 3.5-2.5 5.5-2.5 4.14 0 7.5 3.36 7.5 7.5 0 1.5-1 3.5-2.5 5.5" />
+                <path d="M12 12 6.5 6.5" />
+                <path d="M12 12h.01" />
+                <path d="M12 12 17.5 17.5" />
               </svg>
           </div>
           <CardTitle className="font-headline text-3xl">
