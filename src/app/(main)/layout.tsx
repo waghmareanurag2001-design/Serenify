@@ -21,10 +21,7 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 import { Button } from "@/components/ui/button";
-import { usePathname, useRouter } from "next/navigation";
-import { useUser } from "@/firebase";
-import { useEffect } from "react";
-import { Loader2 } from "lucide-react";
+import { usePathname } from "next/navigation";
 
 
 const menuItems = [
@@ -51,22 +48,25 @@ function AppSidebar() {
       <SidebarHeader className="p-4">
         <Link href="/dashboard" className="flex items-center gap-2">
             <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="h-8 w-8 text-primary"
-            >
-              <path d="M14.5 17.5c-1.5 1.5-3.5 2.5-5.5 2.5-4.14 0-7.5-3.36-7.5-7.5 0-1.5 1-3.5 2.5-5.5" />
-              <path d="M9.5 6.5c1.5-1.5 3.5-2.5 5.5-2.5 4.14 0 7.5 3.36 7.5 7.5 0 1.5-1 3.5-2.5 5.5" />
-              <path d="M12 12 6.5 6.5" />
-              <path d="M12 12h.01" />
-              <path d="M12 12 17.5 17.5" />
+                xmlns="http://www.w3.org/2000/svg"
+                width="48"
+                height="48"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="w-8 h-8 text-primary"
+              >
+                <path d="M14.2 19c-1.5-1.5-2-3-2.2-4.5" />
+                <path d="M9.8 5c1.5 1.5 2 3 2.2 4.5" />
+                <path d="M12 12a3 3 0 1 1-3 3" />
+                <path d="M12 12a3 3 0 1 0 3-3" />
+                <path d="M14.2 5c-1.5 1.5-2 3-2.2 4.5" />
+                <path d="M9.8 19c1.5-1.5 2-3 2.2-4.5" />
+                <path d="M7.5 9.8C6 9.8 5 10.3 5 12a3 3 0 0 0 3 3c1.5 0 2.5-.5 3.5-1.5" />
+                <path d="M16.5 14.2c1.5 0 2.5-.5 2.5-2.2a3 3 0 0 0-3-3c-1.5 0-2.5.5-3.5 1.5" />
             </svg>
           <span className="font-headline text-2xl font-semibold text-foreground">Serenify</span>
         </Link>
@@ -75,7 +75,7 @@ function AppSidebar() {
         <SidebarMenu>
           {menuItems.map((item) => (
             <SidebarMenuItem key={item.label}>
-              <SidebarMenuButton
+               <SidebarMenuButton
                 asChild
                 isActive={pathname === item.href}
                 tooltip={item.label}
@@ -100,22 +100,25 @@ function MobileHeader() {
       <header className="md:hidden flex items-center justify-between p-4 border-b">
          <Link href="/dashboard" className="flex items-center gap-2">
             <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="h-8 w-8 text-primary"
-            >
-              <path d="M14.5 17.5c-1.5 1.5-3.5 2.5-5.5 2.5-4.14 0-7.5-3.36-7.5-7.5 0-1.5 1-3.5 2.5-5.5" />
-              <path d="M9.5 6.5c1.5-1.5 3.5-2.5 5.5-2.5 4.14 0 7.5 3.36 7.5 7.5 0 1.5-1 3.5-2.5 5.5" />
-              <path d="M12 12 6.5 6.5" />
-              <path d="M12 12h.01" />
-              <path d="M12 12 17.5 17.5" />
+                xmlns="http://www.w3.org/2000/svg"
+                width="48"
+                height="48"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="w-8 h-8 text-primary"
+              >
+                <path d="M14.2 19c-1.5-1.5-2-3-2.2-4.5" />
+                <path d="M9.8 5c1.5 1.5 2 3 2.2 4.5" />
+                <path d="M12 12a3 3 0 1 1-3 3" />
+                <path d="M12 12a3 3 0 1 0 3-3" />
+                <path d="M14.2 5c-1.5 1.5-2 3-2.2 4.5" />
+                <path d="M9.8 19c1.5-1.5 2-3 2.2-4.5" />
+                <path d="M7.5 9.8C6 9.8 5 10.3 5 12a3 3 0 0 0 3 3c1.5 0 2.5-.5 3.5-1.5" />
+                <path d="M16.5 14.2c1.5 0 2.5-.5 2.5-2.2a3 3 0 0 0-3-3c-1.5 0-2.5.5-3.5 1.5" />
             </svg>
           <span className="font-headline text-xl font-semibold text-foreground">Serenify</span>
         </Link>
@@ -127,28 +130,6 @@ function MobileHeader() {
   }
 
 export default function MainLayout({ children }: { children: React.ReactNode }) {
-  const { user, isUserLoading } = useUser();
-  const router = useRouter();
-
-  useEffect(() => {
-    if (!isUserLoading && !user) {
-      router.push("/login");
-    }
-  }, [user, isUserLoading, router]);
-
-  if (isUserLoading) {
-    return (
-      <div className="flex h-screen w-full flex-col items-center justify-center">
-        <Loader2 className="h-12 w-12 animate-spin text-primary" />
-        <p className="mt-4 text-lg text-muted-foreground">Loading...</p>
-      </div>
-    );
-  }
-
-  if (!user) {
-    return null; // or a redirect component
-  }
-
   return (
     <SidebarProvider>
       <div className="flex min-h-screen">
