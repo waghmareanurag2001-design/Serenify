@@ -19,6 +19,10 @@
           "type": "string",
           "description": "The user's full name."
         },
+        "age": {
+          "type": "number",
+          "description": "The user's age."
+        },
         "createdAt": {
           "type": "string",
           "description": "Timestamp indicating when the user profile was created.",
@@ -36,7 +40,6 @@
       },
       "required": [
         "id",
-        "phoneNumber",
         "name",
         "createdAt"
       ]

@@ -8,13 +8,29 @@ import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { User, Bell, Shield, LogIn } from "lucide-react";
 import { useAuth, useUser } from "@/firebase";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 
+
+const profileFormSchema = z.object({
+  name: z.string().min(2, { message: "Name must be at least 2 characters." }).max(50, { message: "Name is too long." }),
+  age: z.coerce.number().int().min(13, { message: "You must be at least 13 years old." }).max(120, { message: "Please enter a valid age." }),
+});
 
 export default function ProfilePage() {
   const { user } = useUser();
   
+  const form = useForm<z.infer<typeof profileFormSchema>>({
+    resolver: zodResolver(profileFormSchema),
+    defaultValues: {
+      name: user?.displayName || "",
+      age: undefined,
+    },
+  });
+
   const getInitials = (name: string | null | undefined) => {
     if (!name) {
        if (user?.isAnonymous) return "A";
@@ -27,6 +43,10 @@ export default function ProfilePage() {
     return name.substring(0, 2);
   }
 
+  function onSubmit(values: z.infer<typeof profileFormSchema>) {
+    console.log(values);
+    // Here you would typically save the data to your backend (e.g., Firestore)
+  }
 
   return (
     <main className="p-4 sm:p-6 md:p-8">
@@ -45,21 +65,52 @@ export default function ProfilePage() {
             <CardHeader>
               <CardTitle className="font-headline flex items-center gap-2"><User /> Personal Information</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-6">
-              <div className="flex items-center gap-6">
+            <CardContent>
+              <div className="flex items-center gap-6 mb-6">
                 <Avatar className="w-20 h-20">
                   <AvatarImage src={user?.photoURL ?? `https://picsum.photos/seed/placeholder-user/200`} alt="User avatar" />
                   <AvatarFallback>{getInitials(user?.displayName)}</AvatarFallback>
                 </Avatar>
-                <div>
+                 <div>
                     <p className="text-sm text-muted-foreground">You are currently signed in as an anonymous user.</p>
                      <Button asChild variant="link" className="p-0 h-auto">
-                        <Link href="/login">
+                        <Link href="#">
                             Sign in to save your progress
                         </Link>
                      </Button>
                 </div>
               </div>
+              <Form {...form}>
+                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                  <FormField
+                    control={form.control}
+                    name="name"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Name</FormLabel>
+                        <FormControl>
+                          <Input placeholder="Your Name" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="age"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Age</FormLabel>
+                        <FormControl>
+                          <Input type="number" placeholder="Your Age" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <Button type="submit">Save Changes</Button>
+                </form>
+              </Form>
             </CardContent>
           </Card>
 
@@ -90,7 +141,7 @@ export default function ProfilePage() {
             </CardHeader>
             <CardContent className="space-y-4">
                 <Button asChild className="w-full justify-start gap-2">
-                    <Link href="/login">
+                    <Link href="#">
                         <LogIn className="w-4 h-4" /> Sign In or Create Account
                     </Link>
                 </Button>
