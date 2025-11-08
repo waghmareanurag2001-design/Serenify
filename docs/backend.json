@@ -19,9 +19,10 @@
           "type": "string",
           "description": "The user's full name."
         },
-        "age": {
-          "type": "number",
-          "description": "The user's age."
+        "birthday": {
+          "type": "string",
+          "description": "The user's birthday.",
+          "format": "date"
         },
         "createdAt": {
           "type": "string",
