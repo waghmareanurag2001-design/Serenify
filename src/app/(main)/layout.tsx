@@ -50,47 +50,20 @@ function AppSidebar() {
     <Sidebar>
       <SidebarHeader className="p-4">
         <Link href="/dashboard" className="flex items-center gap-2">
-            <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="48"
-                height="48"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="w-8 h-8 text-primary"
-              >
-              <path d="M14.5 17.5C14.5 17.5 14.5 17.5 14.5 17.5C14.5 17.5 14.5 17.5 14.5 17.5C14.5 17.5 14.5 17.5 14.5 17.5" />
-              <path d="M16 11.5C16 11.5 16 11.5 16 11.5C16 11.5 16 11.5 16 11.5" />
-              <path d="M15.5 16C15.5 16 15.5 16 15.5 16C15.5 16 15.5 16 15.5 16" />
-              <path d="M12.5 15.5C12.5 15.5 12.5 15.5 12.5 15.5C12.5 15.5 12.5 15.5 12.5 15.5" />
-              <path d="M12 11.5C12 11.5 12 11.5 12 11.5C12 11.5 12 11.5 12 11.5" />
-              <path d="M11 15C11 15 11 15 11 15C11 15 11 15 11 15" />
-              <path d="M9.5 17.5C9.5 17.5 9.5 17.5 9.5 17.5C9.5 17.5 9.5 17.5 9.5 17.5" />
-              <path d="M9.5 16.5C9.5 16.5 9.5 16.5 9.5 16.5C9.5 16.5 9.5 16.5 9.5 16.5" />
-              <path d="M18.5 11C18.5 11 18.5 11 18.5 11C18.5 11 18.5 11 18.5 11" />
-              <path d="M17 10C17 10 17 10 17 10C17 10 17 10 17 10" />
-              <path d="M7 10C7 10 7 10 7 10C7 10 7 10 7 10" />
-              <path d="M5.5 11C5.5 11 5.5 11 5.5 11C5.5 11 5.5 11 5.5 11" />
-              <path d="M8.5 16.5C8.5 16.5 8.5 16.5 8.5 16.5C8.5 16.5 8.5 16.5 8.5 16.5" />
-              <path d="M12 21C12 21 12 21 12 21" />
-              <path d="M12 12C12 12 12 12 12 12C12 12 12 12 12 12" />
-              <path d="M12 3C12 3 12 3 12 3" />
-              <path d="M21 12C21 12 21 12 21 12" />
-              <path d="M3 12C3 12 3 12 3 12" />
-              <path d="M12 21C12 21 12 21 12 21" />
-              <path d="M12 12C12 12 12 12 12 12C12 12 12 12 12 12" />
-              <path d="M12 3C12 3 12 3 12 3" />
-              <path d="M21 12C21 12 21 12 21 12" />
-              <path d="M3 12C3 12 3 12 3 12" />
-              <path d="M12 21C12 21 12 21 12 21" />
-              <path d="M12 12C12 12 12 12 12 12C12 12 12 12 12 12" />
-              <path d="M12 3C12 3 12 3 12 3" />
-              <path d="M21 12C21 12 21 12 21 12" />
-              <path d="M3 12C3 12 3 12 3 12" />
-            </svg>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="w-8 h-8 text-primary"
+          >
+            <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z" />
+            <path d="M12 18a6 6 0 1 1 6-6 6 6 0 0 1-6 6z" />
+            <path d="M12 14a2 2 0 1 1 2-2 2 2 0 0 1-2 2z" />
+          </svg>
           <span className="font-headline text-2xl font-semibold text-foreground">Serenify</span>
         </Link>
       </SidebarHeader>
@@ -122,47 +95,20 @@ function MobileHeader() {
     return (
       <header className="md:hidden flex items-center justify-between p-4 border-b">
          <Link href="/dashboard" className="flex items-center gap-2">
-            <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="48"
-                height="48"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="w-8 h-8 text-primary"
-              >
-              <path d="M14.5 17.5C14.5 17.5 14.5 17.5 14.5 17.5C14.5 17.5 14.5 17.5 14.5 17.5C14.5 17.5 14.5 17.5 14.5 17.5" />
-              <path d="M16 11.5C16 11.5 16 11.5 16 11.5C16 11.5 16 11.5 16 11.5" />
-              <path d="M15.5 16C15.5 16 15.5 16 15.5 16C15.5 16 15.5 16 15.5 16" />
-              <path d="M12.5 15.5C12.5 15.5 12.5 15.5 12.5 15.5C12.5 15.5 12.5 15.5 12.5 15.5" />
-              <path d="M12 11.5C12 11.5 12 11.5 12 11.5C12 11.5 12 11.5 12 11.5" />
-              <path d="M11 15C11 15 11 15 11 15C11 15 11 15 11 15" />
-              <path d="M9.5 17.5C9.5 17.5 9.5 17.5 9.5 17.5C9.5 17.5 9.5 17.5 9.5 175" />
-              <path d="M9.5 16.5C9.5 16.5 9.5 16.5 9.5 16.5C9.5 16.5 9.5 16.5 9.5 16.5" />
-              <path d="M18.5 11C18.5 11 18.5 11 18.5 11C18.5 11 18.5 11 18.5 11" />
-              <path d="M17 10C17 10 17 10 17 10C17 10 17 10 17 10" />
-              <path d="M7 10C7 10 7 10 7 10C7 10 7 10 7 10" />
-              <path d="M5.5 11C5.5 11 5.5 11 5.5 11C5.5 11 5.5 11 5.5 11" />
-              <path d="M8.5 16.5C8.5 16.5 8.5 16.5 8.5 16.5C8.5 16.5 8.5 16.5 8.5 16.5" />
-              <path d="M12 21C12 21 12 21 12 21" />
-              <path d="M12 12C12 12 12 12 12 12C12 12 12 12 12 12" />
-              <path d="M12 3C12 3 12 3 12 3" />
-              <path d="M21 12C21 12 21 12 21 12" />
-              <path d="M3 12C3 12 3 12 3 12" />
-              <path d="M12 21C12 21 12 21 12 21" />
-              <path d="M12 12C12 12 12 12 12 12C12 12 12 12 12 12" />
-              <path d="M12 3C12 3 12 3 12 3" />
-              <path d="M21 12C21 12 21 12 21 12" />
-              <path d="M3 12C3 12 3 12 3 12" />
-              <path d="M12 21C12 21 12 21 12 21" />
-              <path d="M12 12C12 12 12 12 12 12C12 12 12 12 12 12" />
-              <path d="M12 3C12 3 12 3 12 3" />
-              <path d="M21 12C21 12 21 12 21 12" />
-              <path d="M3 12C3 12 3 12 3 12" />
-            </svg>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="w-8 h-8 text-primary"
+          >
+            <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z" />
+            <path d="M12 18a6 6 0 1 1 6-6 6 6 0 0 1-6 6z" />
+            <path d="M12 14a2 2 0 1 1 2-2 2 2 0 0 1-2 2z" />
+          </svg>
           <span className="font-headline text-xl font-semibold text-foreground">Serenify</span>
         </Link>
         <Button variant="ghost" size="icon" onClick={toggleSidebar}>
