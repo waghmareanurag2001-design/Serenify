@@ -14,19 +14,9 @@ const meditationVideos = [
     videoId: "inpok4MKVLM",
   },
   {
-    title: "Deep Sleep Guided Meditation",
-    description: "Drift into a peaceful and restorative sleep with this gentle guided session.",
-    videoId: "1Y2c1z81Egw",
-  },
-  {
     title: "5-Minute Meditation You Can Do Anywhere",
     description: "A quick and effective meditation to recenter yourself during a busy day.",
     videoId: "zSkFFW--Ma0",
-  },
-  {
-    title: "Gratitude Meditation",
-    description: "Cultivate a sense of gratitude and appreciation with this heartfelt guided meditation.",
-    videoId: "21j_OC9-Q84",
   },
 ];
 
