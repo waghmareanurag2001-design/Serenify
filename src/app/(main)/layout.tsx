@@ -54,10 +54,11 @@ function AppSidebar() {
               strokeWidth="2"
               strokeLinecap="round"
               strokeLinejoin="round"
-              className="h-8 w-8 text-primary"
+              className="h-6 w-6 text-primary"
             >
-              <path d="M2 22c1.25-.98 2.34-2.12 3.2-3.5A8.5 8.5 0 0 1 12 2a8.5 8.5 0 0 1 6.8 16.5c.86 1.38 1.95 2.52 3.2 3.5" />
-              <path d="M2 16h20" />
+              <path d="M12 22c-3-3-4-4-4-8 0-4.4 3.6-8 8-8s8 3.6 8 8c0 4-1 5-4 8" />
+              <path d="M12 22c3-3 4-4 4-8 0-4.4-3.6-8-8-8s-8 3.6-8 8c0 4 1 5 4 8" />
+              <path d="M2 14c5.5-3.5 14.5-3.5 20 0" />
             </svg>
           <span className="font-headline text-2xl font-semibold text-foreground">Serenify</span>
         </Link>
@@ -100,8 +101,9 @@ function MobileHeader() {
               strokeLinejoin="round"
               className="h-6 w-6 text-primary"
             >
-              <path d="M2 22c1.25-.98 2.34-2.12 3.2-3.5A8.5 8.5 0 0 1 12 2a8.5 8.5 0 0 1 6.8 16.5c.86 1.38 1.95 2.52 3.2 3.5" />
-              <path d="M2 16h20" />
+              <path d="M12 22c-3-3-4-4-4-8 0-4.4 3.6-8 8-8s8 3.6 8 8c0 4-1 5-4 8" />
+              <path d="M12 22c3-3 4-4 4-8 0-4.4-3.6-8-8-8s-8 3.6-8 8c0 4 1 5 4 8" />
+              <path d="M2 14c5.5-3.5 14.5-3.5 20 0" />
             </svg>
           <span className="font-headline text-xl font-semibold text-foreground">Serenify</span>
         </Link>
