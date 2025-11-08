@@ -17,6 +17,7 @@ import {
   Bell,
   Shield,
   LogIn,
+  Phone,
 } from "lucide-react";
 import { useAuth, useUser, useFirestore } from "@/firebase";
 import Link from "next/link";
@@ -26,6 +27,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import {
   Form,
   FormControl,
+  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -44,6 +46,7 @@ const profileFormSchema = z.object({
     .min(2, { message: "Name must be at least 2 characters." })
     .max(50, { message: "Name is too long." }),
   birthday: z.string().optional(),
+  phoneNumber: z.string().optional(),
 });
 
 export default function ProfilePage() {
@@ -56,13 +59,14 @@ export default function ProfilePage() {
     return doc(firestore, "users", user.uid);
   }, [firestore, user]);
 
-  const { data: userProfile, isLoading: isLoadingProfile } = useDoc<{ name: string, birthday: string }>(userProfileRef);
+  const { data: userProfile, isLoading: isLoadingProfile } = useDoc<{ name: string, birthday: string, phoneNumber: string }>(userProfileRef);
 
   const form = useForm<z.infer<typeof profileFormSchema>>({
     resolver: zodResolver(profileFormSchema),
     defaultValues: {
       name: "",
       birthday: "",
+      phoneNumber: "",
     },
   });
 
@@ -71,11 +75,13 @@ export default function ProfilePage() {
       form.reset({
         name: userProfile.name || user?.displayName || "",
         birthday: userProfile.birthday || "",
+        phoneNumber: userProfile.phoneNumber || user?.phoneNumber || "",
       });
     } else if(user) {
         form.reset({
-        name: user.displayName || "",
-        birthday: "",
+          name: user.displayName || "",
+          birthday: "",
+          phoneNumber: user.phoneNumber || "",
         });
     }
   }, [userProfile, user, form]);
@@ -110,6 +116,7 @@ export default function ProfilePage() {
           id: user.uid,
           name: values.name,
           birthday: values.birthday || null,
+          phoneNumber: values.phoneNumber || null,
         },
         { merge: true }
       );
@@ -199,8 +206,26 @@ export default function ProfilePage() {
                       <FormItem>
                         <FormLabel>Birthday</FormLabel>
                         <FormControl>
-                          <Input placeholder="e.g., January 1, 1990" {...field} />
+                          <Input type="text" placeholder="e.g., January 1, 1990" {...field} />
                         </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                   <FormField
+                    control={form.control}
+                    name="phoneNumber"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="flex items-center gap-2">
+                          <Phone className="w-4 h-4" /> Phone Number
+                        </FormLabel>
+                        <FormControl>
+                          <Input type="tel" placeholder="Your Phone Number" {...field} />
+                        </FormControl>
+                        <FormDescription>
+                          Used for progress notifications.
+                        </FormDescription>
                         <FormMessage />
                       </FormItem>
                     )}
