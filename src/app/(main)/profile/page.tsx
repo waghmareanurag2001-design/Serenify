@@ -21,7 +21,7 @@ import {
   Camera,
   Loader2,
 } from "lucide-react";
-import { useAuth, useUser, useFirestore } from "@/firebase";
+import { useAuth, useUser, useFirestore, useStorage } from "@/firebase";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -41,7 +41,7 @@ import { useToast } from "@/hooks/use-toast";
 import { useEffect, useRef, useState } from "react";
 import { useDoc } from "@/firebase/firestore/use-doc";
 import { useMemoFirebase } from "@/hooks/use-memo-firebase";
-import { getStorage, ref, uploadBytes, getDownloadURL } from "firebase/storage";
+import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
 
 
 const profileFormSchema = z.object({
@@ -56,6 +56,7 @@ const profileFormSchema = z.object({
 export default function ProfilePage() {
   const { user } = useUser();
   const firestore = useFirestore();
+  const storage = useStorage();
   const { toast } = useToast();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [isUploading, setIsUploading] = useState(false);
@@ -63,7 +64,7 @@ export default function ProfilePage() {
 
   const userProfileRef = useMemoFirebase(() => {
     if (!firestore || !user) return null;
-    return doc(firestore, "users", user.uid);
+    return doc(firestore, "users", user.uid, "user_profile", user.uid);
   }, [firestore, user]);
 
   const { data: userProfile, isLoading: isLoadingProfile } = useDoc<{ name: string, birthday: string, phoneNumber: string, profilePictureUrl?: string }>(userProfileRef);
@@ -111,10 +112,10 @@ export default function ProfilePage() {
 
   const handleFileChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
-    if (!file || !user) return;
+    if (!file || !user || !storage) return;
 
     setIsUploading(true);
-    const storage = getStorage();
+    
     const storageRef = ref(storage, `profile-pictures/${user.uid}`);
 
     try {
@@ -126,7 +127,7 @@ export default function ProfilePage() {
 
       // Update Firestore profile
       if (firestore) {
-        const userDocRef = doc(firestore, "users", user.uid);
+        const userDocRef = doc(firestore, "users", user.uid, "user_profile", user.uid);
         await setDoc(userDocRef, { profilePictureUrl: photoURL }, { merge: true });
       }
 
@@ -158,7 +159,7 @@ export default function ProfilePage() {
     }
 
     try {
-      const userDocRef = doc(firestore, "users", user.uid);
+      const userDocRef = doc(firestore, "users", user.uid, "user_profile", user.uid);
       await setDoc(
         userDocRef,
         {
@@ -166,6 +167,8 @@ export default function ProfilePage() {
           name: values.name,
           birthday: values.birthday || null,
           phoneNumber: values.phoneNumber || null,
+          email: user.email,
+          userName: values.name,
         },
         { merge: true }
       );
@@ -214,7 +217,7 @@ export default function ProfilePage() {
                 <div className="relative group">
                    <Avatar className="w-20 h-20 text-3xl">
                     <AvatarImage
-                      src={user?.photoURL ?? undefined}
+                      src={user?.photoURL ?? userProfile?.profilePictureUrl ?? undefined}
                       alt="User avatar"
                     />
                     <AvatarFallback>{getInitials(user?.displayName)}</AvatarFallback>
