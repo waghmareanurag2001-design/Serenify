@@ -1,0 +1,155 @@
+/**
+ * @fileoverview Firestore Security Rules for Serenify.
+ *
+ * Core Philosophy:
+ * This ruleset enforces a strict user-ownership model for personal data and public access to relaxation techniques.  Each user's profile and associated data (mood entries, techniques, chat messages) are exclusively accessible by that user. Relaxation techniques are publicly accessible.
+ *
+ * Data Structure:
+ * - User profiles and data are nested under `/users/{userId}`.
+ * - Relaxation techniques are stored in a top-level `/relaxationTechniques/{relaxationTechniqueId}` collection.
+ *
+ * Key Security Decisions:
+ * - User listing is disallowed.
+ * - Public read access is granted for relaxation techniques.
+ * - Data required for authorization (e.g., ownership) is denormalized within documents to avoid costly `get()` calls.
+ *
+ * Denormalization for Authorization:
+ * The `userId` is included in the MoodEntry, UserTechnique, and ChatMessage documents. This allows us to check ownership within the security rules without needing to perform additional reads.
+ *
+ * Structural Segregation:
+ * Private user data is stored under the /users/{userId} collection. Public relaxation techniques are stored in the top-level /relaxationTechniques collection.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * @description Checks if the request is made by a signed-in user.
+     * @return {boolean} True if the user is signed in, false otherwise.
+     */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /**
+     * @description Checks if the request is made by the owner of the resource.
+     * @param {string} userId The user ID to compare against the request's authentication UID.
+     * @return {boolean} True if the user is the owner, false otherwise.
+     */
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    /**
+     * @description Checks if the request is made by the existing owner of the resource.
+     *  Also verifies that the resource (document) exists before allowing the operation.
+     * @param {string} userId The user ID to compare against the resource's ownerId.
+     * @return {boolean} True if the user is the owner and the resource exists.
+     */
+    function isExistingOwner(userId) {
+      return isOwner(userId) && resource != null;
+    }
+
+    /**
+     * @description Rule for the /users/{userId} collection.
+     * @path /users/{userId}
+     * @allow (create) User with UID 'user_abc' can create their profile document at /users/user_abc.
+     * @deny (create) User with UID 'user_abc' cannot create a profile document at /users/user_xyz.
+     * @allow (get) User with UID 'user_abc' can retrieve their profile document at /users/user_abc.
+     * @deny (get) User with UID 'user_abc' cannot retrieve profile document at /users/user_xyz.
+     * @allow (update) User with UID 'user_abc' can update their profile document at /users/user_abc.
+     * @deny (update) User with UID 'user_abc' cannot update profile document at /users/user_xyz.
+     * @allow (delete) User with UID 'user_abc' can delete their profile document at /users/user_abc.
+     * @deny (delete) User with UID 'user_abc' cannot delete profile document at /users/user_xyz.
+     * @principle Enforces document ownership for all operations on user profiles.
+     */
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow list: if false; // User listing is not permitted.
+      allow create: if isOwner(userId) && request.resource.data.id == userId;
+      allow update: if isExistingOwner(userId) && request.resource.data.id == resource.data.id;
+      allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description Rule for the /users/{userId}/moodEntries/{moodEntryId} collection.
+     * @path /users/{userId}/moodEntries/{moodEntryId}
+     * @allow (create) User with UID 'user_abc' can create a mood entry under /users/user_abc/moodEntries.
+     * @deny (create) User with UID 'user_abc' cannot create a mood entry under /users/user_xyz/moodEntries.
+     * @allow (get) User with UID 'user_abc' can retrieve a mood entry under /users/user_abc/moodEntries.
+     * @deny (get) User with UID 'user_abc' cannot retrieve a mood entry under /users/user_xyz/moodEntries.
+     * @allow (update) User with UID 'user_abc' can update a mood entry under /users/user_abc/moodEntries.
+     * @deny (update) User with UID 'user_abc' cannot update a mood entry under /users/user_xyz/moodEntries.
+     * @allow (delete) User with UID 'user_abc' can delete a mood entry under /users/user_abc/moodEntries.
+     * @deny (delete) User with UID 'user_abc' cannot delete a mood entry under /users/user_xyz/moodEntries.
+     * @principle Enforces document ownership for all operations on mood entries.
+     */
+    match /users/{userId}/moodEntries/{moodEntryId} {
+      allow get: if isOwner(userId);
+      allow list: if isOwner(userId);
+      allow create: if isOwner(userId) && request.resource.data.userId == userId;
+      allow update: if isExistingOwner(userId) && request.resource.data.userId == userId;
+      allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description Rule for the /users/{userId}/techniques/{techniqueId} collection.
+     * @path /users/{userId}/techniques/{techniqueId}
+     * @allow (create) User with UID 'user_abc' can create a user technique under /users/user_abc/techniques.
+     * @deny (create) User with UID 'user_abc' cannot create a user technique under /users/user_xyz/techniques.
+     * @allow (get) User with UID 'user_abc' can retrieve a user technique under /users/user_abc/techniques.
+     * @deny (get) User with UID 'user_abc' cannot retrieve a user technique under /users/user_xyz/techniques.
+     * @allow (update) User with UID 'user_abc' can update a user technique under /users/user_abc/techniques.
+     * @deny (update) User with UID 'user_abc' cannot update a user technique under /users/user_xyz/techniques.
+     * @allow (delete) User with UID 'user_abc' can delete a user technique under /users/user_abc/techniques.
+     * @deny (delete) User with UID 'user_abc' cannot delete a user technique under /users/user_xyz/techniques.
+     * @principle Enforces document ownership for all operations on user techniques.
+     */
+    match /users/{userId}/techniques/{techniqueId} {
+      allow get: if isOwner(userId);
+      allow list: if isOwner(userId);
+      allow create: if isOwner(userId) && request.resource.data.userId == userId;
+      allow update: if isExistingOwner(userId) && request.resource.data.userId == userId;
+      allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description Rule for the /users/{userId}/chatMessages/{chatMessageId} collection.
+     * @path /users/{userId}/chatMessages/{chatMessageId}
+     * @allow (create) User with UID 'user_abc' can create a chat message under /users/user_abc/chatMessages.
+     * @deny (create) User with UID 'user_abc' cannot create a chat message under /users/user_xyz/chatMessages.
+     * @allow (get) User with UID 'user_abc' can retrieve a chat message under /users/user_abc/chatMessages.
+     * @deny (get) User with UID 'user_abc' cannot retrieve a chat message under /users/user_xyz/chatMessages.
+     * @allow (update) User with UID 'user_abc' can update a chat message under /users/user_abc/chatMessages.
+     * @deny (update) User with UID 'user_abc' cannot update a chat message under /users/user_xyz/chatMessages.
+     * @allow (delete) User with UID 'user_abc' can delete a chat message under /users/user_abc/chatMessages.
+     * @deny (delete) User with UID 'user_abc' cannot delete a chat message under /users/user_xyz/chatMessages.
+     * @principle Enforces document ownership for all operations on chat messages.
+     */
+    match /users/{userId}/chatMessages/{chatMessageId} {
+      allow get: if isOwner(userId);
+      allow list: if isOwner(userId);
+      allow create: if isOwner(userId) && request.resource.data.userId == userId;
+      allow update: if isExistingOwner(userId) && request.resource.data.userId == userId;
+      allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description Rule for the /relaxationTechniques/{relaxationTechniqueId} collection.
+     * @path /relaxationTechniques/{relaxationTechniqueId}
+     * @allow (get) Any user can retrieve a relaxation technique.
+     * @allow (list) Any user can list relaxation techniques.
+     * @deny (create) No user can create a relaxation technique (requires backend logic).
+     * @deny (update) No user can update a relaxation technique (requires backend logic).
+     * @deny (delete) No user can delete a relaxation technique (requires backend logic).
+     * @principle Public read access with restricted write access (backend only).
+     */
+    match /relaxationTechniques/{relaxationTechniqueId} {
+      allow get: if true;
+      allow list: if true;
+      allow create: if false; // Requires backend logic
+      allow update: if false; // Requires backend logic
+      allow delete: if false; // Requires backend logic
+    }
+  }
+}
