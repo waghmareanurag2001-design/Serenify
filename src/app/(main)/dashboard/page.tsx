@@ -43,7 +43,7 @@ export default function DashboardPage() {
       <div className="max-w-7xl mx-auto">
         <div className="mb-8">
           <h1 className="font-headline text-3xl md:text-4xl font-bold text-foreground">
-            welcome to serenity space
+            Welcome to serenity space
           </h1>
           <p className="text-muted-foreground mt-2 text-lg">
             Ready to find your moment of calm today?
@@ -90,4 +90,5 @@ export default function DashboardPage() {
     </main>
   );
 }
+
 
