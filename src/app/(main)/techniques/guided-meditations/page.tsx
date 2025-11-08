@@ -9,11 +9,6 @@ import {
 
 const meditationVideos = [
   {
-    title: "10-Minute Meditation for Beginners",
-    description: "A perfect introduction to mindfulness meditation. Clear your mind and find your center.",
-    videoId: "o-6f5-W4GlM",
-  },
-  {
     title: "Guided Meditation for Anxiety & Stress",
     description: "Let go of worries and release tension with this calming 20-minute session.",
     videoId: "inpok4MKVLM",
