@@ -77,12 +77,14 @@ export default function SignupPage() {
   });
 
   useEffect(() => {
-    if (auth && recaptchaContainerRef.current && !window.recaptchaVerifier) {
-      window.recaptchaVerifier = new RecaptchaVerifier(auth, recaptchaContainerRef.current, {
-        size: "invisible",
-      });
+    if (auth && recaptchaContainerRef.current) {
+        if (!window.recaptchaVerifier) {
+            window.recaptchaVerifier = new RecaptchaVerifier(auth, recaptchaContainerRef.current, {
+                size: "invisible",
+            });
+        }
     }
-  }, [auth]);
+  }, [auth, recaptchaContainerRef]);
 
   async function onPhoneSubmit(values: z.infer<typeof phoneSchema>) {
     setIsLoading(true);
@@ -141,29 +143,29 @@ export default function SignupPage() {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background p-4">
-      <div ref={recaptchaContainerRef} id="sign-up-button"></div>
+      <div ref={recaptchaContainerRef}></div>
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
           <div className="flex justify-center items-center mb-4">
              <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="w-12 h-12 text-primary"
-            >
-              <path d="M14.5 12a2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1 5 0Z" />
-              <path d="M12 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9 9 9 0 0 0-9 9 9 9 0 0 0 9 9Z" />
-              <path d="M15 9.5c.4-.4.4-1 0-1.4l-1-1c-.4-.4-1-.4-1.4 0" />
-              <path d="M9.5 15c-.4.4-.4 1 0 1.4l1 1c.4.4 1 .4 1.4 0" />
-              <path d="m14.5 7.4-5 5.1" />
-              <path d="m9.5 16.6 5-5.1" />
-            </svg>
+                xmlns="http://www.w3.org/2000/svg"
+                width="48"
+                height="48"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="w-12 h-12 text-primary"
+              >
+                <path d="M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" />
+                <path d="M12 21A9 9 0 1 0 3 8.3" />
+                <path d="M12 22a9 9 0 0 0 9-9" />
+                <path d="M12 3a9 9 0 0 0-9 9" />
+                <path d="m3 8.3 2.5 2.6" />
+                <path d="M5.54 11 3 8.3C4.51 4.31 7.92 2 12 2a9.96 9.96 0 0 1 6.33 2.24" />
+              </svg>
           </div>
           <CardTitle className="font-headline text-3xl">
             {confirmationResult ? "Verify Your Number" : "Create an Account"}
