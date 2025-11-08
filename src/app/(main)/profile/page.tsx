@@ -162,17 +162,15 @@ export default function ProfilePage() {
             </CardHeader>
             <CardContent>
               <div className="flex items-center gap-6 mb-6">
-                <Avatar className="w-20 h-20">
+                <Avatar className="w-20 h-20 text-3xl">
                   <AvatarImage
-                    src={
-                      user?.photoURL ??
-                      `https://picsum.photos/seed/placeholder-user/200`
-                    }
+                    src={user?.photoURL ?? undefined}
                     alt="User avatar"
                   />
                   <AvatarFallback>{getInitials(user?.displayName)}</AvatarFallback>
                 </Avatar>
                 <div>
+                  <p className="text-xl font-semibold">{user?.displayName || 'Anonymous User'}</p>
                   <p className="text-sm text-muted-foreground">
                     You are currently signed in as an anonymous user.
                   </p>
