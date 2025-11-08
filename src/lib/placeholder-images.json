@@ -32,9 +32,9 @@
     },
     {
       "id": "profile-avatar",
-      "description": "A green leaf, representing nature and calm.",
-      "imageUrl": "https://images.unsplash.com/photo-1711513221327-8f8efeedde60?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxsZWFmJTIwZG9vZGxlfGVufDB8fHx8MTc2MjYzMjkxNXww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "leaf doodle"
+      "description": "An abstract, unrealistic doodle.",
+      "imageUrl": "https://images.unsplash.com/photo-1628373331753-9a3c984b7f5d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxhYnN0cmFjdCUyMGRvb2RsZXxlbnwwfHx8fDE3NjI4MTM2MjR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "abstract doodle"
     }
   ]
 }
