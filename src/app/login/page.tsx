@@ -78,16 +78,16 @@ export default function LoginPage() {
   useEffect(() => {
     if (auth && recaptchaContainerRef.current) {
         if (!window.recaptchaVerifier) {
-            // The 'sign-in-button' is an invisible element reCAPTCHA will bind to.
             window.recaptchaVerifier = new RecaptchaVerifier(auth, recaptchaContainerRef.current, {
                 size: "invisible",
-                callback: (response: any) => {
-                // reCAPTCHA solved, allow signInWithPhoneNumber.
+                callback: () => {
+                  // reCAPTCHA solved, allow signInWithPhoneNumber.
                 },
             });
+            window.recaptchaVerifier.render();
         }
     }
-  }, [auth, recaptchaContainerRef]);
+  }, [auth]);
 
   async function onPhoneSubmit(values: z.infer<typeof phoneSchema>) {
     setIsLoading(true);

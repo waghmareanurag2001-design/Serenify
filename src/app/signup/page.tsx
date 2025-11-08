@@ -81,10 +81,14 @@ export default function SignupPage() {
         if (!window.recaptchaVerifier) {
             window.recaptchaVerifier = new RecaptchaVerifier(auth, recaptchaContainerRef.current, {
                 size: "invisible",
+                callback: () => {
+                  // reCAPTCHA solved, allow signInWithPhoneNumber.
+                },
             });
+            window.recaptchaVerifier.render();
         }
     }
-  }, [auth, recaptchaContainerRef]);
+  }, [auth]);
 
   async function onPhoneSubmit(values: z.infer<typeof phoneSchema>) {
     setIsLoading(true);
