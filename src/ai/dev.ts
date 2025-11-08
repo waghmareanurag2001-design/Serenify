@@ -1,1 +1,6 @@
-// Flows will be imported for their side effects in this file.
+import { config } from 'dotenv';
+config();
+
+import '@/ai/flows/curate-personalized-relaxation-techniques.ts';
+import '@/ai/flows/provide-ai-stress-relief-coaching.ts';
+import '@/ai/flows/analyze-user-mood-from-text.ts';

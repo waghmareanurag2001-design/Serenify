@@ -1,3 +1,34 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-background",
+      "description": "A serene, calming landscape with soft light.",
+      "imageUrl": "https://images.unsplash.com/photo-1421790500381-fc9b5996f343?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjYWxtJTIwbGFuZHNjYXBlfGVufDB8fHx8MTc2MjU4ODE5NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "calm landscape"
+    },
+    {
+      "id": "meditation-card",
+      "description": "Person meditating peacefully.",
+      "imageUrl": "https://images.unsplash.com/photo-1645652367526-a0ecb717650a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxtZWRpdGF0aW9uJTIweW9nYXxlbnwwfHx8fDE3NjI1MTQ5NDl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "meditation yoga"
+    },
+    {
+      "id": "sounds-card",
+      "description": "Image of a peaceful nature scene, like a forest or a beach.",
+      "imageUrl": "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxuYXR1cmUlMjBmb3Jlc3R8ZW58MHx8fHwxNzYyNTcyMzQ4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "nature forest"
+    },
+    {
+      "id": "articles-card",
+      "description": "An open book or journal in a cozy setting.",
+      "imageUrl": "https://images.unsplash.com/photo-1603831905217-8c2f485a2e20?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxib29rJTIwcmVhZGluZ3xlbnwwfHx8fDE3NjI1NzcxNDV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "book reading"
+    },
+    {
+      "id": "progress-placeholder",
+      "description": "Abstract image representing growth and progress.",
+      "imageUrl": "https://images.unsplash.com/photo-1749006813473-e397da7e0a78?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxhYnN0cmFjdCUyMGdyb3d0aHxlbnwwfHx8fDE3NjI2MjIyODl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "abstract growth"
+    }
+  ]
 }
