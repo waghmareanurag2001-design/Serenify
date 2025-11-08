@@ -32,9 +32,9 @@
     },
     {
       "id": "profile-avatar",
-      "description": "An abstract, unrealistic doodle.",
-      "imageUrl": "https://images.unsplash.com/photo-1628373331753-9a3c984b7f5d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxhYnN0cmFjdCUyMGRvb2RsZXxlbnwwfHx8fDE3NjI4MTM2MjR8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "abstract doodle"
+      "description": "A drawing of a lavender flower.",
+      "imageUrl": "https://images.unsplash.com/photo-1598971428382-27a3371465b1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxsYXZlbmRlciUyMGRyYXdpbmd8ZW58MHx8fHwxNzYyODg3NDEzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "lavender drawing"
     }
   ]
 }
