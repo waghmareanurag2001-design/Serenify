@@ -9,14 +9,24 @@ import {
 
 const meditationVideos = [
   {
-    title: "Guided Meditation for Anxiety & Stress",
-    description: "Let go of worries and release tension with this calming 20-minute session.",
+    title: "5-Minute Meditation You Can Do Anywhere",
+    description: "A quick and effective meditation to recenter yourself during a busy day.",
     videoId: "inpok4MKVLM",
   },
   {
-    title: "5-Minute Meditation You Can Do Anywhere",
-    description: "A quick and effective meditation to recenter yourself during a busy day.",
-    videoId: "zSkFFW--Ma0",
+    title: "Gratitude Meditation",
+    description: "Cultivate a sense of gratitude and appreciation with this guided session.",
+    videoId: "m23bS40641w",
+  },
+  {
+    title: "10-Minute Meditation for Sleep",
+    description: "Relax your mind and body for a restful night's sleep.",
+    videoId: "aEqlQv6xxRg",
+  },
+  {
+    title: "Guided Meditation for Positive Energy",
+    description: "Fill yourself with positive energy for the day ahead.",
+    videoId: "XIcCM1_94jE",
   },
 ];
 
