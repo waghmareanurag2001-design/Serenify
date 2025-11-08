@@ -3,7 +3,9 @@
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { ArrowRight, HeartPulse, MessageSquare, Sparkles, TrendingUp } from "lucide-react";
+import { ArrowRight, HeartPulse, MessageSquare, Sparkles, TrendingUp, Loader2 } from "lucide-react";
+import { generateDailyAffirmation } from "@/ai/flows/generate-daily-affirmation";
+import { useEffect, useState } from "react";
 
 const featureCards = [
   {
@@ -35,6 +37,44 @@ const featureCards = [
     cta: "View Analytics",
   },
 ];
+
+
+function DailyAffirmation() {
+  const [affirmation, setAffirmation] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    async function fetchAffirmation() {
+      try {
+        const result = await generateDailyAffirmation();
+        setAffirmation(result.affirmation);
+      } catch (error) {
+        console.error("Error fetching daily affirmation:", error);
+        setAffirmation("Today, I will be kind to myself and embrace the calm within.");
+      } finally {
+        setLoading(false);
+      }
+    }
+    fetchAffirmation();
+  }, []);
+
+  return (
+      <Card className="mt-8">
+          <CardHeader>
+              <CardTitle className="font-headline text-2xl">Daily Affirmation</CardTitle>
+          </CardHeader>
+          <CardContent>
+              <blockquote className="text-center p-4 bg-accent/50 rounded-lg min-h-[76px] flex items-center justify-center">
+                  {loading ? (
+                    <Loader2 className="h-6 w-6 animate-spin text-accent-foreground/80" />
+                  ) : (
+                    <p className="text-xl italic text-accent-foreground/80">&quot;{affirmation}&quot;</p>
+                  )}
+              </blockquote>
+          </CardContent>
+      </Card>
+  )
+}
 
 
 export default function DashboardPage() {
@@ -76,19 +116,8 @@ export default function DashboardPage() {
           })}
         </div>
         
-        <Card className="mt-8">
-            <CardHeader>
-                <CardTitle className="font-headline text-2xl">Daily Affirmation</CardTitle>
-            </CardHeader>
-            <CardContent>
-                <blockquote className="text-center p-4 bg-accent/50 rounded-lg">
-                    <p className="text-xl italic text-accent-foreground/80">&quot;Today, I will be kind to myself and embrace the calm within.&quot;</p>
-                </blockquote>
-            </CardContent>
-        </Card>
+        <DailyAffirmation />
       </div>
     </main>
   );
 }
-
-
