@@ -34,6 +34,7 @@ const nextConfig: NextConfig = {
     serverActions: {
       bodySizeLimit: '4mb',
       serverActionsBodySizeLimit: '4mb',
+      serverActionTimeout: 120, // 2 minutes
     },
   },
 };
