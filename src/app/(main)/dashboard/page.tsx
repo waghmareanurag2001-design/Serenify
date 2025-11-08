@@ -4,8 +4,6 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/com
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { ArrowRight, HeartPulse, MessageSquare, Sparkles, TrendingUp } from "lucide-react";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { useState, useEffect } from 'react';
 
 const featureCards = [
   {
@@ -40,26 +38,12 @@ const featureCards = [
 
 
 export default function DashboardPage() {
-  const [greeting, setGreeting] = useState("Hello");
-
-  useEffect(() => {
-    const currentHour = new Date().getHours();
-    if (currentHour < 12) {
-      setGreeting("Good Morning");
-    } else if (currentHour < 18) {
-      setGreeting("Good Afternoon");
-    } else {
-      setGreeting("Good Evening");
-    }
-  }, []);
-  
-
   return (
     <main className="p-4 sm:p-6 md:p-8">
       <div className="max-w-7xl mx-auto">
         <div className="mb-8">
           <h1 className="font-headline text-3xl md:text-4xl font-bold text-foreground">
-            {greeting}, Friend
+            Welcome to Serenity Space
           </h1>
           <p className="text-muted-foreground mt-2 text-lg">
             Ready to find your moment of calm today?
