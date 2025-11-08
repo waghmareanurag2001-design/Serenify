@@ -21,8 +21,7 @@
         },
         "birthday": {
           "type": "string",
-          "description": "The user's birthday.",
-          "format": "date"
+          "description": "The user's birthday."
         },
         "createdAt": {
           "type": "string",

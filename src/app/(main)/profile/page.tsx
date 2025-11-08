@@ -17,7 +17,6 @@ import {
   Bell,
   Shield,
   LogIn,
-  Calendar as CalendarIcon,
 } from "lucide-react";
 import { useAuth, useUser, useFirestore } from "@/firebase";
 import Link from "next/link";
@@ -32,15 +31,7 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
-import { cn } from "@/lib/utils";
-import { format } from "date-fns";
-import { Calendar } from "@/components/ui/calendar";
-import { doc, setDoc, Timestamp } from "firebase/firestore";
+import { doc, setDoc } from "firebase/firestore";
 import { updateProfile } from "firebase/auth";
 import { useToast } from "@/hooks/use-toast";
 import { useEffect } from "react";
@@ -52,7 +43,7 @@ const profileFormSchema = z.object({
     .string()
     .min(2, { message: "Name must be at least 2 characters." })
     .max(50, { message: "Name is too long." }),
-  birthday: z.date().optional(),
+  birthday: z.string().optional(),
 });
 
 export default function ProfilePage() {
@@ -65,13 +56,13 @@ export default function ProfilePage() {
     return doc(firestore, "users", user.uid);
   }, [firestore, user]);
 
-  const { data: userProfile, isLoading: isLoadingProfile } = useDoc<{ name: string, birthday: Timestamp }>(userProfileRef);
+  const { data: userProfile, isLoading: isLoadingProfile } = useDoc<{ name: string, birthday: string }>(userProfileRef);
 
   const form = useForm<z.infer<typeof profileFormSchema>>({
     resolver: zodResolver(profileFormSchema),
     defaultValues: {
       name: "",
-      birthday: undefined,
+      birthday: "",
     },
   });
 
@@ -79,12 +70,12 @@ export default function ProfilePage() {
     if (userProfile) {
       form.reset({
         name: userProfile.name || user?.displayName || "",
-        birthday: userProfile.birthday ? userProfile.birthday.toDate() : undefined,
+        birthday: userProfile.birthday || "",
       });
     } else if(user) {
         form.reset({
         name: user.displayName || "",
-        birthday: undefined,
+        birthday: "",
         });
     }
   }, [userProfile, user, form]);
@@ -118,7 +109,7 @@ export default function ProfilePage() {
         {
           id: user.uid,
           name: values.name,
-          birthday: values.birthday ? Timestamp.fromDate(values.birthday) : null,
+          birthday: values.birthday || null,
         },
         { merge: true }
       );
@@ -205,40 +196,11 @@ export default function ProfilePage() {
                     control={form.control}
                     name="birthday"
                     render={({ field }) => (
-                      <FormItem className="flex flex-col">
-                        <FormLabel>Date of birth</FormLabel>
-                        <Popover>
-                          <PopoverTrigger asChild>
-                            <FormControl>
-                              <Button
-                                variant={"outline"}
-                                className={cn(
-                                  "w-[240px] pl-3 text-left font-normal",
-                                  !field.value && "text-muted-foreground"
-                                )}
-                              >
-                                {field.value ? (
-                                  format(field.value, "PPP")
-                                ) : (
-                                  <span>Pick a date</span>
-                                )}
-                                <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
-                              </Button>
-                            </FormControl>
-                          </PopoverTrigger>
-                          <PopoverContent className="w-auto p-0" align="start">
-                            <Calendar
-                              mode="single"
-                              selected={field.value}
-                              onSelect={field.onChange}
-                              disabled={(date) =>
-                                date > new Date() ||
-                                date < new Date("1900-01-01")
-                              }
-                              initialFocus
-                            />
-                          </PopoverContent>
-                        </Popover>
+                      <FormItem>
+                        <FormLabel>Birthday</FormLabel>
+                        <FormControl>
+                          <Input placeholder="e.g., January 1, 1990" {...field} />
+                        </FormControl>
                         <FormMessage />
                       </FormItem>
                     )}
