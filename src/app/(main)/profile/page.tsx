@@ -18,7 +18,6 @@ import {
   Shield,
   LogIn,
   Phone,
-  Camera,
   Loader2,
 } from "lucide-react";
 import { useAuth, useUser, useFirestore, useStorage } from "@/firebase";
@@ -41,8 +40,7 @@ import { useToast } from "@/hooks/use-toast";
 import { useEffect, useRef, useState } from "react";
 import { useDoc } from "@/firebase/firestore/use-doc";
 import { useMemoFirebase } from "@/hooks/use-memo-firebase";
-import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
-
+import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 const profileFormSchema = z.object({
   name: z
@@ -56,11 +54,9 @@ const profileFormSchema = z.object({
 export default function ProfilePage() {
   const { user } = useUser();
   const firestore = useFirestore();
-  const storage = useStorage();
   const { toast } = useToast();
-  const fileInputRef = useRef<HTMLInputElement>(null);
-  const [isUploading, setIsUploading] = useState(false);
-
+  
+  const profileAvatar = PlaceHolderImages.find(p => p.id === 'profile-avatar');
 
   const userProfileRef = useMemoFirebase(() => {
     if (!firestore || !user) return null;
@@ -106,48 +102,6 @@ export default function ProfilePage() {
     return name.substring(0, 2);
   };
 
-  const handleAvatarClick = () => {
-    fileInputRef.current?.click();
-  };
-
-  const handleFileChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (!file || !user || !storage) return;
-
-    setIsUploading(true);
-    
-    const storageRef = ref(storage, `profile-pictures/${user.uid}`);
-
-    try {
-      await uploadBytes(storageRef, file);
-      const photoURL = await getDownloadURL(storageRef);
-
-      // Update Firebase Auth profile
-      await updateProfile(user, { photoURL });
-
-      // Update Firestore profile
-      if (firestore) {
-        const userDocRef = doc(firestore, "users", user.uid, "user_profile", user.uid);
-        await setDoc(userDocRef, { profilePictureUrl: photoURL }, { merge: true });
-      }
-
-      toast({
-        title: "Profile Picture Updated",
-        description: "Your new picture has been saved.",
-      });
-    } catch (error) {
-      console.error("Error uploading profile picture:", error);
-      toast({
-        variant: "destructive",
-        title: "Upload Failed",
-        description: "Could not upload your profile picture. Please try again.",
-      });
-    } finally {
-      setIsUploading(false);
-    }
-  };
-
-
   async function onSubmit(values: z.infer<typeof profileFormSchema>) {
     if (!user || !firestore) {
       toast({
@@ -169,12 +123,15 @@ export default function ProfilePage() {
           phoneNumber: values.phoneNumber || null,
           email: user.email,
           userName: values.name,
+          profilePictureUrl: profileAvatar?.imageUrl
         },
         { merge: true }
       );
 
       if(user.displayName !== values.name) {
-        await updateProfile(user, { displayName: values.name });
+        await updateProfile(user, { displayName: values.name, photoURL: profileAvatar?.imageUrl });
+      } else if (user.photoURL !== profileAvatar?.imageUrl) {
+        await updateProfile(user, { photoURL: profileAvatar?.imageUrl });
       }
 
       toast({
@@ -217,21 +174,11 @@ export default function ProfilePage() {
                 <div className="relative group">
                    <Avatar className="w-20 h-20 text-3xl">
                     <AvatarImage
-                      src={user?.photoURL ?? userProfile?.profilePictureUrl ?? undefined}
+                      src={user?.photoURL ?? profileAvatar?.imageUrl}
                       alt="User avatar"
                     />
                     <AvatarFallback>{getInitials(user?.displayName)}</AvatarFallback>
                   </Avatar>
-                  <button onClick={handleAvatarClick} disabled={isUploading} className="absolute inset-0 bg-black/40 flex items-center justify-center rounded-full opacity-0 group-hover:opacity-100 transition-opacity">
-                    {isUploading ? <Loader2 className="h-6 w-6 animate-spin text-white" /> : <Camera className="w-6 h-6 text-white" />}
-                  </button>
-                  <input
-                    type="file"
-                    ref={fileInputRef}
-                    onChange={handleFileChange}
-                    className="hidden"
-                    accept="image/png, image/jpeg"
-                  />
                 </div>
                 <div>
                   <p className="text-xl font-semibold">{user?.displayName || 'Anonymous User'}</p>
@@ -293,7 +240,7 @@ export default function ProfilePage() {
                     )}
                   />
                   <Button type="submit" disabled={isSubmitting || isLoadingProfile}>
-                    {isSubmitting ? "Saving..." : "Save Changes"}
+                    {isSubmitting ? <><Loader2 className="mr-2 h-4 w-4 animate-spin"/>Saving...</> : "Save Changes"}
                     </Button>
                 </form>
               </Form>
