@@ -10,10 +10,10 @@
           "type": "string",
           "description": "Unique identifier for the UserProfile entity."
         },
-        "email": {
+        "phoneNumber": {
           "type": "string",
-          "description": "The user's email address.",
-          "format": "email"
+          "description": "The user's phone number.",
+          "format": "phone"
         },
         "name": {
           "type": "string",
@@ -36,7 +36,7 @@
       },
       "required": [
         "id",
-        "email",
+        "phoneNumber",
         "name",
         "createdAt"
       ]
@@ -194,7 +194,7 @@
   },
   "auth": {
     "providers": [
-      "password",
+      "phone",
       "anonymous"
     ]
   },
@@ -207,7 +207,7 @@
           "schema": {
             "$ref": "#/backend/entities/UserProfile"
           },
-          "description": "Stores user profile information.  Accessible only by the user. Includes 'email'.",
+          "description": "Stores user profile information.  Accessible only by the user. Includes 'phoneNumber'.",
           "params": [
             {
               "name": "userId",
@@ -293,6 +293,6 @@
         }
       }
     ],
-    "reasoning": "The Firestore structure prioritizes authorization independence and clarity for secure and scalable data management within the Serenify application. Path-based ownership is used for user-specific data (MoodEntry, UserTechnique, ChatMessage) to ensure that only the user has access to their own data. The UserProfile data includes the user's email as requested, but is stored separately for authentication purposes. All entities related to a user are stored under the /users/{userId} path to ensure proper ownership and data segregation. This eliminates the need for complex `get()` calls in security rules, which enables atomic operations and simplifies debugging.\n\nSpecifically, the `/users/{userId}/moodEntries/{moodEntryId}` path provides authorization independence because access control can be determined solely based on the `userId` in the path. Similarly, `/users/{userId}/techniques/{techniqueId}` and `/users/{userId}/chatMessages/{chatMessageId}` use the same approach. This design adheres to the principle of Authorization Independence, making rules simpler and more robust.\n\nThe structure supports the required QAPs (Queries and Permissions) by segregating data based on ownership. List operations are secured because each collection is scoped to a specific user. For example, listing mood entries under `/users/{userId}/moodEntries` only returns entries associated with that user, and the security rules can easily enforce that only the authenticated user can access their own mood entries."
+    "reasoning": "The Firestore structure prioritizes authorization independence and clarity for secure and scalable data management within the Serenify application. Path-based ownership is used for user-specific data (MoodEntry, UserTechnique, ChatMessage) to ensure that only the user has access to their own data. The UserProfile data includes the user's phone number as requested, but is stored separately for authentication purposes. All entities related to a user are stored under the /users/{userId} path to ensure proper ownership and data segregation. This eliminates the need for complex `get()` calls in security rules, which enables atomic operations and simplifies debugging.\n\nSpecifically, the `/users/{userId}/moodEntries/{moodEntryId}` path provides authorization independence because access control can be determined solely based on the `userId` in the path. Similarly, `/users/{userId}/techniques/{techniqueId}` and `/users/{userId}/chatMessages/{chatMessageId}` use the same approach. This design adheres to the principle of Authorization Independence, making rules simpler and more robust.\n\nThe structure supports the required QAPs (Queries and Permissions) by segregating data based on ownership. List operations are secured because each collection is scoped to a specific user. For example, listing mood entries under `/users/{userId}/moodEntries` only returns entries associated with that user, and the security rules can easily enforce that only the authenticated user can access their own mood entries."
   }
 }

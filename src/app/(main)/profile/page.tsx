@@ -66,8 +66,8 @@ export default function ProfilePage() {
                   <Input id="name" defaultValue={user?.displayName ?? "User"} />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="email">Email</Label>
-                  <Input id="email" type="email" defaultValue={user?.email ?? ""} disabled />
+                  <Label htmlFor="phone">Phone Number</Label>
+                  <Input id="phone" type="tel" defaultValue={user?.phoneNumber ?? ""} disabled />
                 </div>
               </div>
               <Button>Save Changes</Button>
@@ -100,7 +100,6 @@ export default function ProfilePage() {
               <CardTitle className="font-headline flex items-center gap-2"><Shield/> Account Actions</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              <Button variant="outline" className="w-full justify-start">Change Password</Button>
               <Button variant="destructive" className="w-full justify-start gap-2" onClick={handleLogout}>
                 <LogOut className="w-4 h-4" /> Log Out
               </Button>
