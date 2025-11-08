@@ -31,6 +31,7 @@ import { Loader2, Wand2, List, Music, BookOpen } from "lucide-react";
 import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Separator } from "@/components/ui/separator";
+import Link from "next/link";
 
 const formSchema = z.object({
   emotionalState: z.string().min(3, "Please describe your emotional state."),
@@ -42,6 +43,7 @@ const libraryItems = [
     title: "Guided Meditations",
     description: "Follow along with our expert-led meditation sessions.",
     image: PlaceHolderImages.find((img) => img.id === "meditation-card"),
+    href: "/techniques/guided-meditations",
   },
   {
     title: "Relaxation Soundscapes",
@@ -194,7 +196,9 @@ export default function TechniquesPage() {
                   <CardDescription className="pt-1">{item.description}</CardDescription>
                 </CardHeader>
                 <CardFooter>
-                    <Button variant="secondary" className="w-full">Browse</Button>
+                    <Button asChild variant="secondary" className="w-full">
+                      <Link href={item.href || "#"}>{item.href ? "Browse" : "Coming Soon"}</Link>
+                    </Button>
                 </CardFooter>
               </Card>
             ))}
