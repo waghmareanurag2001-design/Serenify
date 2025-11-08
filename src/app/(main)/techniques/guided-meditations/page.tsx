@@ -32,7 +32,7 @@ const meditationVideos = [
   {
     title: "5-Minute Meditation You Can Do Anywhere",
     description: "A quick and effective meditation to recenter yourself during a busy day.",
-    videoId: "inpok4MKVLM",
+    videoId: "iN6g2mr0p3Q",
   },
   {
     title: "Gratitude Meditation",
