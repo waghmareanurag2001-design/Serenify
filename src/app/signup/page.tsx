@@ -111,7 +111,6 @@ export default function SignupPage() {
         throw new Error("reCAPTCHA not initialized");
       }
       const verifier = window.recaptchaVerifier;
-      await verifier.render();
       const result = await signInWithPhoneNumber(auth, values.phone, verifier);
       window.confirmationResult = result;
       setStep("code");
@@ -120,15 +119,6 @@ export default function SignupPage() {
       setError(err.message || "Failed to send verification code.");
       if (window.recaptchaVerifier) {
         window.recaptchaVerifier.clear();
-      }
-       if (auth && !window.recaptchaVerifier) {
-          window.recaptchaVerifier = new RecaptchaVerifier(
-            auth,
-            "recaptcha-container",
-            {
-              size: "invisible",
-            }
-          );
       }
     } finally {
       setIsLoading(false);

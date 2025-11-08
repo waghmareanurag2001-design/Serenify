@@ -62,8 +62,6 @@ export default function LoginPage() {
   const { user, loading } = useUser();
   const router = useRouter();
 
-  const recaptchaContainerRef = useRef<HTMLDivElement>(null);
-
 
   useEffect(() => {
     if (user && !user.isAnonymous) {
@@ -73,6 +71,8 @@ export default function LoginPage() {
   
   useEffect(() => {
     if (auth && !window.recaptchaVerifier) {
+      // The 'recaptcha-container' must be visible.
+      // It's an empty div so it should not be an issue.
       window.recaptchaVerifier = new RecaptchaVerifier(
         auth,
         "recaptcha-container",
@@ -113,7 +113,6 @@ export default function LoginPage() {
       }
       const verifier = window.recaptchaVerifier;
       // Make sure reCAPTCHA is rendered
-      await verifier.render();
       const result = await signInWithPhoneNumber(auth, values.phone, verifier);
       window.confirmationResult = result;
       setStep("code");
@@ -121,17 +120,9 @@ export default function LoginPage() {
       console.error("Phone Sign-in Error", err);
       setError(err.message || "Failed to send verification code.");
        if (window.recaptchaVerifier) {
+        // This is a bit of a hack, but it often helps to clear and re-render
+        // the verifier if something went wrong during the process.
         window.recaptchaVerifier.clear();
-      }
-      // Re-initialize reCAPTCHA
-      if (auth && !window.recaptchaVerifier) {
-          window.recaptchaVerifier = new RecaptchaVerifier(
-            auth,
-            "recaptcha-container",
-            {
-              size: "invisible",
-            }
-          );
       }
     } finally {
       setIsLoading(false);
