@@ -23,7 +23,7 @@ import {
 import Link from "next/link";
 import { useAuth, useUser } from "@/firebase";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import {
@@ -43,8 +43,8 @@ const codeSchema = z.object({
 
 declare global {
   interface Window {
-    recaptchaVerifier: RecaptchaVerifier;
-    confirmationResult: ConfirmationResult;
+    recaptchaVerifier?: RecaptchaVerifier;
+    confirmationResult?: ConfirmationResult;
   }
 }
 
@@ -56,6 +56,9 @@ export default function SignupPage() {
   const [isLoading, setIsLoading] = useState(false);
   const [confirmationResult, setConfirmationResult] =
     useState<ConfirmationResult | null>(null);
+
+  const recaptchaContainerRef = useRef<HTMLDivElement>(null);
+
 
   useEffect(() => {
     if (!isUserLoading && user) {
@@ -74,15 +77,19 @@ export default function SignupPage() {
   });
 
   useEffect(() => {
-    if (!auth) return;
-    window.recaptchaVerifier = new RecaptchaVerifier(auth, "sign-up-button", {
-      size: "invisible",
-    });
+    if (auth && recaptchaContainerRef.current && !window.recaptchaVerifier) {
+      window.recaptchaVerifier = new RecaptchaVerifier(auth, recaptchaContainerRef.current, {
+        size: "invisible",
+      });
+    }
   }, [auth]);
 
   async function onPhoneSubmit(values: z.infer<typeof phoneSchema>) {
     setIsLoading(true);
     try {
+        if(!window.recaptchaVerifier) {
+            throw new Error("reCAPTCHA not initialized");
+        }
       const verifier = window.recaptchaVerifier;
       const result = await signInWithPhoneNumber(auth, values.phone, verifier);
       setConfirmationResult(result);
@@ -134,7 +141,7 @@ export default function SignupPage() {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background p-4">
-      <div id="sign-up-button"></div>
+      <div ref={recaptchaContainerRef} id="sign-up-button"></div>
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
           <div className="flex justify-center items-center mb-4">
@@ -145,13 +152,17 @@ export default function SignupPage() {
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              strokeWidth="2"
+              strokeWidth="1.5"
               strokeLinecap="round"
               strokeLinejoin="round"
               className="w-12 h-12 text-primary"
             >
-              <path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
-              <path d="M12 20h.01" />
+              <path d="M14.5 12a2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1 5 0Z" />
+              <path d="M12 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9 9 9 0 0 0-9 9 9 9 0 0 0 9 9Z" />
+              <path d="M15 9.5c.4-.4.4-1 0-1.4l-1-1c-.4-.4-1-.4-1.4 0" />
+              <path d="M9.5 15c-.4.4-.4 1 0 1.4l1 1c.4.4 1 .4 1.4 0" />
+              <path d="m14.5 7.4-5 5.1" />
+              <path d="m9.5 16.6 5-5.1" />
             </svg>
           </div>
           <CardTitle className="font-headline text-3xl">
