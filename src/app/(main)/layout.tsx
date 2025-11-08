@@ -21,7 +21,11 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 import { Button } from "@/components/ui/button";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { useUser } from "@/firebase";
+import { useEffect } from "react";
+import { Loader2 } from "lucide-react";
+
 
 const menuItems = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutGrid },
@@ -46,7 +50,7 @@ function AppSidebar() {
     <Sidebar>
       <SidebarHeader className="p-4">
         <Link href="/dashboard" className="flex items-center gap-2">
-           <svg
+            <svg
               xmlns="http://www.w3.org/2000/svg"
               width="24"
               height="24"
@@ -56,17 +60,13 @@ function AppSidebar() {
               strokeWidth="1.5"
               strokeLinecap="round"
               strokeLinejoin="round"
-              className="h-7 w-7 text-primary"
+              className="h-8 w-8 text-primary"
             >
-              <path d="M12 22V8" />
-              <path d="M10 10l-2-2" />
-              <path d="M14 10l2-2" />
-              <path d="M10 14l-2-2" />
-              <path d="M14 14l2-2" />
-              <path d="M10 18l-2-2" />
-              <path d="M14 18l2-2" />
-              <path d="M10 6l-2-2" />
-              <path d="M14 6l2-2" />
+              <path d="M14.2 19.3c-1.2 1.2-3 2-4.2 2-3.3 0-6-2.7-6-6 0-1.2.8-3 2-4.2" />
+              <path d="M9.8 4.7c1.2-1.2 3-2 4.2-2 3.3 0 6 2.7 6 6 0 1.2-.8 3-2 4.2" />
+              <path d="m12 12-4.2-4.2" />
+              <path d="M12 12h.01" />
+              <path d="m12 12 4.2 4.2" />
             </svg>
           <span className="font-headline text-2xl font-semibold text-foreground">Serenify</span>
         </Link>
@@ -99,7 +99,7 @@ function MobileHeader() {
     return (
       <header className="md:hidden flex items-center justify-between p-4 border-b">
          <Link href="/dashboard" className="flex items-center gap-2">
-           <svg
+            <svg
               xmlns="http://www.w3.org/2000/svg"
               width="24"
               height="24"
@@ -109,17 +109,13 @@ function MobileHeader() {
               strokeWidth="1.5"
               strokeLinecap="round"
               strokeLinejoin="round"
-              className="h-7 w-7 text-primary"
+              className="h-8 w-8 text-primary"
             >
-              <path d="M12 22V8" />
-              <path d="M10 10l-2-2" />
-              <path d="M14 10l2-2" />
-              <path d="M10 14l-2-2" />
-              <path d="M14 14l2-2" />
-              <path d="M10 18l-2-2" />
-              <path d="M14 18l2-2" />
-              <path d="M10 6l-2-2" />
-              <path d="M14 6l2-2" />
+              <path d="M14.2 19.3c-1.2 1.2-3 2-4.2 2-3.3 0-6-2.7-6-6 0-1.2.8-3 2-4.2" />
+              <path d="M9.8 4.7c1.2-1.2 3-2 4.2-2 3.3 0 6 2.7 6 6 0 1.2-.8 3-2 4.2" />
+              <path d="m12 12-4.2-4.2" />
+              <path d="M12 12h.01" />
+              <path d="m12 12 4.2 4.2" />
             </svg>
           <span className="font-headline text-xl font-semibold text-foreground">Serenify</span>
         </Link>
@@ -131,6 +127,28 @@ function MobileHeader() {
   }
 
 export default function MainLayout({ children }: { children: React.ReactNode }) {
+  const { user, isUserLoading } = useUser();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!isUserLoading && !user) {
+      router.push("/login");
+    }
+  }, [user, isUserLoading, router]);
+
+  if (isUserLoading) {
+    return (
+      <div className="flex h-screen w-full flex-col items-center justify-center">
+        <Loader2 className="h-12 w-12 animate-spin text-primary" />
+        <p className="mt-4 text-lg text-muted-foreground">Loading...</p>
+      </div>
+    );
+  }
+
+  if (!user) {
+    return null; // or a redirect component
+  }
+
   return (
     <SidebarProvider>
       <div className="flex min-h-screen">
