@@ -21,7 +21,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import Link from "next/link";
-import { initiateEmailSignIn, useAuth, useUser } from "@/firebase";
+import { useAuth, useUser } from "@/firebase";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Loader2 } from "lucide-react";
@@ -67,15 +67,22 @@ export default function LoginPage() {
       console.error("Login Error", error);
       const authError = error as AuthError;
       let errorMessage = "An unexpected error occurred. Please try again.";
-      if (authError.code === "auth/user-not-found" || authError.code === "auth/wrong-password" || authError.code === "auth/invalid-credential") {
-        errorMessage = "Invalid email or password. Please check your credentials and try again.";
+      // Handle specific auth errors for better user feedback
+      if (
+        authError.code === "auth/user-not-found" ||
+        authError.code === "auth/wrong-password" ||
+        authError.code === "auth/invalid-credential"
+      ) {
+        errorMessage =
+          "Invalid email or password. Please check your credentials and try again.";
       }
       toast({
         variant: "destructive",
         title: "Login Failed",
         description: errorMessage,
       });
-      setIsLoading(false);
+    } finally {
+        setIsLoading(false);
     }
   }
   
