@@ -173,15 +173,8 @@ function MobileHeader() {
   }
 
 export default function MainLayout({ children }: { children: React.ReactNode }) {
-    const auth = useAuth();
     const { user, loading } = useUser();
     
-    useEffect(() => {
-      if (auth && !user && !loading) {
-        initiateAnonymousSignIn(auth);
-      }
-    }, [auth, user, loading]);
-  
     if (loading) {
       return (
         <div className="flex h-screen items-center justify-center">
