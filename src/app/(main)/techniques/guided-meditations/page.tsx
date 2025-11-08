@@ -9,19 +9,9 @@ import {
 
 const meditationVideos = [
   {
-    title: "5-Minute Meditation You Can Do Anywhere",
-    description: "A quick and effective meditation to recenter yourself during a busy day.",
-    videoId: "inpok4MKVLM",
-  },
-  {
     title: "Gratitude Meditation",
     description: "Cultivate a sense of gratitude and appreciation with this guided session.",
     videoId: "m23bS40641w",
-  },
-  {
-    title: "10-Minute Meditation for Sleep",
-    description: "Relax your mind and body for a restful night's sleep.",
-    videoId: "aEqlQv6xxRg",
   },
   {
     title: "Guided Meditation for Positive Energy",
