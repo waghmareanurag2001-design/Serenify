@@ -66,31 +66,21 @@ export default function LoginPage() {
 
 
   useEffect(() => {
-    if (user) {
+    if (user && !user.isAnonymous) {
       router.push("/dashboard");
     }
   }, [user, router]);
   
   useEffect(() => {
-    if (!auth || window.recaptchaVerifier || !recaptchaContainerRef.current) return;
-    
-    // Important: check if the container is empty.
-    if (recaptchaContainerRef.current.children.length > 0) {
-      return;
+    if (auth && !window.recaptchaVerifier) {
+      window.recaptchaVerifier = new RecaptchaVerifier(
+        auth,
+        "recaptcha-container",
+        {
+          size: "invisible",
+        }
+      );
     }
-
-    window.recaptchaVerifier = new RecaptchaVerifier(
-      auth,
-      recaptchaContainerRef.current,
-      {
-        size: "invisible",
-      }
-    );
-
-    return () => {
-      window.recaptchaVerifier?.clear();
-    };
-
   }, [auth]);
 
 
@@ -122,12 +112,27 @@ export default function LoginPage() {
         throw new Error("reCAPTCHA not initialized");
       }
       const verifier = window.recaptchaVerifier;
+      // Make sure reCAPTCHA is rendered
+      await verifier.render();
       const result = await signInWithPhoneNumber(auth, values.phone, verifier);
       window.confirmationResult = result;
       setStep("code");
     } catch (err: any) {
       console.error("Phone Sign-in Error", err);
       setError(err.message || "Failed to send verification code.");
+       if (window.recaptchaVerifier) {
+        window.recaptchaVerifier.clear();
+      }
+      // Re-initialize reCAPTCHA
+      if (auth && !window.recaptchaVerifier) {
+          window.recaptchaVerifier = new RecaptchaVerifier(
+            auth,
+            "recaptcha-container",
+            {
+              size: "invisible",
+            }
+          );
+      }
     } finally {
       setIsLoading(false);
     }
@@ -153,7 +158,7 @@ export default function LoginPage() {
     }
   }
   
-  if (loading || user) {
+  if (loading || (user && !user.isAnonymous)) {
     return (
       <div className="flex h-screen items-center justify-center">
         <Loader2 className="h-12 w-12 animate-spin text-primary" />
@@ -163,7 +168,7 @@ export default function LoginPage() {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background p-4">
-       <div ref={recaptchaContainerRef}></div>
+      <div id="recaptcha-container"></div>
       {step === "phone" ? (
         <Card className="w-full max-w-sm">
           <Form {...phoneForm}>
@@ -263,7 +268,10 @@ export default function LoginPage() {
                     <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Verifying...</>
                   ) : "Verify Code"}
                 </Button>
-                 <Button variant="link" size="sm" onClick={() => setStep("phone")}>
+                 <Button variant="link" size="sm" onClick={() => {
+                   setStep("phone");
+                   setError(null);
+                   }}>
                   Use a different phone number
                 </Button>
               </CardFooter>

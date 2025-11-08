@@ -65,34 +65,23 @@ export default function SignupPage() {
   const { user, loading } = useUser();
   const router = useRouter();
 
-  const recaptchaContainerRef = useRef<HTMLDivElement>(null);
-
 
   useEffect(() => {
-    if (user) {
+    if (user && !user.isAnonymous) {
       router.push("/dashboard");
     }
   }, [user, router]);
 
   useEffect(() => {
-    if (!auth || window.recaptchaVerifier || !recaptchaContainerRef.current) return;
-    
-    if (recaptchaContainerRef.current.children.length > 0) {
-      return;
+    if (auth && !window.recaptchaVerifier) {
+      window.recaptchaVerifier = new RecaptchaVerifier(
+        auth,
+        "recaptcha-container",
+        {
+          size: "invisible",
+        }
+      );
     }
-
-    window.recaptchaVerifier = new RecaptchaVerifier(
-      auth,
-      recaptchaContainerRef.current,
-      {
-        size: "invisible",
-      }
-    );
-
-    return () => {
-      window.recaptchaVerifier?.clear();
-    };
-
   }, [auth]);
 
   const phoneForm = useForm<z.infer<typeof phoneFormSchema>>({
@@ -122,12 +111,25 @@ export default function SignupPage() {
         throw new Error("reCAPTCHA not initialized");
       }
       const verifier = window.recaptchaVerifier;
+      await verifier.render();
       const result = await signInWithPhoneNumber(auth, values.phone, verifier);
       window.confirmationResult = result;
       setStep("code");
     } catch (err: any) {
       console.error("Phone Sign-in Error", err);
       setError(err.message || "Failed to send verification code.");
+      if (window.recaptchaVerifier) {
+        window.recaptchaVerifier.clear();
+      }
+       if (auth && !window.recaptchaVerifier) {
+          window.recaptchaVerifier = new RecaptchaVerifier(
+            auth,
+            "recaptcha-container",
+            {
+              size: "invisible",
+            }
+          );
+      }
     } finally {
       setIsLoading(false);
     }
@@ -151,8 +153,9 @@ export default function SignupPage() {
       await setDoc(userDocRef, {
         id: user.uid,
         phoneNumber: user.phoneNumber,
+        name: user.displayName || `User ${user.uid.substring(0, 5)}`,
         createdAt: new Date().toISOString(),
-      });
+      }, { merge: true });
 
       // User is signed in and profile is created. The useEffect will handle the redirect.
     } catch (err: any) {
@@ -163,7 +166,7 @@ export default function SignupPage() {
     }
   }
 
-  if (loading || user) {
+  if (loading || (user && !user.isAnonymous)) {
     return (
       <div className="flex h-screen items-center justify-center">
         <Loader2 className="h-12 w-12 animate-spin text-primary" />
@@ -173,7 +176,7 @@ export default function SignupPage() {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background p-4">
-      <div ref={recaptchaContainerRef}></div>
+      <div id="recaptcha-container"></div>
       {step === "phone" ? (
         <Card className="w-full max-w-sm">
           <Form {...phoneForm}>
@@ -273,7 +276,10 @@ export default function SignupPage() {
                     <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Verifying...</>
                   ) : "Verify and Create Account"}
                 </Button>
-                 <Button variant="link" size="sm" onClick={() => setStep("phone")}>
+                 <Button variant="link" size="sm" onClick={() => {
+                   setStep("phone");
+                   setError(null);
+                   }}>
                   Use a different phone number
                 </Button>
               </CardFooter>
