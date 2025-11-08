@@ -2,7 +2,6 @@
 
 import {
   Card,
-  CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
@@ -22,7 +21,7 @@ const meditationVideos = [
   {
     title: "Morning Meditation for a Positive Day",
     description: "Start your day with intention and positivity. A short and energizing 5-minute meditation.",
-    videoId: "z6X5oEIg6Ak",
+    videoId: "X2qg3GgI_L4",
   },
   {
     title: "Deep Sleep Guided Meditation",
