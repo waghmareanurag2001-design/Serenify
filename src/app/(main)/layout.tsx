@@ -34,7 +34,7 @@ const menuItems = [
 
 function AppSidebar() {
   const pathname = usePathname();
-  const { isMobile, openMobile, setOpenMobile } = useSidebar();
+  const { isMobile, setOpenMobile } = useSidebar();
   
   const handleLinkClick = () => {
     if (isMobile) {
@@ -56,12 +56,9 @@ function AppSidebar() {
               strokeLinejoin="round"
               className="h-8 w-8 text-primary"
             >
-              <path d="M12 2a10 10 0 1 0 10 10" />
-              <path d="M12 2a10 10 0 0 1 10 10" />
-              <path d="M2 12a10 10 0 0 1 10-10" />
-              <path d="M2 12a10 10 0 1 0 10 10" />
-              <path d="m14 9-2 2-2-2" />
-              <path d="m14 15-2-2-2 2" />
+              <path d="M12 3a9 9 0 0 1 9 9c0 4.97-4.03 9-9 9s-9-4.03-9-9c0-1.64.44-3.17 1.2-4.5" />
+              <path d="M8 12h8" />
+              <path d="M12 8v8" />
             </svg>
           <span className="font-headline text-2xl font-semibold text-foreground">Serenify</span>
         </Link>
@@ -104,12 +101,9 @@ function MobileHeader() {
               strokeLinejoin="round"
               className="h-6 w-6 text-primary"
             >
-              <path d="M12 2a10 10 0 1 0 10 10" />
-              <path d="M12 2a10 10 0 0 1 10 10" />
-              <path d="M2 12a10 10 0 0 1 10-10" />
-              <path d="M2 12a10 10 0 1 0 10 10" />
-              <path d="m14 9-2 2-2-2" />
-              <path d="m14 15-2-2-2 2" />
+             <path d="M12 3a9 9 0 0 1 9 9c0 4.97-4.03 9-9 9s-9-4.03-9-9c0-1.64.44-3.17 1.2-4.5" />
+              <path d="M8 12h8" />
+              <path d="M12 8v8" />
             </svg>
           <span className="font-headline text-xl font-semibold text-foreground">Serenify</span>
         </Link>
