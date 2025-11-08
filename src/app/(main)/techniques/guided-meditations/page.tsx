@@ -19,11 +19,6 @@ const meditationVideos = [
     videoId: "inpok4MKVLM",
   },
   {
-    title: "Morning Meditation for a Positive Day",
-    description: "Start your day with intention and positivity. A short and energizing 5-minute meditation.",
-    videoId: "X2qg3GgI_L4",
-  },
-  {
     title: "Deep Sleep Guided Meditation",
     description: "Drift into a peaceful and restorative sleep with this gentle guided session.",
     videoId: "1Y2c1z81Egw",
@@ -37,16 +32,6 @@ const meditationVideos = [
     title: "Gratitude Meditation",
     description: "Cultivate a sense of gratitude and appreciation with this heartfelt guided meditation.",
     videoId: "21j_OC9-Q84",
-  },
-  {
-    title: "Meditation for Focus and Concentration",
-    description: "Enhance your mental clarity and focus with this guided session.",
-    videoId: "Z_T83y4g1pI",
-  },
-  {
-    title: "Mindful Walking Meditation",
-    description: "Connect with your body and surroundings with this guided walking meditation.",
-    videoId: "Qd_a_f2h7_E",
   },
 ];
 
