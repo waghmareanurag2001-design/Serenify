@@ -10,51 +10,48 @@
           "type": "string",
           "description": "Unique identifier for the UserProfile entity."
         },
-        "phoneNumber": {
+        "email": {
           "type": "string",
-          "description": "The user's phone number.",
-          "format": "phone"
+          "description": "User's email address.",
+          "format": "email"
         },
-        "name": {
+        "userName": {
           "type": "string",
-          "description": "The user's full name."
+          "description": "User's displayed or chosen user name."
         },
-        "birthday": {
+        "profilePictureUrl": {
           "type": "string",
-          "description": "The user's birthday."
+          "description": "URL of the user's profile picture.",
+          "format": "uri"
         },
         "createdAt": {
           "type": "string",
           "description": "Timestamp indicating when the user profile was created.",
           "format": "date-time"
         },
-        "lastLogin": {
+        "updatedAt": {
           "type": "string",
-          "description": "Timestamp of the user's last login.",
+          "description": "Timestamp indicating when the user profile was last updated.",
           "format": "date-time"
-        },
-        "preferences": {
-          "type": "string",
-          "description": "A stringified JSON object storing user preferences such as preferred relaxation techniques, notification settings, and UI themes."
         }
       },
       "required": [
         "id",
-        "name",
-        "createdAt"
+        "email",
+        "userName"
       ]
     },
     "MoodEntry": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "MoodEntry",
       "type": "object",
-      "description": "Represents a single mood entry recorded by a user.",
+      "description": "Represents a user's mood entry at a specific point in time.",
       "properties": {
         "id": {
           "type": "string",
           "description": "Unique identifier for the MoodEntry entity."
         },
-        "userId": {
+        "userProfileId": {
           "type": "string",
           "description": "Reference to UserProfile. (Relationship: UserProfile 1:N MoodEntry)"
         },
@@ -64,21 +61,21 @@
         },
         "intensity": {
           "type": "number",
-          "description": "The intensity of the mood, represented as a number (e.g., 1-10)."
+          "description": "The intensity of the mood, represented as a numerical value."
         },
         "note": {
           "type": "string",
-          "description": "Optional notes or context provided by the user for the mood entry."
+          "description": "Optional note providing additional context about the mood entry."
         },
         "timestamp": {
           "type": "string",
-          "description": "Timestamp indicating when the mood entry was recorded.",
+          "description": "Timestamp indicating when the mood entry was created.",
           "format": "date-time"
         }
       },
       "required": [
         "id",
-        "userId",
+        "userProfileId",
         "mood",
         "intensity",
         "timestamp"
@@ -96,23 +93,28 @@
         },
         "name": {
           "type": "string",
-          "description": "The name of the relaxation technique (e.g., Deep Breathing, Guided Meditation)."
+          "description": "Name of the relaxation technique (e.g., deep breathing, guided meditation)."
         },
         "description": {
           "type": "string",
-          "description": "A detailed description of the relaxation technique."
+          "description": "Description of the relaxation technique and its benefits."
         },
         "type": {
           "type": "string",
-          "description": "The type of relaxation technique (e.g., breathing, meditation, muscle relaxation)."
+          "description": "Type of relaxation technique (e.g., breathing, meditation, muscle relaxation)."
         },
         "duration": {
           "type": "number",
-          "description": "The typical duration of the relaxation technique in minutes."
+          "description": "Typical duration of the relaxation technique in minutes."
         },
         "audioUrl": {
           "type": "string",
-          "description": "URL of the audio file associated with the relaxation technique (if applicable).",
+          "description": "URL of the audio file associated with the relaxation technique.",
+          "format": "uri"
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "URL of the image associated with the relaxation technique.",
           "format": "uri"
         }
       },
@@ -124,61 +126,87 @@
         "duration"
       ]
     },
-    "UserTechnique": {
+    "UserTechniquePreference": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "UserTechnique",
+      "title": "UserTechniquePreference",
       "type": "object",
-      "description": "Represents the many-to-many relationship between users and relaxation techniques, storing additional user-specific data.",
+      "description": "Represents a user's preference for a specific relaxation technique.",
       "properties": {
         "id": {
           "type": "string",
-          "description": "Unique identifier for the UserTechnique entity."
+          "description": "Unique identifier for the UserTechniquePreference entity."
         },
-        "userId": {
+        "userProfileId": {
           "type": "string",
-          "description": "Reference to UserProfile. (Relationship: UserProfile 1:N UserTechnique)"
+          "description": "Reference to UserProfile. (Relationship: UserProfile 1:N UserTechniquePreference)"
         },
-        "techniqueId": {
+        "relaxationTechniqueId": {
           "type": "string",
-          "description": "Reference to RelaxationTechnique. (Relationship: RelaxationTechnique 1:N UserTechnique)"
+          "description": "Reference to RelaxationTechnique. (Relationship: RelaxationTechnique 1:N UserTechniquePreference)"
         },
-        "favorite": {
+        "isFavorite": {
           "type": "boolean",
-          "description": "Indicates if the user has marked the technique as a favorite."
-        },
-        "lastPracticed": {
+          "description": "Indicates whether the user has marked this technique as a favorite."
+        }
+      },
+      "required": [
+        "id",
+        "userProfileId",
+        "relaxationTechniqueId"
+      ]
+    },
+    "ChatSession": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ChatSession",
+      "type": "object",
+      "description": "Represents a chat session between the user and the AI assistant.",
+      "properties": {
+        "id": {
           "type": "string",
-          "description": "Timestamp indicating when the user last practiced this technique.",
+          "description": "Unique identifier for the ChatSession entity."
+        },
+        "userProfileId": {
+          "type": "string",
+          "description": "Reference to UserProfile. (Relationship: UserProfile 1:N ChatSession)"
+        },
+        "startTime": {
+          "type": "string",
+          "description": "Timestamp indicating when the chat session started.",
+          "format": "date-time"
+        },
+        "endTime": {
+          "type": "string",
+          "description": "Timestamp indicating when the chat session ended.",
           "format": "date-time"
         }
       },
       "required": [
         "id",
-        "userId",
-        "techniqueId"
+        "userProfileId",
+        "startTime"
       ]
     },
     "ChatMessage": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "ChatMessage",
       "type": "object",
-      "description": "Represents a message exchanged within the AI chat interface.",
+      "description": "Represents a message within a chat session.",
       "properties": {
         "id": {
           "type": "string",
           "description": "Unique identifier for the ChatMessage entity."
         },
-        "userId": {
+        "chatSessionId": {
           "type": "string",
-          "description": "Reference to UserProfile. (Relationship: UserProfile 1:N ChatMessage)"
-        },
-        "message": {
-          "type": "string",
-          "description": "The content of the chat message."
+          "description": "Reference to ChatSession. (Relationship: ChatSession 1:N ChatMessage)"
         },
         "sender": {
           "type": "string",
-          "description": "Indicates who sent the message ('user' or 'ai')."
+          "description": "Indicates who sent the message (user or AI)."
+        },
+        "messageText": {
+          "type": "string",
+          "description": "The content of the message."
         },
         "timestamp": {
           "type": "string",
@@ -188,114 +216,138 @@
       },
       "required": [
         "id",
-        "userId",
-        "message",
+        "chatSessionId",
         "sender",
+        "messageText",
         "timestamp"
       ]
     }
   },
   "auth": {
     "providers": [
-      "phone",
+      "password",
       "anonymous"
     ]
   },
   "firestore": {
     "structure": [
       {
-        "path": "/users/{userId}",
+        "path": "/users/{userId}/user_profile",
         "definition": {
           "entityName": "UserProfile",
           "schema": {
             "$ref": "#/backend/entities/UserProfile"
           },
-          "description": "Stores user profile information.  Accessible only by the user. Includes 'phoneNumber'.",
+          "description": "Stores user profile information. Only the user can read/write their own profile.",
           "params": [
             {
               "name": "userId",
-              "description": "The unique identifier for the user."
+              "description": "The unique identifier of the user."
             }
           ]
         }
       },
       {
-        "path": "/users/{userId}/moodEntries/{moodEntryId}",
+        "path": "/users/{userId}/mood_entries/{moodEntryId}",
         "definition": {
           "entityName": "MoodEntry",
           "schema": {
             "$ref": "#/backend/entities/MoodEntry"
           },
-          "description": "Stores mood entries for a specific user. Accessible only by the user.",
+          "description": "Stores mood entries for a specific user. Only the user can read/write their own mood entries.",
           "params": [
             {
               "name": "userId",
-              "description": "The unique identifier for the user."
+              "description": "The unique identifier of the user."
             },
             {
               "name": "moodEntryId",
-              "description": "The unique identifier for the mood entry."
+              "description": "The unique identifier of the mood entry."
             }
           ]
         }
       },
       {
-        "path": "/users/{userId}/techniques/{techniqueId}",
-        "definition": {
-          "entityName": "UserTechnique",
-          "schema": {
-            "$ref": "#/backend/entities/UserTechnique"
-          },
-          "description": "Stores user-specific data for relaxation techniques. Accessible only by the user.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier for the user."
-            },
-            {
-              "name": "techniqueId",
-              "description": "The unique identifier for the user technique."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/users/{userId}/chatMessages/{chatMessageId}",
-        "definition": {
-          "entityName": "ChatMessage",
-          "schema": {
-            "$ref": "#/backend/entities/ChatMessage"
-          },
-          "description": "Stores chat messages for a specific user. Accessible only by the user.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier for the user."
-            },
-            {
-              "name": "chatMessageId",
-              "description": "The unique identifier for the chat message."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/relaxationTechniques/{relaxationTechniqueId}",
+        "path": "/relaxation_techniques/{relaxationTechniqueId}",
         "definition": {
           "entityName": "RelaxationTechnique",
           "schema": {
             "$ref": "#/backend/entities/RelaxationTechnique"
           },
-          "description": "Stores publicly available relaxation techniques. Accessible to all users.",
+          "description": "Stores globally available relaxation techniques. No user-specific authorization required.",
           "params": [
             {
               "name": "relaxationTechniqueId",
-              "description": "The unique identifier for the relaxation technique."
+              "description": "The unique identifier of the relaxation technique."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/technique_preferences/{userTechniquePreferenceId}",
+        "definition": {
+          "entityName": "UserTechniquePreference",
+          "schema": {
+            "$ref": "#/backend/entities/UserTechniquePreference"
+          },
+          "description": "Stores user-specific preferences for relaxation techniques. Only the user can read/write their own preferences.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            },
+            {
+              "name": "userTechniquePreferenceId",
+              "description": "The unique identifier of the user technique preference."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/chat_sessions/{chatSessionId}",
+        "definition": {
+          "entityName": "ChatSession",
+          "schema": {
+            "$ref": "#/backend/entities/ChatSession"
+          },
+          "description": "Stores chat sessions for a specific user. Only the user can read/write their own chat sessions.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            },
+            {
+              "name": "chatSessionId",
+              "description": "The unique identifier of the chat session."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/chat_sessions/{chatSessionId}/messages/{messageId}",
+        "definition": {
+          "entityName": "ChatMessage",
+          "schema": {
+            "$ref": "#/backend/entities/ChatMessage"
+          },
+          "description": "Stores messages within a chat session for a specific user. Only the user can read/write messages within their own chat sessions.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            },
+            {
+              "name": "chatSessionId",
+              "description": "The unique identifier of the chat session."
+            },
+            {
+              "name": "messageId",
+              "description": "The unique identifier of the message."
             }
           ]
         }
       }
     ],
-    "reasoning": "The Firestore structure prioritizes authorization independence and clarity for secure and scalable data management within the Serenify application. Path-based ownership is used for user-specific data (MoodEntry, UserTechnique, ChatMessage) to ensure that only the user has access to their own data. The UserProfile data includes the user's phone number as requested, but is stored separately for authentication purposes. All entities related to a user are stored under the /users/{userId} path to ensure proper ownership and data segregation. This eliminates the need for complex `get()` calls in security rules, which enables atomic operations and simplifies debugging.\n\nSpecifically, the `/users/{userId}/moodEntries/{moodEntryId}` path provides authorization independence because access control can be determined solely based on the `userId` in the path. Similarly, `/users/{userId}/techniques/{techniqueId}` and `/users/{userId}/chatMessages/{chatMessageId}` use the same approach. This design adheres to the principle of Authorization Independence, making rules simpler and more robust.\n\nThe structure supports the required QAPs (Queries and Permissions) by segregating data based on ownership. List operations are secured because each collection is scoped to a specific user. For example, listing mood entries under `/users/{userId}/moodEntries` only returns entries associated with that user, and the security rules can easily enforce that only the authenticated user can access their own mood entries."
+    "reasoning": "The Firestore structure is designed to ensure authorization independence, clarity, and scalability, aligning with the core design principles. User profiles and associated data (mood entries, preferences, chat sessions, messages) are stored under the `/users/{userId}` path to establish clear ownership and simplify security rules. Relaxation techniques are stored in a separate `/relaxation_techniques` collection and are accessible globally.\n\n**Authorization Independence:**\n*   `UserProfile` data is stored under `/users/{userId}`.  Access control can rely solely on `request.auth.uid == userId` without needing to `get()` any parent document.\n*   `MoodEntry`, `UserTechniquePreference`, `ChatSession`, and `ChatMessage` entities are located under the `/users/{userId}` collection. This allows the security rules to validate the user's `request.auth.uid` against the `userId` without needing to read any other documents.\n\n**QAPs (Rules are not Filters):**\n*   The segregation of user-owned data under `/users/{userId}` ensures secure `list` operations. Rules can easily enforce that a user can only `list` documents they own, without needing to filter results based on document content.  Relaxation techniques exist in the `/relaxation_techniques` which are not user specific and can be globally accessed.\n\n**Other Considerations:**\n*   Timestamps (`createdAt`, `updatedAt`, `timestamp`) can be enforced in rules to ensure data integrity.\n*   The structure explicitly models the relationships between entities, making it clear how data is organized and accessed."
   }
 }
