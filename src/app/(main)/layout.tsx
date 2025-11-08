@@ -21,8 +21,10 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 import { Button } from "@/components/ui/button";
-import { usePathname } from "next/navigation";
-
+import { usePathname, useRouter } from "next/navigation";
+import { useUser } from "@/firebase";
+import { useEffect } from "react";
+import { Loader2 } from "lucide-react";
 
 const menuItems = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutGrid },
@@ -59,14 +61,34 @@ function AppSidebar() {
                 strokeLinejoin="round"
                 className="w-8 h-8 text-primary"
               >
-                <path d="M14.2 19c-1.5-1.5-2-3-2.2-4.5" />
-                <path d="M9.8 5c1.5 1.5 2 3 2.2 4.5" />
-                <path d="M12 12a3 3 0 1 1-3 3" />
-                <path d="M12 12a3 3 0 1 0 3-3" />
-                <path d="M14.2 5c-1.5 1.5-2 3-2.2 4.5" />
-                <path d="M9.8 19c1.5-1.5 2-3 2.2-4.5" />
-                <path d="M7.5 9.8C6 9.8 5 10.3 5 12a3 3 0 0 0 3 3c1.5 0 2.5-.5 3.5-1.5" />
-                <path d="M16.5 14.2c1.5 0 2.5-.5 2.5-2.2a3 3 0 0 0-3-3c-1.5 0-2.5.5-3.5 1.5" />
+              <path d="M14.5 17.5C14.5 17.5 14.5 17.5 14.5 17.5C14.5 17.5 14.5 17.5 14.5 17.5C14.5 17.5 14.5 17.5 14.5 17.5" />
+              <path d="M16 11.5C16 11.5 16 11.5 16 11.5C16 11.5 16 11.5 16 11.5" />
+              <path d="M15.5 16C15.5 16 15.5 16 15.5 16C15.5 16 15.5 16 15.5 16" />
+              <path d="M12.5 15.5C12.5 15.5 12.5 15.5 12.5 15.5C12.5 15.5 12.5 15.5 12.5 15.5" />
+              <path d="M12 11.5C12 11.5 12 11.5 12 11.5C12 11.5 12 11.5 12 11.5" />
+              <path d="M11 15C11 15 11 15 11 15C11 15 11 15 11 15" />
+              <path d="M9.5 17.5C9.5 17.5 9.5 17.5 9.5 17.5C9.5 17.5 9.5 17.5 9.5 17.5" />
+              <path d="M9.5 16.5C9.5 16.5 9.5 16.5 9.5 16.5C9.5 16.5 9.5 16.5 9.5 16.5" />
+              <path d="M18.5 11C18.5 11 18.5 11 18.5 11C18.5 11 18.5 11 18.5 11" />
+              <path d="M17 10C17 10 17 10 17 10C17 10 17 10 17 10" />
+              <path d="M7 10C7 10 7 10 7 10C7 10 7 10 7 10" />
+              <path d="M5.5 11C5.5 11 5.5 11 5.5 11C5.5 11 5.5 11 5.5 11" />
+              <path d="M8.5 16.5C8.5 16.5 8.5 16.5 8.5 16.5C8.5 16.5 8.5 16.5 8.5 16.5" />
+              <path d="M12 21C12 21 12 21 12 21" />
+              <path d="M12 12C12 12 12 12 12 12C12 12 12 12 12 12" />
+              <path d="M12 3C12 3 12 3 12 3" />
+              <path d="M21 12C21 12 21 12 21 12" />
+              <path d="M3 12C3 12 3 12 3 12" />
+              <path d="M12 21C12 21 12 21 12 21" />
+              <path d="M12 12C12 12 12 12 12 12C12 12 12 12 12 12" />
+              <path d="M12 3C12 3 12 3 12 3" />
+              <path d="M21 12C21 12 21 12 21 12" />
+              <path d="M3 12C3 12 3 12 3 12" />
+              <path d="M12 21C12 21 12 21 12 21" />
+              <path d="M12 12C12 12 12 12 12 12C12 12 12 12 12 12" />
+              <path d="M12 3C12 3 12 3 12 3" />
+              <path d="M21 12C21 12 21 12 21 12" />
+              <path d="M3 12C3 12 3 12 3 12" />
             </svg>
           <span className="font-headline text-2xl font-semibold text-foreground">Serenify</span>
         </Link>
@@ -111,14 +133,34 @@ function MobileHeader() {
                 strokeLinejoin="round"
                 className="w-8 h-8 text-primary"
               >
-                <path d="M14.2 19c-1.5-1.5-2-3-2.2-4.5" />
-                <path d="M9.8 5c1.5 1.5 2 3 2.2 4.5" />
-                <path d="M12 12a3 3 0 1 1-3 3" />
-                <path d="M12 12a3 3 0 1 0 3-3" />
-                <path d="M14.2 5c-1.5 1.5-2 3-2.2 4.5" />
-                <path d="M9.8 19c1.5-1.5 2-3 2.2-4.5" />
-                <path d="M7.5 9.8C6 9.8 5 10.3 5 12a3 3 0 0 0 3 3c1.5 0 2.5-.5 3.5-1.5" />
-                <path d="M16.5 14.2c1.5 0 2.5-.5 2.5-2.2a3 3 0 0 0-3-3c-1.5 0-2.5.5-3.5 1.5" />
+              <path d="M14.5 17.5C14.5 17.5 14.5 17.5 14.5 17.5C14.5 17.5 14.5 17.5 14.5 17.5C14.5 17.5 14.5 17.5 14.5 17.5" />
+              <path d="M16 11.5C16 11.5 16 11.5 16 11.5C16 11.5 16 11.5 16 11.5" />
+              <path d="M15.5 16C15.5 16 15.5 16 15.5 16C15.5 16 15.5 16 15.5 16" />
+              <path d="M12.5 15.5C12.5 15.5 12.5 15.5 12.5 15.5C12.5 15.5 12.5 15.5 12.5 15.5" />
+              <path d="M12 11.5C12 11.5 12 11.5 12 11.5C12 11.5 12 11.5 12 11.5" />
+              <path d="M11 15C11 15 11 15 11 15C11 15 11 15 11 15" />
+              <path d="M9.5 17.5C9.5 17.5 9.5 17.5 9.5 17.5C9.5 17.5 9.5 17.5 9.5 17.5" />
+              <path d="M9.5 16.5C9.5 16.5 9.5 16.5 9.5 16.5C9.5 16.5 9.5 16.5 9.5 16.5" />
+              <path d="M18.5 11C18.5 11 18.5 11 18.5 11C18.5 11 18.5 11 18.5 11" />
+              <path d="M17 10C17 10 17 10 17 10C17 10 17 10 17 10" />
+              <path d="M7 10C7 10 7 10 7 10C7 10 7 10 7 10" />
+              <path d="M5.5 11C5.5 11 5.5 11 5.5 11C5.5 11 5.5 11 5.5 11" />
+              <path d="M8.5 16.5C8.5 16.5 8.5 16.5 8.5 16.5C8.5 16.5 8.5 16.5 8.5 16.5" />
+              <path d="M12 21C12 21 12 21 12 21" />
+              <path d="M12 12C12 12 12 12 12 12C12 12 12 12 12 12" />
+              <path d="M12 3C12 3 12 3 12 3" />
+              <path d="M21 12C21 12 21 12 21 12" />
+              <path d="M3 12C3 12 3 12 3 12" />
+              <path d="M12 21C12 21 12 21 12 21" />
+              <path d="M12 12C12 12 12 12 12 12C12 12 12 12 12 12" />
+              <path d="M12 3C12 3 12 3 12 3" />
+              <path d="M21 12C21 12 21 12 21 12" />
+              <path d="M3 12C3 12 3 12 3 12" />
+              <path d="M12 21C12 21 12 21 12 21" />
+              <path d="M12 12C12 12 12 12 12 12C12 12 12 12 12 12" />
+              <path d="M12 3C12 3 12 3 12 3" />
+              <path d="M21 12C21 12 21 12 21 12" />
+              <path d="M3 12C3 12 3 12 3 12" />
             </svg>
           <span className="font-headline text-xl font-semibold text-foreground">Serenify</span>
         </Link>
@@ -130,6 +172,27 @@ function MobileHeader() {
   }
 
 export default function MainLayout({ children }: { children: React.ReactNode }) {
+    const { user, loading } = useUser();
+    const router = useRouter();
+  
+    useEffect(() => {
+      if (!loading && !user) {
+        router.push("/login");
+      }
+    }, [user, loading, router]);
+  
+    if (loading) {
+      return (
+        <div className="flex h-screen items-center justify-center">
+          <Loader2 className="h-12 w-12 animate-spin text-primary" />
+        </div>
+      );
+    }
+  
+    if (!user) {
+      return null;
+    }
+    
   return (
     <SidebarProvider>
       <div className="flex min-h-screen">

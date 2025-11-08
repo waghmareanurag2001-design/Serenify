@@ -7,12 +7,28 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { User, Bell, Shield, LogOut } from "lucide-react";
+import { useAuth, useUser } from "@/firebase";
+import { signOut } from "firebase/auth";
+import { useRouter } from "next/navigation";
 
 
 export default function ProfilePage() {
+  const auth = useAuth();
+  const { user } = useUser();
+  const router = useRouter();
+
+  const handleLogout = async () => {
+    if (auth) {
+      await signOut(auth);
+      router.push('/login');
+    }
+  };
   
   const getInitials = (name: string | null | undefined) => {
-    if (!name) return "U";
+    if (!name) {
+       if (user?.phoneNumber) return "P";
+       return "U";
+    }
     const names = name.split(' ');
     if (names.length > 1) {
       return names[0][0] + names[names.length - 1][0];
@@ -41,19 +57,19 @@ export default function ProfilePage() {
             <CardContent className="space-y-6">
               <div className="flex items-center gap-6">
                 <Avatar className="w-20 h-20">
-                  <AvatarImage src={`https://picsum.photos/seed/placeholder-user/200`} alt="User avatar" />
-                  <AvatarFallback>{"U"}</AvatarFallback>
+                  <AvatarImage src={user?.photoURL ?? `https://picsum.photos/seed/placeholder-user/200`} alt="User avatar" />
+                  <AvatarFallback>{getInitials(user?.displayName)}</AvatarFallback>
                 </Avatar>
                 <Button variant="outline">Change Photo</Button>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label htmlFor="name">Name</Label>
-                  <Input id="name" defaultValue={"User"} />
+                  <Input id="name" defaultValue={user?.displayName ?? "User"} />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="phone">Phone Number</Label>
-                  <Input id="phone" type="tel" defaultValue={""} disabled />
+                  <Input id="phone" type="tel" defaultValue={user?.phoneNumber ?? ""} disabled />
                 </div>
               </div>
               <Button>Save Changes</Button>
@@ -86,7 +102,7 @@ export default function ProfilePage() {
               <CardTitle className="font-headline flex items-center gap-2"><Shield/> Account Actions</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              <Button variant="destructive" className="w-full justify-start gap-2">
+              <Button variant="destructive" className="w-full justify-start gap-2" onClick={handleLogout}>
                 <LogOut className="w-4 h-4" /> Log Out
               </Button>
             </CardContent>
