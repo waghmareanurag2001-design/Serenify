@@ -6,27 +6,18 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
-import { User, Bell, Shield, LogOut } from "lucide-react";
+import { User, Bell, Shield, LogIn } from "lucide-react";
 import { useAuth, useUser } from "@/firebase";
-import { signOut } from "firebase/auth";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 
 export default function ProfilePage() {
-  const auth = useAuth();
   const { user } = useUser();
-  const router = useRouter();
-
-  const handleLogout = async () => {
-    if (auth) {
-      await signOut(auth);
-      router.push('/login');
-    }
-  };
   
   const getInitials = (name: string | null | undefined) => {
     if (!name) {
-       if (user?.phoneNumber) return "P";
+       if (user?.isAnonymous) return "A";
        return "U";
     }
     const names = name.split(' ');
@@ -60,19 +51,15 @@ export default function ProfilePage() {
                   <AvatarImage src={user?.photoURL ?? `https://picsum.photos/seed/placeholder-user/200`} alt="User avatar" />
                   <AvatarFallback>{getInitials(user?.displayName)}</AvatarFallback>
                 </Avatar>
-                <Button variant="outline">Change Photo</Button>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label htmlFor="name">Name</Label>
-                  <Input id="name" defaultValue={user?.displayName ?? "User"} />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="phone">Phone Number</Label>
-                  <Input id="phone" type="tel" defaultValue={user?.phoneNumber ?? ""} disabled />
+                <div>
+                    <p className="text-sm text-muted-foreground">You are currently signed in as an anonymous user.</p>
+                     <Button asChild variant="link" className="p-0 h-auto">
+                        <Link href="/login">
+                            Sign in to save your progress
+                        </Link>
+                     </Button>
                 </div>
               </div>
-              <Button>Save Changes</Button>
             </CardContent>
           </Card>
 
@@ -102,9 +89,11 @@ export default function ProfilePage() {
               <CardTitle className="font-headline flex items-center gap-2"><Shield/> Account Actions</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              <Button variant="destructive" className="w-full justify-start gap-2" onClick={handleLogout}>
-                <LogOut className="w-4 h-4" /> Log Out
-              </Button>
+                <Button asChild className="w-full justify-start gap-2">
+                    <Link href="/login">
+                        <LogIn className="w-4 h-4" /> Sign In or Create Account
+                    </Link>
+                </Button>
             </CardContent>
           </Card>
         </div>

@@ -22,9 +22,10 @@ import {
 } from "@/components/ui/sidebar";
 import { Button } from "@/components/ui/button";
 import { usePathname, useRouter } from "next/navigation";
-import { useUser } from "@/firebase";
+import { useUser, useAuth } from "@/firebase";
 import { useEffect } from "react";
 import { Loader2 } from "lucide-react";
+import { initiateAnonymousSignIn } from "@/firebase/non-blocking-login";
 
 const menuItems = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutGrid },
@@ -172,14 +173,14 @@ function MobileHeader() {
   }
 
 export default function MainLayout({ children }: { children: React.ReactNode }) {
+    const auth = useAuth();
     const { user, loading } = useUser();
-    const router = useRouter();
-  
+    
     useEffect(() => {
-      if (!loading && !user) {
-        router.push("/login");
+      if (auth && !user && !loading) {
+        initiateAnonymousSignIn(auth);
       }
-    }, [user, loading, router]);
+    }, [auth, user, loading]);
   
     if (loading) {
       return (
@@ -187,10 +188,6 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
           <Loader2 className="h-12 w-12 animate-spin text-primary" />
         </div>
       );
-    }
-  
-    if (!user) {
-      return null;
     }
     
   return (
