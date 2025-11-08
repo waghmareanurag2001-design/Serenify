@@ -1,8 +1,11 @@
+
+"use client";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { ArrowRight, HeartPulse, MessageSquare, Sparkles, TrendingUp } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { useState, useEffect } from 'react';
 
 const featureCards = [
   {
@@ -37,15 +40,19 @@ const featureCards = [
 
 
 export default function DashboardPage() {
-  const currentHour = new Date().getHours();
-  let greeting;
-  if (currentHour < 12) {
-    greeting = "Good Morning";
-  } else if (currentHour < 18) {
-    greeting = "Good Afternoon";
-  } else {
-    greeting = "Good Evening";
-  }
+  const [greeting, setGreeting] = useState("Hello");
+
+  useEffect(() => {
+    const currentHour = new Date().getHours();
+    if (currentHour < 12) {
+      setGreeting("Good Morning");
+    } else if (currentHour < 18) {
+      setGreeting("Good Afternoon");
+    } else {
+      setGreeting("Good Evening");
+    }
+  }, []);
+  
 
   return (
     <main className="p-4 sm:p-6 md:p-8">
@@ -91,7 +98,7 @@ export default function DashboardPage() {
             </CardHeader>
             <CardContent>
                 <blockquote className="text-center p-4 bg-accent/50 rounded-lg">
-                    <p className="text-xl italic text-accent-foreground/80">"I am in control of my thoughts and feelings. I choose peace."</p>
+                    <p className="text-xl italic text-accent-foreground/80">&quot;Today, I will be kind to myself and embrace the calm within.&quot;</p>
                 </blockquote>
             </CardContent>
         </Card>
