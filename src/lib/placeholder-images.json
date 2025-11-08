@@ -33,7 +33,7 @@
     {
       "id": "profile-avatar",
       "description": "A drawing of a lavender flower.",
-      "imageUrl": "https://images.unsplash.com/photo-1598971428382-27a3371465b1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxsYXZlbmRlciUyMGRyYXdpbmd8ZW58MHx8fHwxNzYyODg3NDEzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1627191199321-bf45e4a8330c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxsYXZlbmRlciUyMGRyYXdpbmd8ZW58MHx8fHwxNzYyODg3NDEzfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "lavender drawing"
     }
   ]
