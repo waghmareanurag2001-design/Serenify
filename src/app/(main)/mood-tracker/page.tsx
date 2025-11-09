@@ -28,10 +28,11 @@ import {
 } from "@/components/ui/form";
 import { Textarea } from "@/components/ui/textarea";
 import { Slider } from "@/components/ui/slider";
-import { Loader2, Wand2, Lightbulb, Activity } from "lucide-react";
+import { Loader2, Wand2, Lightbulb, Activity, AlertTriangle } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
 import { useUser, useFirestore, addDocumentNonBlocking } from "@/firebase";
 import { collection, doc } from "firebase/firestore";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 const formSchema = z.object({
   text: z.string().min(10, {
@@ -105,6 +106,14 @@ export default function MoodTrackerPage() {
             Let it all out. We're here to listen and help you understand your feelings.
           </p>
         </header>
+
+         <Alert variant="destructive" className="mb-8 bg-yellow-50 border-yellow-200 text-yellow-800 [&>svg]:text-yellow-600 dark:bg-yellow-950 dark:border-yellow-800 dark:text-yellow-200 dark:[&>svg]:text-yellow-400">
+            <AlertTriangle className="h-4 w-4" />
+            <AlertTitle className="font-bold">Important Disclaimer</AlertTitle>
+            <AlertDescription>
+                This tool is for journaling and self-reflection. It is not a substitute for professional medical advice. If you are in distress, please consult a qualified healthcare specialist.
+            </AlertDescription>
+        </Alert>
 
         <Card>
           <Form {...form}>

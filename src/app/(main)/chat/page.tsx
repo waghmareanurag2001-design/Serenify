@@ -7,10 +7,11 @@ import {
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Send, User, Bot, Loader2 } from "lucide-react";
+import { Send, User, Bot, Loader2, AlertTriangle } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 interface Message {
   role: "user" | "assistant";
@@ -83,6 +84,14 @@ export default function ChatPage() {
           A safe space to talk about your feelings and get supportive guidance.
         </p>
       </div>
+
+       <Alert variant="destructive" className="mb-4 bg-yellow-50 border-yellow-200 text-yellow-800 [&>svg]:text-yellow-600 dark:bg-yellow-950 dark:border-yellow-800 dark:text-yellow-200 dark:[&>svg]:text-yellow-400">
+        <AlertTriangle className="h-4 w-4" />
+        <AlertTitle className="font-bold">Important Disclaimer</AlertTitle>
+        <AlertDescription>
+            This AI Coach is for supportive guidance and is not a replacement for professional medical advice. If you are in distress, please consult a qualified healthcare specialist.
+        </AlertDescription>
+      </Alert>
 
       <div className="flex-1 flex flex-col bg-card border rounded-lg overflow-hidden">
         <ScrollArea className="flex-1 p-4 md:p-6" ref={scrollAreaRef}>
