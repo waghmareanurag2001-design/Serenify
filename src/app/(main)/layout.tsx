@@ -60,9 +60,12 @@ function AppSidebar() {
             strokeLinejoin="round"
             className="w-8 h-8 text-primary"
           >
-            <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z" />
-            <path d="M12 18a6 6 0 1 1 6-6 6 6 0 0 1-6 6z" />
-            <path d="M12 14a2 2 0 1 1 2-2 2 2 0 0 1-2 2z" />
+            <path d="M12 22a2 2 0 0 1-2-2V10a2 2 0 0 1 4 0v10a2 2 0 0 1-2 2z" />
+            <path d="M16 10a4 4 0 1 0-8 0" />
+            <path d="M16 6a4 4 0 1 1-8 0" />
+            <path d="M12 2v4" />
+            <path d="m9.17 8 1.28-1.28" />
+            <path d="m14.83 8-1.28-1.28" />
           </svg>
           <span className="font-headline text-2xl font-semibold text-foreground">Serenify</span>
         </Link>
@@ -95,20 +98,23 @@ function MobileHeader() {
     return (
       <header className="md:hidden flex items-center justify-between p-4 border-b">
          <Link href="/dashboard" className="flex items-center gap-2">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="w-8 h-8 text-primary"
-          >
-            <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z" />
-            <path d="M12 18a6 6 0 1 1 6-6 6 6 0 0 1-6 6z" />
-            <path d="M12 14a2 2 0 1 1 2-2 2 2 0 0 1-2 2z" />
-          </svg>
+           <svg
+             xmlns="http://www.w3.org/2000/svg"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             strokeWidth="1.5"
+             strokeLinecap="round"
+             strokeLinejoin="round"
+             className="w-8 h-8 text-primary"
+           >
+             <path d="M12 22a2 2 0 0 1-2-2V10a2 2 0 0 1 4 0v10a2 2 0 0 1-2 2z" />
+             <path d="M16 10a4 4 0 1 0-8 0" />
+             <path d="M16 6a4 4 0 1 1-8 0" />
+             <path d="M12 2v4" />
+             <path d="m9.17 8 1.28-1.28" />
+             <path d="m14.83 8-1.28-1.28" />
+           </svg>
           <span className="font-headline text-xl font-semibold text-foreground">Serenify</span>
         </Link>
         <Button variant="ghost" size="icon" onClick={toggleSidebar}>
