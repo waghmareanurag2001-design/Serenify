@@ -8,9 +8,31 @@ import {
   CardDescription,
 } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { CheckCircle2, Star, Zap, Loader2, TrendingUp, Smile, Meh, Heart } from 'lucide-react';
+import {
+  CheckCircle2,
+  Star,
+  Zap,
+  Loader2,
+  TrendingUp,
+  Smile,
+  Meh,
+  Heart,
+  Frown,
+  Annoyed,
+  Angry,
+  Dizzy,
+  Cloudy,
+  type LucideIcon,
+} from 'lucide-react';
 import { MoodTrendsChart } from './mood-trends-chart';
-import { useUser, useFirestore, useCollection, useMemoFirebase, WithId, useDoc } from '@/firebase';
+import {
+  useUser,
+  useFirestore,
+  useCollection,
+  useMemoFirebase,
+  WithId,
+  useDoc,
+} from '@/firebase';
 import { collection, query, doc } from 'firebase/firestore';
 import React from 'react';
 
@@ -63,52 +85,65 @@ const allAchievements: Achievement[] = [
 ];
 
 interface MoodEntry {
-    mood: string;
-    intensity: number;
-    timestamp: { toDate: () => Date };
+  mood: string;
+  intensity: number;
+  timestamp: { toDate: () => Date };
 }
 
 interface UserProfile {
-    lastDetectedMood?: string;
+  lastDetectedMood?: string;
 }
 
-function EncouragementMessage({ lastDetectedMood }: { lastDetectedMood?: string }) {
-    if (!lastDetectedMood) {
-        return null;
-    }
-    
-    const messages: { [key: string]: string } = {
-        sad: "It's okay to feel sad. Remember to be kind to yourself. This feeling will pass.",
-        anxious: "Feeling anxious is tough. Take a few deep breaths. You are safe and you will get through this.",
-        stressed: "Stress can be overwhelming. Try a short break or a quick walk. You've got this.",
-        overwhelmed: "It's completely normal to feel overwhelmed sometimes. Break things down into smaller steps.",
-        angry: "It's valid to feel angry. Try to channel that energy into something constructive, or simply allow yourself to feel it and let it go.",
-        lonely: "Feeling lonely is difficult. Remember that you are not alone in feeling this way. Consider reaching out to a friend or family member.",
-    };
+function EncouragementMessage({
+  lastDetectedMood,
+}: {
+  lastDetectedMood?: string;
+}) {
+  if (!lastDetectedMood) {
+    return null;
+  }
 
-    const message = messages[lastDetectedMood.toLowerCase()];
+  const messages: { [key: string]: string } = {
+    sad: "It's okay to feel sad. Remember to be kind to yourself. This feeling will pass.",
+    anxious:
+      'Feeling anxious is tough. Take a few deep breaths. You are safe and you will get through this.',
+    stressed:
+      "Stress can be overwhelming. Try a short break or a quick walk. You've got this.",
+    overwhelmed:
+      "It's completely normal to feel overwhelmed sometimes. Break things down into smaller steps.",
+    angry:
+      "It's valid to feel angry. Try to channel that energy into something constructive, or simply allow yourself to feel it and let it go.",
+    lonely:
+      'Feeling lonely is difficult. Remember that you are not alone in feeling this way. Consider reaching out to a friend or family member.',
+  };
 
-    if (!message) {
-        return null;
-    }
+  const message = messages[lastDetectedMood.toLowerCase()];
 
-    return (
-        <Card className="lg:col-span-2 bg-accent/50 border-accent">
-            <CardHeader>
-                <CardTitle className="font-headline flex items-center gap-2">
-                    <Heart className="text-primary" /> A Little Encouragement
-                </CardTitle>
-            </CardHeader>
-            <CardContent>
-                <p className="text-lg text-accent-foreground/90">{message}</p>
-            </CardContent>
-        </Card>
-    );
+  if (!message) {
+    return null;
+  }
+
+  return (
+    <Card className="lg:col-span-2 bg-accent/50 border-accent">
+      <CardHeader>
+        <CardTitle className="font-headline flex items-center gap-2">
+          <Heart className="text-primary" /> A Little Encouragement
+        </CardTitle>
+      </CardHeader>
+      <CardContent>
+        <p className="text-lg text-accent-foreground/90">{message}</p>
+      </CardContent>
+    </Card>
+  );
 }
 
-
-function Achievements({ moodEntries, isLoading }: { moodEntries: WithId<any>[], isLoading: boolean}) {
-
+function Achievements({
+  moodEntries,
+  isLoading,
+}: {
+  moodEntries: WithId<any>[];
+  isLoading: boolean;
+}) {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center h-24">
@@ -141,87 +176,124 @@ function Achievements({ moodEntries, isLoading }: { moodEntries: WithId<any>[], 
   );
 }
 
-function MoodStatistics({ moodEntries, isLoading }: { moodEntries: WithId<MoodEntry>[] | null, isLoading: boolean }) {
-    const stats = React.useMemo(() => {
-        if (!moodEntries || moodEntries.length === 0) {
-            return { frequentMood: null, averageIntensity: 0 };
-        }
-
-        const moodCounts: { [key: string]: number } = {};
-        let totalIntensity = 0;
-
-        moodEntries.forEach(entry => {
-            moodCounts[entry.mood] = (moodCounts[entry.mood] || 0) + 1;
-            totalIntensity += entry.intensity;
-        });
-
-        const frequentMood = Object.keys(moodCounts).length > 0
-            ? Object.keys(moodCounts).reduce((a, b) => moodCounts[a] > moodCounts[b] ? a : b)
-            : null;
-        const averageIntensity = moodEntries.length > 0 ? totalIntensity / moodEntries.length : 0;
-
-        return { frequentMood, averageIntensity };
-    }, [moodEntries]);
-
-    if (isLoading) {
-        return (
-            <div className="flex items-center justify-center h-24">
-                <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
-            </div>
-        );
-    }
-    
+function MoodStatistics({
+  moodEntries,
+  isLoading,
+}: {
+  moodEntries: WithId<MoodEntry>[] | null;
+  isLoading: boolean;
+}) {
+  const stats = React.useMemo(() => {
     if (!moodEntries || moodEntries.length === 0) {
-        return (
-             <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-center p-8">
-                <TrendingUp className="w-12 h-12 text-muted-foreground" />
-                <h3 className="font-headline text-xl font-bold">No Mood Data Yet</h3>
-                <p className="text-muted-foreground">Log your mood to see your stats here.</p>
-            </div>
-        )
+      return { frequentMood: null, averageIntensity: 0 };
     }
 
+    const moodCounts: { [key: string]: number } = {};
+    let totalIntensity = 0;
+
+    moodEntries.forEach((entry) => {
+      const mood = entry.mood.toLowerCase();
+      moodCounts[mood] = (moodCounts[mood] || 0) + 1;
+      totalIntensity += entry.intensity;
+    });
+
+    const frequentMood =
+      Object.keys(moodCounts).length > 0
+        ? Object.keys(moodCounts).reduce((a, b) =>
+            moodCounts[a] > moodCounts[b] ? a : b
+          )
+        : null;
+    const averageIntensity =
+      moodEntries.length > 0 ? totalIntensity / moodEntries.length : 0;
+
+    return { frequentMood, averageIntensity };
+  }, [moodEntries]);
+
+  const MoodIcon = React.useMemo((): LucideIcon => {
+    const moodMap: { [key: string]: LucideIcon } = {
+      happy: Smile,
+      sad: Frown,
+      anxious: Annoyed,
+      stressed: Annoyed,
+      angry: Angry,
+      overwhelmed: Dizzy,
+      lonely: Cloudy,
+      calm: Smile,
+      relaxed: Smile,
+      content: Smile,
+    };
+    if (stats.frequentMood && moodMap[stats.frequentMood]) {
+      return moodMap[stats.frequentMood];
+    }
+    return Smile;
+  }, [stats.frequentMood]);
+
+  if (isLoading) {
     return (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="flex items-center gap-4 p-4 bg-background rounded-lg border">
-                <div className="bg-primary/10 p-3 rounded-lg">
-                    <Smile className="w-6 h-6 text-primary" />
-                </div>
-                <div>
-                    <p className="text-sm text-muted-foreground">Most Frequent Mood</p>
-                    <p className="text-xl font-bold capitalize">{stats.frequentMood || 'N/A'}</p>
-                </div>
-            </div>
-            <div className="flex items-center gap-4 p-4 bg-background rounded-lg border">
-                <div className="bg-primary/10 p-3 rounded-lg">
-                    <Meh className="w-6 h-6 text-primary" />
-                </div>
-                <div>
-                    <p className="text-sm text-muted-foreground">Average Intensity</p>
-                    <p className="text-xl font-bold">{stats.averageIntensity.toFixed(1)} / 5</p>
-                </div>
-            </div>
-        </div>
+      <div className="flex items-center justify-center h-24">
+        <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+      </div>
     );
+  }
+
+  if (!moodEntries || moodEntries.length === 0) {
+    return (
+      <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-center p-8">
+        <TrendingUp className="w-12 h-12 text-muted-foreground" />
+        <h3 className="font-headline text-xl font-bold">No Mood Data Yet</h3>
+        <p className="text-muted-foreground">
+          Log your mood to see your stats here.
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="flex items-center gap-4 p-4 bg-background rounded-lg border">
+        <div className="bg-primary/10 p-3 rounded-lg">
+          <MoodIcon className="w-6 h-6 text-primary" />
+        </div>
+        <div>
+          <p className="text-sm text-muted-foreground">Most Frequent Mood</p>
+          <p className="text-xl font-bold capitalize">
+            {stats.frequentMood || 'N/A'}
+          </p>
+        </div>
+      </div>
+      <div className="flex items-center gap-4 p-4 bg-background rounded-lg border">
+        <div className="bg-primary/10 p-3 rounded-lg">
+          <Meh className="w-6 h-6 text-primary" />
+        </div>
+        <div>
+          <p className="text-sm text-muted-foreground">Average Intensity</p>
+          <p className="text-xl font-bold">
+            {stats.averageIntensity.toFixed(1)} / 5
+          </p>
+        </div>
+      </div>
+    </div>
+  );
 }
 
-
 export default function ProgressPage() {
-    const { user } = useUser();
-    const firestore = useFirestore();
+  const { user } = useUser();
+  const firestore = useFirestore();
 
-    const moodEntriesQuery = useMemoFirebase(() => {
-        if (!user || !firestore) return null;
-        return query(collection(firestore, `users/${user.uid}/mood_entries`));
-    }, [user, firestore]);
+  const moodEntriesQuery = useMemoFirebase(() => {
+    if (!user || !firestore) return null;
+    return query(collection(firestore, `users/${user.uid}/mood_entries`));
+  }, [user, firestore]);
 
-    const userProfileRef = useMemoFirebase(() => {
-        if (!user || !firestore) return null;
-        return doc(firestore, `users/${user.uid}/user_profile/${user.uid}`);
-    }, [user, firestore]);
+  const userProfileRef = useMemoFirebase(() => {
+    if (!user || !firestore) return null;
+    return doc(firestore, `users/${user.uid}/user_profile/${user.uid}`);
+  }, [user, firestore]);
 
-    const { data: moodEntries, isLoading: isLoadingMoods } = useCollection<MoodEntry>(moodEntriesQuery);
-    const { data: userProfile, isLoading: isLoadingProfile } = useDoc<UserProfile>(userProfileRef);
+  const { data: moodEntries, isLoading: isLoadingMoods } =
+    useCollection<MoodEntry>(moodEntriesQuery);
+  const { data: userProfile, isLoading: isLoadingProfile } =
+    useDoc<UserProfile>(userProfileRef);
 
   return (
     <main className="p-4 sm:p-6 md:p-8">
@@ -236,8 +308,8 @@ export default function ProgressPage() {
         </header>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-           <EncouragementMessage lastDetectedMood={userProfile?.lastDetectedMood} />
-           <Card className="lg:col-span-2">
+          <EncouragementMessage lastDetectedMood={userProfile?.lastDetectedMood} />
+          <Card className="lg:col-span-2">
             <CardHeader>
               <CardTitle className="font-headline">Mood Statistics</CardTitle>
               <CardDescription>
@@ -245,7 +317,10 @@ export default function ProgressPage() {
               </CardDescription>
             </CardHeader>
             <CardContent>
-                <MoodStatistics moodEntries={moodEntries} isLoading={isLoadingMoods} />
+              <MoodStatistics
+                moodEntries={moodEntries}
+                isLoading={isLoadingMoods}
+              />
             </CardContent>
           </Card>
           <Card className="lg:col-span-2">
@@ -257,7 +332,10 @@ export default function ProgressPage() {
             </CardHeader>
             <CardContent>
               <div className="h-[300px] w-full">
-                <MoodTrendsChart moodEntries={moodEntries} isLoading={isLoadingMoods} />
+                <MoodTrendsChart
+                  moodEntries={moodEntries}
+                  isLoading={isLoadingMoods}
+                />
               </div>
             </CardContent>
           </Card>
@@ -269,7 +347,10 @@ export default function ProgressPage() {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <Achievements moodEntries={moodEntries || []} isLoading={isLoadingMoods} />
+              <Achievements
+                moodEntries={moodEntries || []}
+                isLoading={isLoadingMoods}
+              />
             </CardContent>
           </Card>
         </div>
