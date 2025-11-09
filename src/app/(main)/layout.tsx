@@ -8,6 +8,7 @@ import {
   TrendingUp,
   User,
   PanelLeft,
+  Waves,
 } from "lucide-react";
 import {
   SidebarProvider,
@@ -36,6 +37,15 @@ const menuItems = [
   { href: "/profile", label: "Profile", icon: User },
 ];
 
+function Logo() {
+    return (
+        <div className="flex items-center gap-2">
+            <Waves className="w-8 h-8 text-primary" />
+            <span className="font-headline text-2xl font-semibold text-foreground">Serenify</span>
+        </div>
+    )
+}
+
 function AppSidebar() {
   const pathname = usePathname();
   const { isMobile, setOpenMobile } = useSidebar();
@@ -49,26 +59,8 @@ function AppSidebar() {
   return (
     <Sidebar>
       <SidebarHeader className="p-4">
-        <Link href="/dashboard" className="flex items-center gap-2">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="w-8 h-8 text-primary"
-          >
-            <path d="M3 12c.83.5 1.76.83 2.75.94" />
-            <path d="M12 12c-2-2.67-4-4-6-4-2.25 0-4.19 1.54-4.88 3.5" />
-            <path d="M21 12c-.83.5-1.76.83-2.75.94" />
-            <path d="M12 12c2-2.67 4-4 6-4 2.25 0 4.19 1.54 4.88 3.5" />
-            <path d="M18.25 12.94c.99-.11 1.92-.44 2.75-.94" />
-            <path d="M12 20c-2-2.67-4-4-6-4-2.25 0-4.19 1.54-4.88 3.5" />
-            <path d="M12 20c2-2.67 4-4 6-4 2.25 0 4.19 1.54 4.88 3.5" />
-          </svg>
-          <span className="font-headline text-2xl font-semibold text-foreground">Serenify</span>
+        <Link href="/dashboard">
+          <Logo />
         </Link>
       </SidebarHeader>
       <SidebarContent>
@@ -98,26 +90,8 @@ function MobileHeader() {
     const { toggleSidebar } = useSidebar();
     return (
       <header className="md:hidden flex items-center justify-between p-4 border-b">
-         <Link href="/dashboard" className="flex items-center gap-2">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="w-8 h-8 text-primary"
-          >
-            <path d="M3 12c.83.5 1.76.83 2.75.94" />
-            <path d="M12 12c-2-2.67-4-4-6-4-2.25 0-4.19 1.54-4.88 3.5" />
-            <path d="M21 12c-.83.5-1.76.83-2.75.94" />
-            <path d="M12 12c2-2.67 4-4 6-4 2.25 0 4.19 1.54 4.88 3.5" />
-            <path d="M18.25 12.94c.99-.11 1.92-.44 2.75-.94" />
-            <path d="M12 20c-2-2.67-4-4-6-4-2.25 0-4.19 1.54-4.88 3.5" />
-            <path d="M12 20c2-2.67 4-4 6-4 2.25 0 4.19 1.54 4.88 3.5" />
-          </svg>
-          <span className="font-headline text-xl font-semibold text-foreground">Serenify</span>
+         <Link href="/dashboard">
+          <Logo />
         </Link>
         <Button variant="ghost" size="icon" onClick={toggleSidebar}>
           <PanelLeft className="h-6 w-6" />
