@@ -3,11 +3,12 @@
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { ArrowRight, HeartPulse, MessageSquare, Sparkles, TrendingUp, Loader2 } from "lucide-react";
+import { ArrowRight, HeartPulse, MessageSquare, Sparkles, TrendingUp, Loader2, AlertTriangle } from "lucide-react";
 import { generateDailyAffirmation } from "@/ai/flows/generate-daily-affirmation";
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 const featureCards = [
   {
@@ -78,6 +79,18 @@ function DailyAffirmation() {
   )
 }
 
+function Disclaimer() {
+    return (
+        <Alert className="mt-8 bg-accent/50 border-accent/70 text-accent-foreground/80 [&>svg]:text-accent-foreground/80">
+            <AlertTriangle className="h-4 w-4" />
+            <AlertTitle className="font-bold">Important Disclaimer</AlertTitle>
+            <AlertDescription className="text-accent-foreground/70">
+                This app is for supportive guidance and self-reflection. It is not a replacement for professional medical advice. If you are in distress, please consult a qualified healthcare specialist.
+            </AlertDescription>
+        </Alert>
+    )
+}
+
 export default function DashboardPage() {
   return (
     <main className="p-4 sm:p-6 md:p-8">
@@ -118,6 +131,7 @@ export default function DashboardPage() {
         </div>
         
         <DailyAffirmation />
+        <Disclaimer />
       </div>
     </main>
   );
