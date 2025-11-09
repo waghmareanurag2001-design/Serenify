@@ -8,11 +8,12 @@ import {
   CardDescription,
 } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { CheckCircle2, Star, Zap, Loader2 } from 'lucide-react';
+import { CheckCircle2, Star, Zap, Loader2, TrendingUp, Smile, Meh } from 'lucide-react';
 import { MoodTrendsChart } from './mood-trends-chart';
 import { SessionStatsChart } from './session-stats-chart';
 import { useUser, useFirestore, useCollection, useMemoFirebase, WithId } from '@/firebase';
 import { collection, query } from 'firebase/firestore';
+import React from 'react';
 
 // Define the structure for an achievement
 interface Achievement {
@@ -102,6 +103,68 @@ function Achievements({ moodEntries, isLoading }: { moodEntries: WithId<any>[], 
   );
 }
 
+function MoodStatistics({ moodEntries, isLoading }: { moodEntries: WithId<MoodEntry>[] | null, isLoading: boolean }) {
+    const stats = React.useMemo(() => {
+        if (!moodEntries || moodEntries.length === 0) {
+            return { frequentMood: null, averageIntensity: 0 };
+        }
+
+        const moodCounts: { [key: string]: number } = {};
+        let totalIntensity = 0;
+
+        moodEntries.forEach(entry => {
+            moodCounts[entry.mood] = (moodCounts[entry.mood] || 0) + 1;
+            totalIntensity += entry.intensity;
+        });
+
+        const frequentMood = Object.keys(moodCounts).reduce((a, b) => moodCounts[a] > moodCounts[b] ? a : b);
+        const averageIntensity = totalIntensity / moodEntries.length;
+
+        return { frequentMood, averageIntensity };
+    }, [moodEntries]);
+
+    if (isLoading) {
+        return (
+            <div className="flex items-center justify-center h-24">
+                <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+            </div>
+        );
+    }
+    
+    if (!moodEntries || moodEntries.length === 0) {
+        return (
+             <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-center p-8">
+                <TrendingUp className="w-12 h-12 text-muted-foreground" />
+                <h3 className="font-headline text-xl font-bold">No Mood Data Yet</h3>
+                <p className="text-muted-foreground">Log your mood to see your stats here.</p>
+            </div>
+        )
+    }
+
+    return (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="flex items-center gap-4 p-4 bg-background rounded-lg border">
+                <div className="bg-primary/10 p-3 rounded-lg">
+                    <Smile className="w-6 h-6 text-primary" />
+                </div>
+                <div>
+                    <p className="text-sm text-muted-foreground">Most Frequent Mood</p>
+                    <p className="text-xl font-bold capitalize">{stats.frequentMood}</p>
+                </div>
+            </div>
+            <div className="flex items-center gap-4 p-4 bg-background rounded-lg border">
+                <div className="bg-primary/10 p-3 rounded-lg">
+                    <Meh className="w-6 h-6 text-primary" />
+                </div>
+                <div>
+                    <p className="text-sm text-muted-foreground">Average Intensity</p>
+                    <p className="text-xl font-bold">{stats.averageIntensity.toFixed(1)} / 5</p>
+                </div>
+            </div>
+        </div>
+    );
+}
+
 
 export default function ProgressPage() {
     const { user } = useUser();
@@ -127,6 +190,17 @@ export default function ProgressPage() {
         </header>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+           <Card className="lg:col-span-2">
+            <CardHeader>
+              <CardTitle className="font-headline">Mood Statistics</CardTitle>
+              <CardDescription>
+                A quick look at your overall mood patterns.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+                <MoodStatistics moodEntries={moodEntries} isLoading={isLoadingMoods} />
+            </CardContent>
+          </Card>
           <Card className="lg:col-span-2">
             <CardHeader>
               <CardTitle className="font-headline">Mood Trends</CardTitle>
