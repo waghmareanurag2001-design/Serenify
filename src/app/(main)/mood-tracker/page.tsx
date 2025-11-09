@@ -66,9 +66,15 @@ export default function MoodTrackerPage() {
 
       if (user && firestore) {
         const moodEntriesCollectionRef = collection(firestore, `users/${user.uid}/mood_entries`);
+        
+        let intensity = values.intensity[0];
+        if (result.mood.toLowerCase() === 'calm' && intensity > 2) {
+            intensity = 2;
+        }
+
         const moodEntryData = {
           mood: result.mood,
-          intensity: values.intensity[0],
+          intensity: intensity,
           note: values.text,
           timestamp: new Date(),
           userProfileId: user.uid,
@@ -79,7 +85,7 @@ export default function MoodTrackerPage() {
             const userProfileRef = doc(firestore, `users/${user.uid}/user_profile/${user.uid}`);
              addDocumentNonBlocking(collection(firestore, `users/${user.uid}/mood_entries`), { 
                 lastDetectedMood: result.mood,
-                intensity: values.intensity[0],
+                intensity: intensity,
                 note: values.text,
                 timestamp: new Date(),
                 userProfileId: user.uid,
