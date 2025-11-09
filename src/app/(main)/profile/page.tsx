@@ -90,18 +90,6 @@ export default function ProfilePage() {
     }
   }, [userProfile, user, form]);
 
-  const getInitials = (name: string | null | undefined) => {
-    if (!name) {
-      if (user?.isAnonymous) return "A";
-      return "U";
-    }
-    const names = name.split(" ");
-    if (names.length > 1) {
-      return names[0][0] + names[names.length - 1][0];
-    }
-    return name.substring(0, 2);
-  };
-
   async function onSubmit(values: z.infer<typeof profileFormSchema>) {
     if (!user || !firestore) {
       toast({
@@ -178,7 +166,9 @@ export default function ProfilePage() {
                       src={user?.photoURL ?? profileAvatar?.imageUrl}
                       alt="User avatar"
                     />
-                    <AvatarFallback>{getInitials(user?.displayName)}</AvatarFallback>
+                    <AvatarFallback>
+                      <User className="w-10 h-10 text-muted-foreground" />
+                    </AvatarFallback>
                   </Avatar>
                 </div>
                 <div>
