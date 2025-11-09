@@ -10,7 +10,6 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { CheckCircle2, Star, Zap, Loader2, TrendingUp, Smile, Meh, Heart } from 'lucide-react';
 import { MoodTrendsChart } from './mood-trends-chart';
-import { SessionStatsChart } from './session-stats-chart';
 import { useUser, useFirestore, useCollection, useMemoFirebase, WithId, useDoc } from '@/firebase';
 import { collection, query, doc } from 'firebase/firestore';
 import React from 'react';
@@ -262,20 +261,7 @@ export default function ProgressPage() {
               </div>
             </CardContent>
           </Card>
-          <Card>
-            <CardHeader>
-              <CardTitle className="font-headline">Session Statistics</CardTitle>
-              <CardDescription>
-                Types of relaxation techniques you've used.
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="h-[300px] w-full">
-                <SessionStatsChart />
-              </div>
-            </CardContent>
-          </Card>
-          <Card>
+          <Card className="lg:col-span-2">
             <CardHeader>
               <CardTitle className="font-headline">Achievements</CardTitle>
               <CardDescription>
