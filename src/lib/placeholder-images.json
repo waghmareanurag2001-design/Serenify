@@ -35,6 +35,12 @@
       "description": "A drawing of a lavender flower.",
       "imageUrl": "https://images.unsplash.com/photo-1627191199321-bf45e4a8330c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxsYXZlbmRlciUyMGRyYXdpbmd8ZW58MHx8fHwxNzYyODg3NDEzfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "lavender drawing"
+    },
+    {
+      "id": "hero-friends",
+      "description": "An illustration of two friends.",
+      "imageUrl": "https://storage.googleapis.com/res-studioui-rel-prod/user_code/d9904975-d14f-4d2d-94b2-031e8f6e8f49/e817cf7b-03b8-4c9f-b3a6-b52e3c0f4f91.png",
+      "imageHint": "friends illustration"
     }
   ]
 }
