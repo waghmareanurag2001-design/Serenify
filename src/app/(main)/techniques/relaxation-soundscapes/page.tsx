@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useRef } from "react";
@@ -11,20 +10,26 @@ import {
 import { Music, Play, Pause } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-// To add your own soundscapes, add new objects to this array.
-// 1. Give it a unique 'id'.
-// 2. Provide a 'title' and 'description' to be displayed.
-// 3. Most importantly, provide the 'audioUrl' pointing to your sound file.
-//    You can upload your files to a service like Firebase Storage to get a public URL.
-//
-// Example:
-// {
-//   id: "my-sound",
-//   title: "My Custom Sound",
-//   description: "A beautiful custom soundscape.",
-//   audioUrl: "https://your-storage-service.com/path/to/your/audio.mp3",
-// }
-const soundscapeThemes: { id: string; title: string; description: string; audioUrl: string }[] = [];
+const soundscapeThemes: { id: string; title: string; description: string; audioUrl: string }[] = [
+    {
+      id: "rain",
+      title: "Gentle Rain",
+      description: "Soothing rainfall to wash away stress.",
+      audioUrl: "https://cdn.pixabay.com/audio/2022/10/21/audio_1821a7195d.mp3",
+    },
+    {
+      id: "forest",
+      title: "Forest Ambience",
+      description: "The calming sounds of a vibrant forest.",
+      audioUrl: "https://cdn.pixabay.com/audio/2022/08/04/audio_3b998e1e39.mp3",
+    },
+    {
+      id: "ocean",
+      title: "Ocean Waves",
+      description: "Relax to the rhythm of ocean waves.",
+      audioUrl: "https://cdn.pixabay.com/audio/2024/02/09/audio_497a7a1332.mp3",
+    },
+];
 
 export default function RelaxationSoundscapesPage() {
   const [playingId, setPlayingId] = useState<string | null>(null);
