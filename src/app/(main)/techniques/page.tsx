@@ -40,18 +40,6 @@ const formSchema = z.object({
 
 const libraryItems = [
   {
-    title: "Guided Meditations",
-    description: "Follow along with our expert-led meditation sessions.",
-    image: PlaceHolderImages.find((img) => img.id === "meditation-card"),
-    href: "/techniques/guided-meditations",
-  },
-  {
-    title: "Relaxation Soundscapes",
-    description: "Immerse yourself in calming nature sounds and ambient music.",
-    image: PlaceHolderImages.find((img) => img.id === "sounds-card"),
-    href: "/techniques/relaxation-soundscapes",
-  },
-  {
     title: "Mindfulness Articles",
     description: "Read articles to deepen your understanding of stress management.",
     image: PlaceHolderImages.find((img) => img.id === "articles-card"),
