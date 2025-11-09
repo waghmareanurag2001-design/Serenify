@@ -55,6 +55,7 @@ const libraryItems = [
     title: "Mindfulness Articles",
     description: "Read articles to deepen your understanding of stress management.",
     image: PlaceHolderImages.find((img) => img.id === "articles-card"),
+    href: "/techniques/mindfulness-articles",
   },
 ];
 
@@ -198,7 +199,7 @@ export default function TechniquesPage() {
                 </CardHeader>
                 <CardFooter>
                     <Button asChild variant="secondary" className="w-full">
-                      <Link href={item.href || "#"}>{item.href ? "Browse" : "Coming Soon"}</Link>
+                      <Link href={item.href || "#"}>{item.href !== "#" ? "Browse" : "Coming Soon"}</Link>
                     </Button>
                 </CardFooter>
               </Card>
