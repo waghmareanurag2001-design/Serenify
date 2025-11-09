@@ -50,7 +50,7 @@ const generateSoundscapeAudioFlow = ai.defineFlow(
           responseModalities: ['AUDIO'],
           speechConfig: {
             voiceConfig: {
-              prebuiltVoiceConfig: { voiceName: 'Alloy' }, // A calm, neutral voice
+              prebuiltVoiceConfig: { voiceName: 'Algenib' }, // A calm, neutral voice
             },
           },
         },
