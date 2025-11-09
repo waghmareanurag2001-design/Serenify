@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useRef } from "react";
+import React, { useState, useRef } from "react";
 import {
   Card,
   CardDescription,
