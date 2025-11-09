@@ -166,7 +166,7 @@ export default function ProfilePage() {
                       alt={user?.displayName || "User avatar"}
                     />
                     <AvatarFallback>
-                      {profileAvatar && <Image src={profileAvatar.imageUrl} alt="Lavender fallback" fill />}
+                      <User />
                     </AvatarFallback>
                   </Avatar>
                 </div>
