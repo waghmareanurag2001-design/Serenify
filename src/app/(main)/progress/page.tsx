@@ -20,7 +20,7 @@ import {
   Frown,
   Annoyed,
   Angry,
-  Dizzy,
+  BrainCircuit,
   Cloudy,
   type LucideIcon,
 } from 'lucide-react';
@@ -216,7 +216,7 @@ function MoodStatistics({
       anxious: Annoyed,
       stressed: Annoyed,
       angry: Angry,
-      overwhelmed: Dizzy,
+      overwhelmed: BrainCircuit,
       lonely: Cloudy,
       calm: Smile,
       relaxed: Smile,
