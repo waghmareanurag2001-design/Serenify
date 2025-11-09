@@ -1,3 +1,4 @@
+
 'use client';
 
 import {
@@ -7,11 +8,7 @@ import {
   CardTitle,
   CardDescription,
 } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
 import {
-  CheckCircle2,
-  Star,
-  Zap,
   Loader2,
   TrendingUp,
   Smile,
@@ -36,54 +33,6 @@ import {
 } from '@/firebase';
 import { collection, query, doc } from 'firebase/firestore';
 import React from 'react';
-
-// Define the structure for an achievement
-interface Achievement {
-  icon: React.ElementType;
-  text: string;
-  isAchieved: (data: any) => boolean;
-  id: string;
-}
-
-// Define all possible achievements in the app
-const allAchievements: Achievement[] = [
-  {
-    id: 'first-mood',
-    icon: CheckCircle2,
-    text: 'First Mood Logged',
-    isAchieved: ({ moodEntries }) => moodEntries.length >= 1,
-  },
-  {
-    id: 'ten-moods',
-    icon: Zap,
-    text: '10 Moods Logged',
-    isAchieved: ({ moodEntries }) => moodEntries.length >= 10,
-  },
-  {
-    id: 'fifty-moods',
-    icon: Zap,
-    text: '50 Moods Logged',
-    isAchieved: ({ moodEntries }) => moodEntries.length >= 50,
-  },
-  {
-    id: 'first-session',
-    icon: CheckCircle2,
-    text: 'First Session Completed',
-    isAchieved: () => false, // Placeholder for future implementation
-  },
-  {
-    id: 'seven-day-streak',
-    icon: Star,
-    text: '7-Day Streak',
-    isAchieved: () => false, // Placeholder for future implementation
-  },
-  {
-    id: 'thirty-day-streak',
-    icon: Star,
-    text: '30-Day Streak',
-    isAchieved: () => false, // Placeholder for future implementation
-  },
-];
 
 interface MoodEntry {
   mood: string;
@@ -135,45 +84,6 @@ function EncouragementMessage({
         <p className="text-lg text-accent-foreground/90">{message}</p>
       </CardContent>
     </Card>
-  );
-}
-
-function Achievements({
-  moodEntries,
-  isLoading,
-}: {
-  moodEntries: WithId<any>[];
-  isLoading: boolean;
-}) {
-  if (isLoading) {
-    return (
-      <div className="flex items-center justify-center h-24">
-        <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
-      </div>
-    );
-  }
-
-  const achievementData = {
-    moodEntries: moodEntries || [],
-  };
-
-  return (
-    <div className="flex flex-wrap gap-4">
-      {allAchievements.map((ach) => {
-        const Icon = ach.icon;
-        const achieved = ach.isAchieved(achievementData);
-        return (
-          <Badge
-            key={ach.id}
-            variant={achieved ? 'default' : 'secondary'}
-            className="text-base p-2 border-2"
-          >
-            <Icon className="mr-2 h-5 w-5" />
-            {ach.text}
-          </Badge>
-        );
-      })}
-    </div>
   );
 }
 
@@ -342,20 +252,6 @@ export default function ProgressPage() {
                   isLoading={isLoadingMoods}
                 />
               </div>
-            </CardContent>
-          </Card>
-          <Card className="lg:col-span-2">
-            <CardHeader>
-              <CardTitle className="font-headline">Achievements</CardTitle>
-              <CardDescription>
-                Milestones you've reached on your journey.
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Achievements
-                moodEntries={moodEntries || []}
-                isLoading={isLoadingMoods}
-              />
             </CardContent>
           </Card>
         </div>
