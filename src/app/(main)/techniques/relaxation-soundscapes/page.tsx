@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -51,9 +52,10 @@ export default function RelaxationSoundscapesPage() {
 
   const handleGenerateAudio = async (themeId: string, prompt: string) => {
     if (generatedAudio[themeId]) {
-      // If audio is already generated, just play it
-      const audio = new Audio(generatedAudio[themeId]!);
-      audio.play();
+      const audioElement = document.getElementById(`audio-${themeId}`) as HTMLAudioElement;
+      if (audioElement) {
+        audioElement.play();
+      }
       return;
     }
     
@@ -64,8 +66,7 @@ export default function RelaxationSoundscapesPage() {
       const result = await generateSoundscapeAudio(prompt);
       if (result) {
         setGeneratedAudio((prev) => ({ ...prev, [themeId]: result }));
-        const audio = new Audio(result);
-        audio.play();
+        // Audio will now be playable via the <audio> controls
       } else {
         throw new Error("Audio generation failed to return a result.");
       }
@@ -112,7 +113,7 @@ export default function RelaxationSoundscapesPage() {
                 </div>
                 <div className="w-full sm:w-auto">
                     {generatedAudio[theme.id] ? (
-                         <audio controls src={generatedAudio[theme.id]!} className="w-full"></audio>
+                         <audio controls src={generatedAudio[theme.id]!} id={`audio-${theme.id}`} className="w-full"></audio>
                     ) : (
                         <Button 
                             onClick={() => handleGenerateAudio(theme.id, theme.prompt)} 
@@ -127,7 +128,7 @@ export default function RelaxationSoundscapesPage() {
                             ) : (
                             <>
                                 <PlayCircle className="mr-2 h-4 w-4" />
-                                Play
+                                Generate
                             </>
                             )}
                         </Button>
