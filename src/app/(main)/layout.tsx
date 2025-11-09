@@ -8,7 +8,6 @@ import {
   TrendingUp,
   User,
   PanelLeft,
-  Leaf,
 } from "lucide-react";
 import {
   SidebarProvider,
@@ -40,7 +39,26 @@ const menuItems = [
 function Logo() {
     return (
         <div className="flex items-center gap-2">
-            <Leaf className="w-8 h-8 text-primary" />
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="w-8 h-8 text-primary"
+                >
+                <path d="M12 2v8" />
+                <path d="m9 10 3-3 3 3" />
+                <path d="M12 10v4" />
+                <path d="m9 14 3 3 3-3" />
+                <path d="M12 14v4" />
+                <path d="m9 18 3-3 3 3" />
+                <path d="M12 18v4" />
+            </svg>
             <span className="font-headline text-2xl font-semibold text-foreground">Serenify</span>
         </div>
     )
