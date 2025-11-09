@@ -8,7 +8,6 @@ import {
   TrendingUp,
   User,
   PanelLeft,
-  Clover,
 } from "lucide-react";
 import {
   SidebarProvider,
@@ -40,7 +39,21 @@ const menuItems = [
 function Logo() {
     return (
         <div className="flex items-center gap-2">
-            <Clover className="w-8 h-8 text-primary" />
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="w-8 h-8 text-primary"
+            >
+              <path d="M12 2c-3.14 3.14-5 7-5 10 0 3.31 2.69 6 6 6s6-2.69 6-6c0-3-1.86-6.86-5-10z" transform="rotate(90 12 12)"/>
+              <path d="M12 2c-3.14 3.14-5 7-5 10 0 3.31 2.69 6 6 6s6-2.69 6-6c0-3-1.86-6.86-5-10z" transform="rotate(210 12 12)"/>
+              <path d="M12 2c-3.14 3.14-5 7-5 10 0 3.31 2.69 6 6 6s6-2.69 6-6c0-3-1.86-6.86-5-10z" transform="rotate(330 12 12)"/>
+              <path d="M12 12v10" />
+            </svg>
             <span className="font-headline text-2xl font-semibold text-foreground">Serenify</span>
         </div>
     )
