@@ -1,6 +1,6 @@
 "use client"
 
-import { TrendingUp } from "lucide-react"
+import { TrendingUp, Loader2 } from "lucide-react"
 import { CartesianGrid, Line, LineChart, XAxis, YAxis } from "recharts"
 import {
   Card,
@@ -15,23 +15,20 @@ import {
   ChartTooltip,
   ChartTooltipContent,
 } from "@/components/ui/chart"
+import { WithId } from "@/firebase"
+import { useMemo } from "react"
+import { subDays, format, startOfDay } from 'date-fns';
 
-const chartData = [
-  { date: "2024-07-01", mood: 3 },
-  { date: "2024-07-02", mood: 4 },
-  { date: "2024-07-03", mood: 2 },
-  { date: "2024-07-04", mood: 5 },
-  { date: "2024-07-05", mood: 3 },
-  { date: "2024-07-06", mood: 4 },
-  { date: "2024-07-07", mood: 3 },
-  { date: "2024-07-08", mood: 5 },
-  { date: "2024-07-09", mood: 4 },
-  { date: "2024-07-10", mood: 2 },
-  { date: "2024-07-11", mood: 3 },
-  { date: "2024-07-12", mood: 4 },
-  { date: "2024-07-13", mood: 5 },
-  { date: "2024-07-14", mood: 4 },
-]
+interface MoodEntry {
+  mood: string;
+  intensity: number;
+  timestamp: { toDate: () => Date };
+}
+
+interface MoodTrendsChartProps {
+    moodEntries: WithId<MoodEntry>[] | null;
+    isLoading: boolean;
+}
 
 const chartConfig = {
   mood: {
@@ -40,7 +37,55 @@ const chartConfig = {
   },
 }
 
-export function MoodTrendsChart() {
+export function MoodTrendsChart({ moodEntries, isLoading }: MoodTrendsChartProps) {
+
+  const chartData = useMemo(() => {
+    const last30Days = Array.from({ length: 30 }, (_, i) => {
+        const date = startOfDay(subDays(new Date(), i));
+        return format(date, 'yyyy-MM-dd');
+    }).reverse();
+
+    const moodData = new Map<string, { totalIntensity: number; count: number }>();
+
+    (moodEntries || []).forEach(entry => {
+        const dateStr = format(startOfDay(entry.timestamp.toDate()), 'yyyy-MM-dd');
+        if (moodData.has(dateStr)) {
+            const current = moodData.get(dateStr)!;
+            current.totalIntensity += entry.intensity;
+            current.count += 1;
+        } else {
+            moodData.set(dateStr, { totalIntensity: entry.intensity, count: 1 });
+        }
+    });
+
+    return last30Days.map(date => {
+        const data = moodData.get(date);
+        return {
+            date: date,
+            mood: data ? data.totalIntensity / data.count : null,
+        }
+    });
+  }, [moodEntries]);
+
+
+  if (isLoading) {
+    return (
+        <div className="flex h-full w-full items-center justify-center">
+            <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
+        </div>
+    )
+  }
+
+  if (!moodEntries || moodEntries.length === 0) {
+    return (
+        <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-center">
+            <TrendingUp className="w-12 h-12 text-muted-foreground" />
+            <h3 className="font-headline text-xl font-bold">No Mood Data Yet</h3>
+            <p className="text-muted-foreground">Log your mood to see your trends here.</p>
+        </div>
+    )
+  }
+
   return (
     <ChartContainer config={chartConfig} className="h-full w-full">
       <LineChart
@@ -70,12 +115,14 @@ export function MoodTrendsChart() {
             const labels = ["", "Low", "Mid", "Good", "Great", "Excellent"];
             return labels[value];
           }}
+          allowDecimals={false}
         />
         <ChartTooltip
           cursor={false}
           content={<ChartTooltipContent 
-            labelFormatter={(label, payload) => new Date(payload[0]?.payload.date).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
+            labelFormatter={(label, payload) => payload[0]?.payload.date ? new Date(payload[0]?.payload.date + 'T00:00:00').toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) : label}
             indicator="line" 
+            formatter={(value) => value ? value.toFixed(1) : "N/A"}
           />}
         />
         <Line
@@ -90,6 +137,7 @@ export function MoodTrendsChart() {
           activeDot={{
             r: 6,
           }}
+          connectNulls
         />
       </LineChart>
     </ChartContainer>

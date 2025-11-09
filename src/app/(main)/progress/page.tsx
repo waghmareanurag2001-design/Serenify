@@ -11,7 +11,7 @@ import { Badge } from '@/components/ui/badge';
 import { CheckCircle2, Star, Zap, Loader2 } from 'lucide-react';
 import { MoodTrendsChart } from './mood-trends-chart';
 import { SessionStatsChart } from './session-stats-chart';
-import { useUser, useFirestore, useCollection, useMemoFirebase } from '@/firebase';
+import { useUser, useFirestore, useCollection, useMemoFirebase, WithId } from '@/firebase';
 import { collection, query } from 'firebase/firestore';
 
 // Define the structure for an achievement
@@ -62,18 +62,15 @@ const allAchievements: Achievement[] = [
   },
 ];
 
-function Achievements() {
-  const { user } = useUser();
-  const firestore = useFirestore();
+interface MoodEntry {
+    mood: string;
+    intensity: number;
+    timestamp: { toDate: () => Date };
+}
 
-  const moodEntriesQuery = useMemoFirebase(() => {
-    if (!user || !firestore) return null;
-    return query(collection(firestore, `users/${user.uid}/mood_entries`));
-  }, [user, firestore]);
+function Achievements({ moodEntries, isLoading }: { moodEntries: WithId<any>[], isLoading: boolean}) {
 
-  const { data: moodEntries, isLoading: isLoadingMoods } = useCollection(moodEntriesQuery);
-
-  if (isLoadingMoods) {
+  if (isLoading) {
     return (
       <div className="flex items-center justify-center h-24">
         <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
@@ -107,6 +104,16 @@ function Achievements() {
 
 
 export default function ProgressPage() {
+    const { user } = useUser();
+    const firestore = useFirestore();
+
+    const moodEntriesQuery = useMemoFirebase(() => {
+        if (!user || !firestore) return null;
+        return query(collection(firestore, `users/${user.uid}/mood_entries`));
+    }, [user, firestore]);
+
+    const { data: moodEntries, isLoading: isLoadingMoods } = useCollection<MoodEntry>(moodEntriesQuery);
+
   return (
     <main className="p-4 sm:p-6 md:p-8">
       <div className="max-w-7xl mx-auto">
@@ -124,12 +131,12 @@ export default function ProgressPage() {
             <CardHeader>
               <CardTitle className="font-headline">Mood Trends</CardTitle>
               <CardDescription>
-                Your mood fluctuations over the last 30 days.
+                Your daily mood fluctuations over the last 30 days.
               </CardDescription>
             </CardHeader>
             <CardContent>
               <div className="h-[300px] w-full">
-                <MoodTrendsChart />
+                <MoodTrendsChart moodEntries={moodEntries} isLoading={isLoadingMoods} />
               </div>
             </CardContent>
           </Card>
@@ -154,7 +161,7 @@ export default function ProgressPage() {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <Achievements />
+              <Achievements moodEntries={moodEntries || []} isLoading={isLoadingMoods} />
             </CardContent>
           </Card>
         </div>
