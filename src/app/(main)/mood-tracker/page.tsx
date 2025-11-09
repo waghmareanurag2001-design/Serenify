@@ -107,10 +107,10 @@ export default function MoodTrackerPage() {
           </p>
         </header>
 
-         <Alert variant="destructive" className="mb-8 bg-yellow-50 border-yellow-200 text-yellow-800 [&>svg]:text-yellow-600 dark:bg-yellow-950 dark:border-yellow-800 dark:text-yellow-200 dark:[&>svg]:text-yellow-400">
+         <Alert className="mb-8 bg-accent/50 border-accent/70 text-accent-foreground/80 [&>svg]:text-accent-foreground/80">
             <AlertTriangle className="h-4 w-4" />
             <AlertTitle className="font-bold">Important Disclaimer</AlertTitle>
-            <AlertDescription>
+            <AlertDescription className="text-accent-foreground/70">
                 This tool is for journaling and self-reflection. It is not a substitute for professional medical advice. If you are in distress, please consult a qualified healthcare specialist.
             </AlertDescription>
         </Alert>

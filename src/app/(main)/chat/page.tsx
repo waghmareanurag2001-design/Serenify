@@ -85,10 +85,10 @@ export default function ChatPage() {
         </p>
       </div>
 
-       <Alert variant="destructive" className="mb-4 bg-yellow-50 border-yellow-200 text-yellow-800 [&>svg]:text-yellow-600 dark:bg-yellow-950 dark:border-yellow-800 dark:text-yellow-200 dark:[&>svg]:text-yellow-400">
+       <Alert className="mb-4 bg-accent/50 border-accent/70 text-accent-foreground/80 [&>svg]:text-accent-foreground/80">
         <AlertTriangle className="h-4 w-4" />
         <AlertTitle className="font-bold">Important Disclaimer</AlertTitle>
-        <AlertDescription>
+        <AlertDescription className="text-accent-foreground/70">
             This AI Coach is for supportive guidance and is not a replacement for professional medical advice. If you are in distress, please consult a qualified healthcare specialist.
         </AlertDescription>
       </Alert>
