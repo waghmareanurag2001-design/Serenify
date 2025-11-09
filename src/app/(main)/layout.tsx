@@ -8,7 +8,7 @@ import {
   TrendingUp,
   User,
   PanelLeft,
-  Waves,
+  Leaf,
 } from "lucide-react";
 import {
   SidebarProvider,
@@ -40,7 +40,7 @@ const menuItems = [
 function Logo() {
     return (
         <div className="flex items-center gap-2">
-            <Waves className="w-8 h-8 text-primary" />
+            <Leaf className="w-8 h-8 text-primary" />
             <span className="font-headline text-2xl font-semibold text-foreground">Serenify</span>
         </div>
     )
