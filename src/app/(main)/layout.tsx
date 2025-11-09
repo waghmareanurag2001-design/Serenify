@@ -60,17 +60,9 @@ function AppSidebar() {
             strokeLinejoin="round"
             className="w-6 h-6 text-primary"
           >
-            <path d="M12 5V2" />
-            <path d="M12 10v2" />
-            <path d="M10 7.5a2.5 2.5 0 0 1 5 0" />
-            <path d="M14 12v3.5a2.5 2.5 0 0 1-5 0V12" />
-            <path d="M15.5 6.5a2.5 2.5 0 0 1 0 5" />
-            <path d="M8.5 11.5a2.5 2.5 0 0 1 0-5" />
-            <path d="M17.5 10a2.5 2.5 0 0 1 5 0" />
-            <path d="M21 12v5.5a2.5 2.5 0 0 1-5 0V12" />
-            <path d="M6.5 10a2.5 2.5 0 0 1-5 0" />
-            <path d="m3 12 1 .5V12" />
-            <path d="M3 12v5.5a2.5 2.5 0 0 0 5 0V12" />
+            <path d="M12 2a10 10 0 0 0-10 10c0 5.52 4.48 10 10 10s10-4.48 10-10c0-5.52-4.48-10-10-10Z" />
+            <path d="M12 22c-3.3 0-6-2.7-6-6 0-3.72 2.05-6.85 5-8" />
+            <path d="M12 2c3.3 0 6 2.7 6 6 0 3.72-2.05 6.85-5 8" />
           </svg>
           <span className="font-headline text-2xl font-semibold text-foreground">Serenify</span>
         </Link>
@@ -113,17 +105,9 @@ function MobileHeader() {
              strokeLinejoin="round"
              className="w-6 h-6 text-primary"
            >
-            <path d="M12 5V2" />
-            <path d="M12 10v2" />
-            <path d="M10 7.5a2.5 2.5 0 0 1 5 0" />
-            <path d="M14 12v3.5a2.5 2.5 0 0 1-5 0V12" />
-            <path d="M15.5 6.5a2.5 2.5 0 0 1 0 5" />
-            <path d="M8.5 11.5a2.5 2.5 0 0 1 0-5" />
-            <path d="M17.5 10a2.5 2.5 0 0 1 5 0" />
-            <path d="M21 12v5.5a2.5 2.5 0 0 1-5 0V12" />
-            <path d="M6.5 10a2.5 2.5 0 0 1-5 0" />
-            <path d="m3 12 1 .5V12" />
-            <path d="M3 12v5.5a2.5 2.5 0 0 0 5 0V12" />
+            <path d="M12 2a10 10 0 0 0-10 10c0 5.52 4.48 10 10 10s10-4.48 10-10c0-5.52-4.48-10-10-10Z" />
+            <path d="M12 22c-3.3 0-6-2.7-6-6 0-3.72 2.05-6.85 5-8" />
+            <path d="M12 2c3.3 0 6 2.7 6 6 0 3.72-2.05 6.85-5 8" />
            </svg>
           <span className="font-headline text-xl font-semibold text-foreground">Serenify</span>
         </Link>
