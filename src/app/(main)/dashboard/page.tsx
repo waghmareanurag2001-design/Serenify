@@ -78,26 +78,6 @@ function DailyAffirmation() {
   )
 }
 
-function HeroSection() {
-    const heroImage = PlaceHolderImages.find((img) => img.id === "hero-friends");
-    return (
-        <div className="relative rounded-lg overflow-hidden mb-8">
-            <Image
-                src={heroImage?.imageUrl || "https://picsum.photos/seed/1/1200/400"}
-                alt={heroImage?.description || "Two friends"}
-                width={1200}
-                height={400}
-                className="w-full h-auto max-h-[400px] object-cover"
-                data-ai-hint={heroImage?.imageHint || "friends illustration"}
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
-            <div className="absolute bottom-0 left-0 p-8">
-                <h2 className="font-headline text-3xl md:text-4xl font-bold text-white">Live stressless, we are here with you</h2>
-            </div>
-        </div>
-    )
-}
-
 export default function DashboardPage() {
   return (
     <main className="p-4 sm:p-6 md:p-8">
@@ -111,8 +91,6 @@ export default function DashboardPage() {
           </p>
         </div>
         
-        <HeroSection />
-
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {featureCards.map((feature) => {
             const Icon = feature.icon;
