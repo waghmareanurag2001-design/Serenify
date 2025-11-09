@@ -1,3 +1,4 @@
+
 'use server';
 /**
  * @fileOverview A flow for generating audio soundscapes using text-to-speech.
@@ -57,7 +58,7 @@ const generateSoundscapeAudioFlow = ai.defineFlow(
         prompt,
       });
 
-      if (!media) {
+      if (!media?.url) {
         throw new Error('No media returned from TTS model.');
       }
   
