@@ -49,6 +49,7 @@ const libraryItems = [
     title: "Relaxation Soundscapes",
     description: "Immerse yourself in calming nature sounds and ambient music.",
     image: PlaceHolderImages.find((img) => img.id === "sounds-card"),
+    href: "/techniques/relaxation-soundscapes",
   },
   {
     title: "Mindfulness Articles",
