@@ -22,6 +22,7 @@ import {
   Angry,
   BrainCircuit,
   Cloudy,
+  Laugh,
   type LucideIcon,
 } from 'lucide-react';
 import { MoodTrendsChart } from './mood-trends-chart';
@@ -215,7 +216,7 @@ function MoodStatistics({
 
   const MoodIcon = React.useMemo((): LucideIcon => {
     const moodMap: { [key: string]: LucideIcon } = {
-      happy: Smile,
+      happy: Laugh,
       sad: Frown,
       anxious: Annoyed,
       stressed: Annoyed,
