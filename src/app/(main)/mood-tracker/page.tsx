@@ -27,15 +27,17 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Textarea } from "@/components/ui/textarea";
+import { Slider } from "@/components/ui/slider";
 import { Loader2, Wand2, Lightbulb, Activity } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
-import { useUser, useFirestore, setDocumentNonBlocking } from "@/firebase";
-import { doc } from "firebase/firestore";
+import { useUser, useFirestore, addDocumentNonBlocking } from "@/firebase";
+import { collection, doc } from "firebase/firestore";
 
 const formSchema = z.object({
   text: z.string().min(10, {
     message: "Please tell us a bit more about how you're feeling.",
   }),
+  intensity: z.array(z.number()).min(1).max(1),
 });
 
 const downMoods = ["sad", "anxious", "stressed", "overwhelmed", "angry", "lonely"];
@@ -50,6 +52,7 @@ export default function MoodTrackerPage() {
     resolver: zodResolver(formSchema),
     defaultValues: {
       text: "",
+      intensity: [3],
     },
   });
 
@@ -57,12 +60,30 @@ export default function MoodTrackerPage() {
     setIsLoading(true);
     setAnalysis(null);
     try {
-      const result = await analyzeUserMood(values);
+      const result = await analyzeUserMood({text: values.text});
       setAnalysis(result);
 
-      if (user && firestore && downMoods.includes(result.mood.toLowerCase())) {
-        const userProfileRef = doc(firestore, `users/${user.uid}/user_profile/${user.uid}`);
-        setDocumentNonBlocking(userProfileRef, { lastDetectedMood: result.mood }, { merge: true });
+      if (user && firestore) {
+        const moodEntriesCollectionRef = collection(firestore, `users/${user.uid}/mood_entries`);
+        const moodEntryData = {
+          mood: result.mood,
+          intensity: values.intensity[0],
+          note: values.text,
+          timestamp: new Date(),
+          userProfileId: user.uid,
+        };
+        addDocumentNonBlocking(moodEntriesCollectionRef, moodEntryData);
+        
+        if (downMoods.includes(result.mood.toLowerCase())) {
+            const userProfileRef = doc(firestore, `users/${user.uid}/user_profile/${user.uid}`);
+             addDocumentNonBlocking(collection(firestore, `users/${user.uid}/mood_entries`), { 
+                lastDetectedMood: result.mood,
+                intensity: values.intensity[0],
+                note: values.text,
+                timestamp: new Date(),
+                userProfileId: user.uid,
+            });
+        }
       }
 
     } catch (error) {
@@ -94,7 +115,7 @@ export default function MoodTrackerPage() {
                   Describe your current emotional state, what's on your mind, or anything you'd like to share.
                 </CardDescription>
               </CardHeader>
-              <CardContent>
+              <CardContent className="space-y-8">
                 <FormField
                   control={form.control}
                   name="text"
@@ -106,6 +127,26 @@ export default function MoodTrackerPage() {
                           className="min-h-[150px] text-base"
                           {...field}
                           disabled={isLoading}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                 <FormField
+                  control={form.control}
+                  name="intensity"
+                  render={({ field }) => (
+                    <FormItem>
+                       <FormLabel>Intensity: {field.value[0]}</FormLabel>
+                      <FormControl>
+                        <Slider
+                            min={1}
+                            max={5}
+                            step={1}
+                            value={field.value}
+                            onValueChange={field.onChange}
+                            disabled={isLoading}
                         />
                       </FormControl>
                       <FormMessage />
