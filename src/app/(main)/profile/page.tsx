@@ -63,7 +63,7 @@ export default function ProfilePage() {
     return doc(firestore, "users", user.uid, "user_profile", user.uid);
   }, [firestore, user]);
 
-  const { data: userProfile, isLoading: isLoadingProfile } = useDoc<{ name: string, birthday: string, phoneNumber: string, profilePictureUrl?: string }>(userProfileRef);
+  const { data: userProfile, isLoading: isLoadingProfile } = useDoc<{ name: string, birthday: string, phoneNumber: string, profilePictureUrl?: string, lastDetectedMood?: string }>(userProfileRef);
 
   const form = useForm<z.infer<typeof profileFormSchema>>({
     resolver: zodResolver(profileFormSchema),
@@ -123,7 +123,8 @@ export default function ProfilePage() {
           phoneNumber: values.phoneNumber || null,
           email: user.email,
           userName: values.name,
-          profilePictureUrl: profileAvatar?.imageUrl
+          profilePictureUrl: profileAvatar?.imageUrl,
+          lastDetectedMood: null, // Reset mood on profile save
         },
         { merge: true }
       );

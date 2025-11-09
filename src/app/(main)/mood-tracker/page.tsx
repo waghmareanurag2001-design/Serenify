@@ -29,6 +29,8 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { Loader2, Wand2, Lightbulb, Activity } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
+import { useUser, useFirestore, setDocumentNonBlocking } from "@/firebase";
+import { doc } from "firebase/firestore";
 
 const formSchema = z.object({
   text: z.string().min(10, {
@@ -36,9 +38,13 @@ const formSchema = z.object({
   }),
 });
 
+const downMoods = ["sad", "anxious", "stressed", "overwhelmed", "angry", "lonely"];
+
 export default function MoodTrackerPage() {
   const [analysis, setAnalysis] = useState<AnalyzeUserMoodOutput | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+  const { user } = useUser();
+  const firestore = useFirestore();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -53,6 +59,12 @@ export default function MoodTrackerPage() {
     try {
       const result = await analyzeUserMood(values);
       setAnalysis(result);
+
+      if (user && firestore && downMoods.includes(result.mood.toLowerCase())) {
+        const userProfileRef = doc(firestore, `users/${user.uid}/user_profile/${user.uid}`);
+        setDocumentNonBlocking(userProfileRef, { lastDetectedMood: result.mood }, { merge: true });
+      }
+
     } catch (error) {
       console.error("Error analyzing mood:", error);
       // Here you would typically show a toast notification

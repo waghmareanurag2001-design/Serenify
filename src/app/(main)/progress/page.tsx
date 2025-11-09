@@ -8,11 +8,11 @@ import {
   CardDescription,
 } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { CheckCircle2, Star, Zap, Loader2, TrendingUp, Smile, Meh } from 'lucide-react';
+import { CheckCircle2, Star, Zap, Loader2, TrendingUp, Smile, Meh, Heart } from 'lucide-react';
 import { MoodTrendsChart } from './mood-trends-chart';
 import { SessionStatsChart } from './session-stats-chart';
-import { useUser, useFirestore, useCollection, useMemoFirebase, WithId } from '@/firebase';
-import { collection, query } from 'firebase/firestore';
+import { useUser, useFirestore, useCollection, useMemoFirebase, WithId, useDoc } from '@/firebase';
+import { collection, query, doc } from 'firebase/firestore';
 import React from 'react';
 
 // Define the structure for an achievement
@@ -68,6 +68,45 @@ interface MoodEntry {
     intensity: number;
     timestamp: { toDate: () => Date };
 }
+
+interface UserProfile {
+    lastDetectedMood?: string;
+}
+
+function EncouragementMessage({ lastDetectedMood }: { lastDetectedMood?: string }) {
+    if (!lastDetectedMood) {
+        return null;
+    }
+    
+    const messages: { [key: string]: string } = {
+        sad: "It's okay to feel sad. Remember to be kind to yourself. This feeling will pass.",
+        anxious: "Feeling anxious is tough. Take a few deep breaths. You are safe and you will get through this.",
+        stressed: "Stress can be overwhelming. Try a short break or a quick walk. You've got this.",
+        overwhelmed: "It's completely normal to feel overwhelmed sometimes. Break things down into smaller steps.",
+        angry: "It's valid to feel angry. Try to channel that energy into something constructive, or simply allow yourself to feel it and let it go.",
+        lonely: "Feeling lonely is difficult. Remember that you are not alone in feeling this way. Consider reaching out to a friend or family member.",
+    };
+
+    const message = messages[lastDetectedMood.toLowerCase()];
+
+    if (!message) {
+        return null;
+    }
+
+    return (
+        <Card className="lg:col-span-2 bg-accent/50 border-accent">
+            <CardHeader>
+                <CardTitle className="font-headline flex items-center gap-2">
+                    <Heart className="text-primary" /> A Little Encouragement
+                </CardTitle>
+            </CardHeader>
+            <CardContent>
+                <p className="text-lg text-accent-foreground/90">{message}</p>
+            </CardContent>
+        </Card>
+    );
+}
+
 
 function Achievements({ moodEntries, isLoading }: { moodEntries: WithId<any>[], isLoading: boolean}) {
 
@@ -175,7 +214,13 @@ export default function ProgressPage() {
         return query(collection(firestore, `users/${user.uid}/mood_entries`));
     }, [user, firestore]);
 
+    const userProfileRef = useMemoFirebase(() => {
+        if (!user || !firestore) return null;
+        return doc(firestore, `users/${user.uid}/user_profile/${user.uid}`);
+    }, [user, firestore]);
+
     const { data: moodEntries, isLoading: isLoadingMoods } = useCollection<MoodEntry>(moodEntriesQuery);
+    const { data: userProfile, isLoading: isLoadingProfile } = useDoc<UserProfile>(userProfileRef);
 
   return (
     <main className="p-4 sm:p-6 md:p-8">
@@ -190,6 +235,7 @@ export default function ProgressPage() {
         </header>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+           <EncouragementMessage lastDetectedMood={userProfile?.lastDetectedMood} />
            <Card className="lg:col-span-2">
             <CardHeader>
               <CardTitle className="font-headline">Mood Statistics</CardTitle>
