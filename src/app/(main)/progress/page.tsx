@@ -156,8 +156,10 @@ function MoodStatistics({ moodEntries, isLoading }: { moodEntries: WithId<MoodEn
             totalIntensity += entry.intensity;
         });
 
-        const frequentMood = Object.keys(moodCounts).reduce((a, b) => moodCounts[a] > moodCounts[b] ? a : b);
-        const averageIntensity = totalIntensity / moodEntries.length;
+        const frequentMood = Object.keys(moodCounts).length > 0
+            ? Object.keys(moodCounts).reduce((a, b) => moodCounts[a] > moodCounts[b] ? a : b)
+            : null;
+        const averageIntensity = moodEntries.length > 0 ? totalIntensity / moodEntries.length : 0;
 
         return { frequentMood, averageIntensity };
     }, [moodEntries]);
@@ -188,7 +190,7 @@ function MoodStatistics({ moodEntries, isLoading }: { moodEntries: WithId<MoodEn
                 </div>
                 <div>
                     <p className="text-sm text-muted-foreground">Most Frequent Mood</p>
-                    <p className="text-xl font-bold capitalize">{stats.frequentMood}</p>
+                    <p className="text-xl font-bold capitalize">{stats.frequentMood || 'N/A'}</p>
                 </div>
             </div>
             <div className="flex items-center gap-4 p-4 bg-background rounded-lg border">
