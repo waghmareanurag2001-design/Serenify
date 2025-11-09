@@ -41,6 +41,7 @@ import { useEffect, useRef, useState } from "react";
 import { useDoc } from "@/firebase/firestore/use-doc";
 import { useMemoFirebase } from "@/hooks/use-memo-firebase";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
+import Image from "next/image";
 
 const profileFormSchema = z.object({
   name: z
@@ -111,16 +112,14 @@ export default function ProfilePage() {
           phoneNumber: values.phoneNumber || null,
           email: user.email,
           userName: values.name,
-          profilePictureUrl: profileAvatar?.imageUrl,
-          lastDetectedMood: null, // Reset mood on profile save
+          profilePictureUrl: userProfile?.profilePictureUrl || profileAvatar?.imageUrl,
+          lastDetectedMood: userProfile?.lastDetectedMood || null,
         },
         { merge: true }
       );
 
-      if(user.displayName !== values.name) {
-        await updateProfile(user, { displayName: values.name, photoURL: profileAvatar?.imageUrl });
-      } else if (user.photoURL !== profileAvatar?.imageUrl) {
-        await updateProfile(user, { photoURL: profileAvatar?.imageUrl });
+      if(user.displayName !== values.name || user.photoURL !== (userProfile?.profilePictureUrl || profileAvatar?.imageUrl)) {
+        await updateProfile(user, { displayName: values.name, photoURL: userProfile?.profilePictureUrl || profileAvatar?.imageUrl });
       }
 
       toast({
@@ -163,16 +162,16 @@ export default function ProfilePage() {
                 <div className="relative group">
                    <Avatar className="w-20 h-20 text-3xl">
                     <AvatarImage
-                      src={user?.photoURL ?? profileAvatar?.imageUrl}
-                      alt="User avatar"
+                      src={userProfile?.profilePictureUrl ?? profileAvatar?.imageUrl}
+                      alt={user?.displayName || "User avatar"}
                     />
                     <AvatarFallback>
-                      <User className="w-10 h-10 text-muted-foreground" />
+                      {profileAvatar && <Image src={profileAvatar.imageUrl} alt="Lavender fallback" fill />}
                     </AvatarFallback>
                   </Avatar>
                 </div>
                 <div>
-                  <p className="text-xl font-semibold">{user?.displayName || 'Anonymous User'}</p>
+                  <p className="text-xl font-semibold">{userProfile?.name || user?.displayName || 'Anonymous User'}</p>
                   <p className="text-sm text-muted-foreground">
                     You are currently signed in as an anonymous user.
                   </p>
