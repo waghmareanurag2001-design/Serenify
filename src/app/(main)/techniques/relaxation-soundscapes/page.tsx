@@ -11,32 +11,20 @@ import {
 import { Music, Play, Pause } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const soundscapeThemes = [
-  {
-    id: "rain",
-    title: "Gentle Rain",
-    description: "Listen to the calming sound of falling rain.",
-    audioUrl: "https://storage.googleapis.com/studiopanda-assets/rain.mp3",
-  },
-  {
-    id: "forest",
-    title: "Forest Ambiance",
-    description: "Immerse yourself in the sounds of a peaceful forest.",
-    audioUrl: "https://storage.googleapis.com/studiopanda-assets/forest.mp3",
-  },
-  {
-    id: "waves",
-    title: "Ocean Waves",
-    description: "Relax to the rhythm of calm ocean waves.",
-    audioUrl: "https://storage.googleapis.com/studiopanda-assets/waves.mp3",
-  },
-  {
-    id: "fireplace",
-    title: "Crackling Fireplace",
-    description: "Cozy up to the warm sound of a crackling fire.",
-    audioUrl: "https://storage.googleapis.com/studiopanda-assets/fireplace.mp3",
-  },
-];
+// To add your own soundscapes, add new objects to this array.
+// 1. Give it a unique 'id'.
+// 2. Provide a 'title' and 'description' to be displayed.
+// 3. Most importantly, provide the 'audioUrl' pointing to your sound file.
+//    You can upload your files to a service like Firebase Storage to get a public URL.
+//
+// Example:
+// {
+//   id: "my-sound",
+//   title: "My Custom Sound",
+//   description: "A beautiful custom soundscape.",
+//   audioUrl: "https://your-storage-service.com/path/to/your/audio.mp3",
+// }
+const soundscapeThemes: { id: string; title: string; description: string; audioUrl: string }[] = [];
 
 export default function RelaxationSoundscapesPage() {
   const [playingId, setPlayingId] = useState<string | null>(null);
@@ -50,13 +38,37 @@ export default function RelaxationSoundscapesPage() {
       if (audioRef.current) {
         audioRef.current.pause();
       }
+      // Stop any previously playing audio before starting a new one.
+      if (audioRef.current && !audioRef.current.paused) {
+          audioRef.current.pause();
+      }
+
       const newAudio = new Audio(audioUrl);
-      newAudio.play();
-      newAudio.onended = () => setPlayingId(null);
+      newAudio.loop = true; // Loop the audio
+      newAudio.play().catch(e => console.error("Error playing audio:", e));; // Play the new audio
+      
+      newAudio.onpause = () => {
+        // When the audio is paused (either by user or code), update the state
+        if (playingId === id) {
+          setPlayingId(null);
+        }
+      };
+
+      newAudio.onplay = () => {
+        setPlayingId(id);
+      }
+      
       audioRef.current = newAudio;
       setPlayingId(id);
     }
   };
+
+  // Stop sound when the component unmounts
+  React.useEffect(() => {
+    return () => {
+      audioRef.current?.pause();
+    };
+  }, []);
 
   return (
     <main className="p-4 sm:p-6 md:p-8">
@@ -70,33 +82,42 @@ export default function RelaxationSoundscapesPage() {
           </p>
         </header>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {soundscapeThemes.map((theme) => {
-            const isPlaying = playingId === theme.id;
-            return (
-              <Card
-                key={theme.id}
-                onClick={() => togglePlay(theme.id, theme.audioUrl)}
-                className={cn("flex flex-col p-6 cursor-pointer transition-shadow hover:shadow-lg", isPlaying && "shadow-lg ring-2 ring-primary")}
-              >
-                <div className="flex items-center gap-4 mb-4">
-                  <div className="bg-primary/10 p-3 rounded-lg">
-                    {isPlaying ? (
-                      <Pause className="w-6 h-6 text-primary" />
-                    ) : (
-                      <Play className="w-6 h-6 text-primary" />
-                    )}
+        {soundscapeThemes.length === 0 ? (
+           <Card className="flex flex-col items-center justify-center p-12 text-center">
+            <Music className="w-12 h-12 text-muted-foreground mb-4" />
+            <CardTitle className="font-headline text-xl mb-2">No Soundscapes Available</CardTitle>
+            <CardDescription>
+              Please edit the source code to add your own audio files.
+            </CardDescription>
+          </Card>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {soundscapeThemes.map((theme) => {
+              const isPlaying = playingId === theme.id;
+              return (
+                <Card
+                  key={theme.id}
+                  onClick={() => togglePlay(theme.id, theme.audioUrl)}
+                  className={cn("flex flex-col p-6 cursor-pointer transition-shadow hover:shadow-lg", isPlaying && "shadow-lg ring-2 ring-primary")}
+                >
+                  <div className="flex items-center gap-4">
+                    <div className="bg-primary/10 p-3 rounded-lg">
+                      {isPlaying ? (
+                        <Pause className="w-6 h-6 text-primary" />
+                      ) : (
+                        <Play className="w-6 h-6 text-primary" />
+                      )}
+                    </div>
+                    <div>
+                      <CardTitle className="font-headline text-xl">{theme.title}</CardTitle>
+                      <CardDescription className="pt-1">{theme.description}</CardDescription>
+                    </div>
                   </div>
-                  <div>
-                    <CardTitle className="font-headline text-xl">{theme.title}</CardTitle>
-                    <CardDescription className="pt-1">{theme.description}</CardDescription>
-                  </div>
-                </div>
-                {/* The audio element is now controlled programmatically */}
-              </Card>
-            );
-          })}
-        </div>
+                </Card>
+              );
+            })}
+          </div>
+        )}
       </div>
     </main>
   );
