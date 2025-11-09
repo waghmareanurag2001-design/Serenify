@@ -190,11 +190,15 @@ function MoodStatistics({
 
     const moodCounts: { [key: string]: number } = {};
     let totalIntensity = 0;
+    let validEntries = 0;
 
     moodEntries.forEach((entry) => {
-      const mood = entry.mood.toLowerCase();
-      moodCounts[mood] = (moodCounts[mood] || 0) + 1;
-      totalIntensity += entry.intensity;
+      if (entry.mood && typeof entry.mood === 'string') {
+        const mood = entry.mood.toLowerCase();
+        moodCounts[mood] = (moodCounts[mood] || 0) + 1;
+        totalIntensity += entry.intensity;
+        validEntries++;
+      }
     });
 
     const frequentMood =
@@ -204,7 +208,7 @@ function MoodStatistics({
           )
         : null;
     const averageIntensity =
-      moodEntries.length > 0 ? totalIntensity / moodEntries.length : 0;
+      validEntries > 0 ? totalIntensity / validEntries : 0;
 
     return { frequentMood, averageIntensity };
   }, [moodEntries]);
