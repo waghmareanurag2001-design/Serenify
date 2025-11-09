@@ -13,7 +13,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { BookOpen, BrainCircuit, Waves } from "lucide-react";
+import { BookOpen, BrainCircuit, Waves, Quote, BookHeart, PersonStanding } from "lucide-react";
 
 const articles = [
   {
@@ -58,6 +58,51 @@ const articles = [
       {
         heading: "4-7-8 Breathing",
         body: "This technique, also known as the 'relaxing breath,' involves inhaling for 4 seconds, holding the breath for 7 seconds, and exhaling for 8 seconds. This pattern can help reduce anxiety and help you fall asleep.",
+      },
+    ],
+  },
+  {
+    id: "positive-affirmations",
+    title: "The Power of Positive Affirmations",
+    icon: Quote,
+    content: [
+      {
+        heading: "What are Affirmations?",
+        body: "Positive affirmations are short, powerful statements that you repeat to yourself to challenge negative or unhelpful thoughts. They can help you build a more optimistic mindset and improve your self-esteem over time. The goal is to replace self-sabotaging thoughts with more constructive, self-empowering ones.",
+      },
+      {
+        heading: "How to Practice",
+        body: "To start, choose a few affirmations that resonate with you, such as 'I am calm and in control of my feelings' or 'I am worthy of peace.' Repeat them to yourself for a few minutes each day, especially in the morning or before bed. Consistency is key to making them effective.",
+      },
+    ],
+  },
+  {
+    id: "finding-calm-story",
+    title: "Finding Calm in the Everyday: A Short Story",
+    icon: BookHeart,
+    content: [
+      {
+        heading: "The Rushing River",
+        body: "Elara always felt like she was being swept away by a rushing river of tasks, worries, and deadlines. One afternoon, overwhelmed, she sat by a real river. She noticed how the water flowed around a large, still rock. It didn't fight the rock; it simply moved around it. It was a moment of clarity.",
+      },
+      {
+        heading: "Being the Rock",
+        body: "She realized she could be like the rock—present and unmoving in her core, even as the 'river' of her life flowed around her. She didn't need to stop the river, just find her stillness within it. This simple observation became her anchor, a mental image she could return to whenever she felt overwhelmed, helping her find peace amidst the chaos.",
+      },
+    ],
+  },
+  {
+    id: "overcoming-anxiety-journey",
+    title: "Overcoming Anxiety: A Personal Journey",
+    icon: PersonStanding,
+    content: [
+      {
+        heading: "The Weight of 'What If'",
+        body: "For years, Leo lived under the heavy weight of 'what if.' What if he failed the exam? What if they didn't like him? His world was small and full of fear. The anxiety was a constant companion, whispering doubts in his ear and making his chest feel tight.",
+      },
+      {
+        heading: "One Step at a Time",
+        body: "His journey to recovery wasn't a giant leap but a series of small, deliberate steps. It started with acknowledging the anxiety instead of fighting it. He learned to say, 'I feel anxious right now, and that's okay.' He practiced mindfulness to ground himself in the present moment, focusing on his breath instead of his fears. Slowly, step by step, the weight began to lift. The 'what ifs' didn't disappear, but they no longer controlled him. He learned that courage wasn't the absence of fear, but the choice to walk alongside it.",
       },
     ],
   },
