@@ -119,7 +119,7 @@ export default function DashboardPage() {
           {featureCards.map((feature) => {
             const Icon = feature.icon;
             return (
-              <Card key={feature.title} className="flex flex-col justify-between hover:shadow-lg transition-shadow duration-300">
+              <Card key={feature.title} className="flex flex-col justify-between">
                 <CardHeader>
                   <div className="flex items-center gap-4">
                     <div className="bg-primary/10 p-3 rounded-lg">

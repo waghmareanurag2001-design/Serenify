@@ -85,4 +85,8 @@ body {
   body {
     @apply bg-background text-foreground;
   }
+  
+  h1, h2, h3, h4, h5, h6, p, a, div, form, input, button, textarea, span, ul, li {
+    @apply transition-all duration-200 ease-in-out;
+  }
 }
