@@ -262,6 +262,8 @@ export default function ProfilePage() {
                             <SelectItem value="fr">Français</SelectItem>
                             <SelectItem value="de">Deutsch</SelectItem>
                             <SelectItem value="ja">日本語</SelectItem>
+                            <SelectItem value="hi">हिन्दी</SelectItem>
+                            <SelectItem value="mr">मराठी</SelectItem>
                           </SelectContent>
                         </Select>
                         <FormDescription>
