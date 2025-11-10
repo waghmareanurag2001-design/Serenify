@@ -43,6 +43,14 @@ const formSchema = z.object({
 
 const downMoods = ["sad", "anxious", "stressed", "overwhelmed", "angry", "lonely"];
 
+const intensityLabels: { [key: number]: string } = {
+  1: "Low",
+  2: "Mild",
+  3: "Moderate",
+  4: "High",
+  5: "Very High",
+};
+
 export default function MoodTrackerPage() {
   const [analysis, setAnalysis] = useState<AnalyzeUserMoodOutput | null>(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -153,7 +161,7 @@ export default function MoodTrackerPage() {
                   name="intensity"
                   render={({ field }) => (
                     <FormItem>
-                       <FormLabel>Intensity: {field.value[0]}</FormLabel>
+                       <FormLabel>Intensity: {intensityLabels[field.value[0]]} ({field.value[0]})</FormLabel>
                       <FormControl>
                         <Slider
                             min={1}
