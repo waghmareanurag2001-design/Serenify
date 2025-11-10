@@ -11,7 +11,9 @@ import { WithId } from "@/firebase"
 import { useMemo } from "react"
 import { subDays, format, startOfDay } from 'date-fns';
 import { useTranslation } from "@/hooks/use-translation"
-import { enUS, hi, mr } from 'date-fns/locale';
+import { enUS } from 'date-fns/locale/en-US';
+import { hi } from 'date-fns/locale/hi';
+
 
 interface MoodEntry {
   mood: string;
@@ -38,10 +40,10 @@ export function MoodTrendsChart({ moodEntries, isLoading }: MoodTrendsChartProps
     switch (language) {
       case 'hi':
         return hi;
-      case 'mr':
-        return mr;
-      default:
+      case 'en':
         return enUS;
+      default:
+        return enUS; // Fallback to English
     }
   }, [language]);
 
