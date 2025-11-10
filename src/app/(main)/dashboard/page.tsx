@@ -111,7 +111,7 @@ export default function DashboardPage() {
                 </h1>
                 <Sparkles className="w-6 h-6 text-primary/70 rotate-12" />
             </div>
-          <p className="font-cursive text-2xl text-muted-foreground whitespace-nowrap mt-2">by Sharvari and Vedantika</p>
+          <p className="text-sm text-muted-foreground mt-2">by Sharvari and Vedantika</p>
           <p className="text-muted-foreground mt-2 text-lg">
             Ready to find your moment of calm today?
           </p>

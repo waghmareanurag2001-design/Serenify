@@ -13,7 +13,7 @@ export default {
         body: ['"PT Sans"', 'sans-serif'],
         headline: ['Inter', 'sans-serif'],
         code: ['monospace'],
-        cursive: ['"Caveat"', 'cursive'],
+        cursive: ['"PT Sans"', 'sans-serif'],
       },
       colors: {
         background: 'hsl(var(--background))',
