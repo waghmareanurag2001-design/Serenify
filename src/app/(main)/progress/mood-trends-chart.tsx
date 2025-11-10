@@ -81,8 +81,9 @@ export function MoodTrendsChart({ moodEntries, isLoading }: MoodTrendsChartProps
   }
 
   const locale = useMemo(() => {
+    const lang = language === 'en' ? 'en-US' : language;
     try {
-        return require(`date-fns/locale/${language}`);
+        return require(`date-fns/locale/${lang}`);
     } catch (e) {
         return require('date-fns/locale/en-US');
     }
