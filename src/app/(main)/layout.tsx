@@ -117,15 +117,16 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
     const { data: userProfile, isLoading: isProfileLoading } = useDoc<{language?: string}>(userProfileRef);
 
     useEffect(() => {
-        // Don't do anything while user or profile is loading to avoid race conditions
         if (isUserLoading || isProfileLoading) return;
 
-        // If a profile exists and has a language set, apply it
-        if (userProfile?.language && userProfile.language !== language) {
-            setLanguage(userProfile.language);
-        } else if (!userProfile && language !== 'en') {
-            // If there's no profile (e.g., new anonymous user), default to English
-            // This prevents the app from being "stuck" in a language from a previous user's local storage
+        const storedLang = localStorage.getItem('appLanguage');
+        const profileLang = userProfile?.language;
+
+        if (profileLang && profileLang !== language) {
+            setLanguage(profileLang);
+        } else if (storedLang && storedLang !== language) {
+            setLanguage(storedLang);
+        } else if (!profileLang && !storedLang && language !== 'en') {
             setLanguage('en');
         }
     }, [userProfile, isUserLoading, isProfileLoading, language, setLanguage]);

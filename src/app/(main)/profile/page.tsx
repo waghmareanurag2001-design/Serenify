@@ -88,22 +88,17 @@ export default function ProfilePage() {
   });
 
   useEffect(() => {
-    if (userProfile) {
-      form.reset({
-        name: userProfile.name || user?.displayName || "",
-        birthday: userProfile.birthday || "",
-        phoneNumber: userProfile.phoneNumber || user?.phoneNumber || "",
-        language: userProfile.language || language || "en",
-      });
-    } else if(user) {
-        form.reset({
-          name: user.displayName || "",
-          birthday: "",
-          phoneNumber: user.phoneNumber || "",
-          language: language || "en",
-        });
+    const currentLanguage = userProfile?.language || language || "en";
+    form.reset({
+      name: userProfile?.name || user?.displayName || "",
+      birthday: userProfile?.birthday || "",
+      phoneNumber: userProfile?.phoneNumber || user?.phoneNumber || "",
+      language: currentLanguage,
+    });
+    if (currentLanguage !== language) {
+        setLanguage(currentLanguage);
     }
-  }, [userProfile, user, form, language]);
+  }, [userProfile, user, form, language, setLanguage]);
 
   async function onSubmit(values: z.infer<typeof profileFormSchema>) {
     if (!user || !firestore) {
