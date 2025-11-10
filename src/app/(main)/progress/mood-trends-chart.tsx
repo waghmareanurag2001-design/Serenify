@@ -11,6 +11,7 @@ import { WithId } from "@/firebase"
 import { useMemo } from "react"
 import { subDays, format, startOfDay } from 'date-fns';
 import { useTranslation } from "@/hooks/use-translation"
+import { enUS } from 'date-fns/locale';
 
 interface MoodEntry {
   mood: string;
@@ -31,7 +32,7 @@ const chartConfig = {
 }
 
 export function MoodTrendsChart({ moodEntries, isLoading }: MoodTrendsChartProps) {
-  const { t, language } = useTranslation();
+  const { t } = useTranslation();
 
   const chartData = useMemo(() => {
     const last30Days = Array.from({ length: 30 }, (_, i) => {
@@ -80,15 +81,6 @@ export function MoodTrendsChart({ moodEntries, isLoading }: MoodTrendsChartProps
     )
   }
 
-  const locale = useMemo(() => {
-    const lang = language === 'en' ? 'en-US' : language;
-    try {
-        return require(`date-fns/locale/${lang}`);
-    } catch (e) {
-        return require('date-fns/locale/en-US');
-    }
-  }, [language]);
-
   return (
     <ChartContainer config={chartConfig} className="h-full w-full">
       <LineChart
@@ -107,7 +99,7 @@ export function MoodTrendsChart({ moodEntries, isLoading }: MoodTrendsChartProps
           tickLine={false}
           axisLine={false}
           tickMargin={8}
-          tickFormatter={(value) => format(new Date(value), 'MMM d', { locale })}
+          tickFormatter={(value) => format(new Date(value), 'MMM d', { locale: enUS })}
         />
         <YAxis
           domain={[1, 5]}
@@ -120,7 +112,7 @@ export function MoodTrendsChart({ moodEntries, isLoading }: MoodTrendsChartProps
         <ChartTooltip
           cursor={false}
           content={<ChartTooltipContent 
-            labelFormatter={(label, payload) => payload[0]?.payload.date ? format(new Date(payload[0]?.payload.date + 'T00:00:00'), 'PPPP', { locale }) : label}
+            labelFormatter={(label, payload) => payload[0]?.payload.date ? format(new Date(payload[0]?.payload.date + 'T00:00:00'), 'PPPP', { locale: enUS }) : label}
             indicator="line" 
             formatter={(value) => value ? value.toFixed(1) : "N/A"}
           />}

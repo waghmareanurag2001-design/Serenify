@@ -23,11 +23,8 @@ import {
 } from "@/components/ui/sidebar";
 import { Button } from "@/components/ui/button";
 import { usePathname, useRouter } from "next/navigation";
-import { useUser, useFirestore, useDoc, useMemoFirebase } from "@/firebase";
-import { doc } from 'firebase/firestore';
-import { useEffect } from "react";
+import { useUser } from "@/firebase";
 import { Loader2 } from "lucide-react";
-import { initiateAnonymousSignIn } from "@/firebase/non-blocking-login";
 import { useTranslation } from "@/hooks/use-translation";
 
 function Logo() {
@@ -105,27 +102,9 @@ function MobileHeader() {
   }
 
 export default function MainLayout({ children }: { children: React.ReactNode }) {
-    const { user, loading: isUserLoading } = useUser();
-    const firestore = useFirestore();
-    const { setLanguage, language } = useTranslation();
+    const { loading: isUserLoading } = useUser();
 
-    const userProfileRef = useMemoFirebase(() => {
-        if (!user || !firestore) return null;
-        return doc(firestore, `users/${user.uid}/user_profile/${user.uid}`);
-    }, [user, firestore]);
-
-    const { data: userProfile, isLoading: isProfileLoading } = useDoc<{language?: string}>(userProfileRef);
-
-    useEffect(() => {
-        if (isUserLoading || isProfileLoading) return;
-
-        const profileLang = userProfile?.language;
-        if (profileLang && profileLang !== language) {
-            setLanguage(profileLang);
-        }
-    }, [userProfile, isUserLoading, isProfileLoading, language, setLanguage]);
-
-    if (isUserLoading || (user && !user.isAnonymous && isProfileLoading)) {
+    if (isUserLoading) {
       return (
         <div className="flex h-screen items-center justify-center">
           <Loader2 className="h-12 w-12 animate-spin text-primary" />

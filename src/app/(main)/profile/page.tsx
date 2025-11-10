@@ -35,13 +35,6 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { doc, setDoc } from "firebase/firestore";
 import { updateProfile } from "firebase/auth";
 import { useToast } from "@/hooks/use-toast";
@@ -59,14 +52,13 @@ const profileFormSchema = z.object({
     .max(50, { message: "Name is too long." }),
   birthday: z.string().optional(),
   phoneNumber: z.string().optional(),
-  language: z.string().optional(),
 });
 
 export default function ProfilePage() {
   const { user } = useUser();
   const firestore = useFirestore();
   const { toast } = useToast();
-  const { t, setLanguage, language } = useTranslation();
+  const { t, language } = useTranslation();
   
   const profileAvatar = PlaceHolderImages.find(p => p.id === 'profile-avatar');
 
@@ -75,7 +67,7 @@ export default function ProfilePage() {
     return doc(firestore, "users", user.uid, "user_profile", user.uid);
   }, [firestore, user]);
 
-  const { data: userProfile, isLoading: isLoadingProfile } = useDoc<{ name: string, birthday: string, phoneNumber: string, profilePictureUrl?: string, lastDetectedMood?: string, language?: string }>(userProfileRef);
+  const { data: userProfile, isLoading: isLoadingProfile } = useDoc<{ name: string, birthday: string, phoneNumber: string, profilePictureUrl?: string, lastDetectedMood?: string }>(userProfileRef);
 
   const form = useForm<z.infer<typeof profileFormSchema>>({
     resolver: zodResolver(profileFormSchema),
@@ -83,7 +75,6 @@ export default function ProfilePage() {
       name: "",
       birthday: "",
       phoneNumber: "",
-      language: language || "en",
     },
   });
 
@@ -92,9 +83,8 @@ export default function ProfilePage() {
       name: userProfile?.name || user?.displayName || "",
       birthday: userProfile?.birthday || "",
       phoneNumber: userProfile?.phoneNumber || user?.phoneNumber || "",
-      language: userProfile?.language || language || "en",
     });
-  }, [userProfile, user, form, language]);
+  }, [userProfile, user, form]);
 
   async function onSubmit(values: z.infer<typeof profileFormSchema>) {
     if (!user || !firestore) {
@@ -118,15 +108,10 @@ export default function ProfilePage() {
         userName: values.name,
         profilePictureUrl: userProfile?.profilePictureUrl || profileAvatar?.imageUrl,
         lastDetectedMood: userProfile?.lastDetectedMood || null,
-        language: values.language,
       };
 
       await setDoc(userDocRef, updatedProfileData, { merge: true });
       
-      if(values.language) {
-          setLanguage(values.language);
-      }
-
       if(user.displayName !== values.name || user.photoURL !== (userProfile?.profilePictureUrl || profileAvatar?.imageUrl)) {
         await updateProfile(user, { displayName: values.name, photoURL: userProfile?.profilePictureUrl || profileAvatar?.imageUrl });
       }
@@ -233,37 +218,6 @@ export default function ProfilePage() {
                         </FormControl>
                         <FormDescription>
                           {t('profile.phoneDescription')}
-                        </FormDescription>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                   <FormField
-                    control={form.control}
-                    name="language"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="flex items-center gap-2">
-                          <Languages className="w-4 h-4" /> {t('profile.languageLabel')}
-                        </FormLabel>
-                        <Select onValueChange={field.onChange} value={field.value}>
-                          <FormControl>
-                            <SelectTrigger>
-                              <SelectValue placeholder={t('profile.languagePlaceholder')} />
-                            </SelectTrigger>
-                          </FormControl>
-                          <SelectContent>
-                            <SelectItem value="en">English</SelectItem>
-                            <SelectItem value="es">Español</SelectItem>
-                            <SelectItem value="fr">Français</SelectItem>
-                            <SelectItem value="de">Deutsch</SelectItem>
-                            <SelectItem value="ja">日本語</SelectItem>
-                            <SelectItem value="hi">हिन्दी</SelectItem>
-                            <SelectItem value="mr">मराठी</SelectItem>
-                          </SelectContent>
-                        </Select>
-                        <FormDescription>
-                          {t('profile.languageDescription')}
                         </FormDescription>
                         <FormMessage />
                       </FormItem>
