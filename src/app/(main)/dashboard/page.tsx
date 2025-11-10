@@ -15,25 +15,26 @@ function DailyAffirmation() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    async function fetchAffirmation() {
-      setLoading(true);
-      setError(null);
-      try {
-        const result = await generateDailyAffirmation();
-        if (result && result.affirmation) {
-          setAffirmation(result.affirmation);
-        } else {
-          throw new Error("Invalid response from AI.");
-        }
-      } catch (error) {
-        console.error("Error fetching daily affirmation:", error);
-        setError("Could not fetch an affirmation. Using a default one for now.");
-        setAffirmation("Today, I will be kind to myself and embrace the calm within.");
-      } finally {
-        setLoading(false);
+  async function fetchAffirmation() {
+    setLoading(true);
+    setError(null);
+    try {
+      const result = await generateDailyAffirmation();
+      if (result && result.affirmation) {
+        setAffirmation(result.affirmation);
+      } else {
+        throw new Error("Invalid response from AI.");
       }
+    } catch (error) {
+      console.error("Error fetching daily affirmation:", error);
+      setError("Could not fetch an affirmation. Using a default one for now.");
+      setAffirmation("Today, I will be kind to myself and embrace the calm within.");
+    } finally {
+      setLoading(false);
     }
+  }
+
+  useEffect(() => {
     fetchAffirmation();
   }, []);
 
