@@ -23,7 +23,8 @@ import {
 } from "@/components/ui/sidebar";
 import { Button } from "@/components/ui/button";
 import { usePathname, useRouter } from "next/navigation";
-import { useUser, useAuth } from "@/firebase";
+import { useUser, useFirestore, useDoc, useMemoFirebase } from "@/firebase";
+import { doc } from 'firebase/firestore';
 import { useEffect } from "react";
 import { Loader2 } from "lucide-react";
 import { initiateAnonymousSignIn } from "@/firebase/non-blocking-login";
@@ -105,7 +106,22 @@ function MobileHeader() {
 
 export default function MainLayout({ children }: { children: React.ReactNode }) {
     const { user, loading } = useUser();
-    
+    const firestore = useFirestore();
+    const { setLanguage, language } = useTranslation();
+
+    const userProfileRef = useMemoFirebase(() => {
+        if (!user || !firestore) return null;
+        return doc(firestore, `users/${user.uid}/user_profile/${user.uid}`);
+    }, [user, firestore]);
+
+    const { data: userProfile } = useDoc<{language?: string}>(userProfileRef);
+
+    useEffect(() => {
+        if (userProfile?.language && userProfile.language !== language) {
+            setLanguage(userProfile.language);
+        }
+    }, [userProfile, language, setLanguage]);
+
     if (loading) {
       return (
         <div className="flex h-screen items-center justify-center">
