@@ -13,14 +13,22 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 function DailyAffirmation() {
   const [affirmation, setAffirmation] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     async function fetchAffirmation() {
+      setLoading(true);
+      setError(null);
       try {
         const result = await generateDailyAffirmation();
-        setAffirmation(result.affirmation);
+        if (result && result.affirmation) {
+          setAffirmation(result.affirmation);
+        } else {
+          throw new Error("Invalid response from AI.");
+        }
       } catch (error) {
         console.error("Error fetching daily affirmation:", error);
+        setError("Could not fetch an affirmation. Using a default one for now.");
         setAffirmation("Today, I will be kind to myself and embrace the calm within.");
       } finally {
         setLoading(false);
@@ -42,6 +50,7 @@ function DailyAffirmation() {
                     <p className="text-xl italic text-accent-foreground/80">&quot;{affirmation}&quot;</p>
                   )}
               </blockquote>
+              {error && <p className="text-sm text-destructive text-center mt-2">{error}</p>}
           </CardContent>
       </Card>
   )
