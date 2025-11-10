@@ -103,7 +103,7 @@ export default function ProfilePage() {
           name: user.displayName || "",
           birthday: "",
           phoneNumber: user.phoneNumber || "",
-          language: "en",
+          language: language || "en",
         });
     }
   }, [userProfile, user, form, language, setLanguage]);
@@ -120,22 +120,22 @@ export default function ProfilePage() {
 
     try {
       const userDocRef = doc(firestore, "users", user.uid, "user_profile", user.uid);
-      await setDoc(
-        userDocRef,
-        {
-          id: user.uid,
-          name: values.name,
-          birthday: values.birthday || null,
-          phoneNumber: values.phoneNumber || null,
-          email: user.email,
-          userName: values.name,
-          profilePictureUrl: userProfile?.profilePictureUrl || profileAvatar?.imageUrl,
-          lastDetectedMood: userProfile?.lastDetectedMood || null,
-          language: values.language,
-        },
-        { merge: true }
-      );
       
+      const updatedProfileData = {
+        id: user.uid,
+        name: values.name,
+        birthday: values.birthday || null,
+        phoneNumber: values.phoneNumber || null,
+        email: user.email,
+        userName: values.name,
+        profilePictureUrl: userProfile?.profilePictureUrl || profileAvatar?.imageUrl,
+        lastDetectedMood: userProfile?.lastDetectedMood || null,
+        language: values.language,
+      };
+
+      await setDoc(userDocRef, updatedProfileData, { merge: true });
+      
+      // This is the crucial part: update the language in the app state immediately.
       if(values.language) {
           setLanguage(values.language);
       }
@@ -188,7 +188,7 @@ export default function ProfilePage() {
                       alt={user?.displayName || "User avatar"}
                     />
                     <AvatarFallback>
-                      {userProfile?.name ? userProfile.name.charAt(0) : <User />}
+                      <User />
                     </AvatarFallback>
                   </Avatar>
                 </div>
@@ -259,7 +259,7 @@ export default function ProfilePage() {
                         <FormLabel className="flex items-center gap-2">
                           <Languages className="w-4 h-4" /> {t('profile.languageLabel')}
                         </FormLabel>
-                        <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <Select onValueChange={field.onChange} value={field.value}>
                           <FormControl>
                             <SelectTrigger>
                               <SelectValue placeholder={t('profile.languagePlaceholder')} />
