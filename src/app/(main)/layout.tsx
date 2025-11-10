@@ -105,7 +105,7 @@ function MobileHeader() {
   }
 
 export default function MainLayout({ children }: { children: React.ReactNode }) {
-    const { user, loading } = useUser();
+    const { user, loading: isUserLoading } = useUser();
     const firestore = useFirestore();
     const { setLanguage, language } = useTranslation();
 
@@ -114,18 +114,23 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
         return doc(firestore, `users/${user.uid}/user_profile/${user.uid}`);
     }, [user, firestore]);
 
-    const { data: userProfile } = useDoc<{language?: string}>(userProfileRef);
+    const { data: userProfile, isLoading: isProfileLoading } = useDoc<{language?: string}>(userProfileRef);
 
     useEffect(() => {
+        // Don't do anything while user or profile is loading to avoid race conditions
+        if (isUserLoading || isProfileLoading) return;
+
+        // If a profile exists and has a language set, apply it
         if (userProfile?.language && userProfile.language !== language) {
             setLanguage(userProfile.language);
-        } else if (!userProfile?.language && language !== 'en') {
-            // Fallback to english if no language is set in profile
+        } else if (!userProfile && language !== 'en') {
+            // If there's no profile (e.g., new anonymous user), default to English
+            // This prevents the app from being "stuck" in a language from a previous user's local storage
             setLanguage('en');
         }
-    }, [userProfile, language, setLanguage]);
+    }, [userProfile, isUserLoading, isProfileLoading, language, setLanguage]);
 
-    if (loading) {
+    if (isUserLoading) {
       return (
         <div className="flex h-screen items-center justify-center">
           <Loader2 className="h-12 w-12 animate-spin text-primary" />
