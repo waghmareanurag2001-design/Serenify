@@ -119,6 +119,9 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
     useEffect(() => {
         if (userProfile?.language && userProfile.language !== language) {
             setLanguage(userProfile.language);
+        } else if (!userProfile?.language && language !== 'en') {
+            // Fallback to english if no language is set in profile
+            setLanguage('en');
         }
     }, [userProfile, language, setLanguage]);
 

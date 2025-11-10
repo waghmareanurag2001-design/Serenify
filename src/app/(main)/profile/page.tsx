@@ -83,7 +83,7 @@ export default function ProfilePage() {
       name: "",
       birthday: "",
       phoneNumber: "",
-      language: "en",
+      language: language || "en",
     },
   });
 
@@ -93,11 +93,8 @@ export default function ProfilePage() {
         name: userProfile.name || user?.displayName || "",
         birthday: userProfile.birthday || "",
         phoneNumber: userProfile.phoneNumber || user?.phoneNumber || "",
-        language: userProfile.language || "en",
+        language: userProfile.language || language || "en",
       });
-      if (userProfile.language && userProfile.language !== language) {
-        setLanguage(userProfile.language);
-      }
     } else if(user) {
         form.reset({
           name: user.displayName || "",
@@ -106,7 +103,7 @@ export default function ProfilePage() {
           language: language || "en",
         });
     }
-  }, [userProfile, user, form, language, setLanguage]);
+  }, [userProfile, user, form, language]);
 
   async function onSubmit(values: z.infer<typeof profileFormSchema>) {
     if (!user || !firestore) {
@@ -135,7 +132,6 @@ export default function ProfilePage() {
 
       await setDoc(userDocRef, updatedProfileData, { merge: true });
       
-      // This is the crucial part: update the language in the app state immediately.
       if(values.language) {
           setLanguage(values.language);
       }
