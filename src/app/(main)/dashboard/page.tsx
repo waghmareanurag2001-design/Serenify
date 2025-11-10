@@ -105,13 +105,13 @@ export default function DashboardPage() {
       <div className="max-w-7xl mx-auto">
         <div className="mb-8 text-center">
             <div className="flex items-center justify-center gap-4">
-                <Leaf className="w-8 h-8 text-primary/70 -rotate-12" />
+                <Sparkles className="w-6 h-6 text-primary/70 -rotate-12" />
                  <h1 className="font-headline text-3xl md:text-4xl font-bold text-foreground">
                     Welcome to serenity space
                 </h1>
-                <Leaf className="w-8 h-8 text-primary/70 rotate-12" />
+                <Sparkles className="w-6 h-6 text-primary/70 rotate-12" />
             </div>
-            <p className="text-sm text-muted-foreground whitespace-nowrap mt-2">by Sharvari and Vedantika</p>
+          <p className="font-cursive text-2xl text-muted-foreground whitespace-nowrap mt-2">by Sharvari and Vedantika</p>
           <p className="text-muted-foreground mt-2 text-lg">
             Ready to find your moment of calm today?
           </p>
