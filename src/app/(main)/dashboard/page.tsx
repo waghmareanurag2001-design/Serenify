@@ -95,9 +95,12 @@ export default function DashboardPage() {
     <main className="p-4 sm:p-6 md:p-8">
       <div className="max-w-7xl mx-auto">
         <div className="mb-8">
-          <h1 className="font-headline text-3xl md:text-4xl font-bold text-foreground">
-            Welcome to serenity space
-          </h1>
+            <div className="flex items-baseline gap-4">
+                 <h1 className="font-headline text-3xl md:text-4xl font-bold text-foreground">
+                    Welcome to serenity space
+                </h1>
+                <p className="text-sm text-muted-foreground whitespace-nowrap">by Sharvari and Vedantika</p>
+            </div>
           <p className="text-muted-foreground mt-2 text-lg">
             Ready to find your moment of calm today?
           </p>
