@@ -11,7 +11,7 @@ import { WithId } from "@/firebase"
 import { useMemo } from "react"
 import { subDays, format, startOfDay } from 'date-fns';
 import { useTranslation } from "@/hooks/use-translation"
-import { enUS } from 'date-fns/locale';
+import { enUS, hi, mr } from 'date-fns/locale';
 
 interface MoodEntry {
   mood: string;
@@ -32,7 +32,19 @@ const chartConfig = {
 }
 
 export function MoodTrendsChart({ moodEntries, isLoading }: MoodTrendsChartProps) {
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
+
+  const locale = useMemo(() => {
+    switch (language) {
+      case 'hi':
+        return hi;
+      case 'mr':
+        return mr;
+      default:
+        return enUS;
+    }
+  }, [language]);
+
 
   const chartData = useMemo(() => {
     const last30Days = Array.from({ length: 30 }, (_, i) => {
@@ -99,7 +111,7 @@ export function MoodTrendsChart({ moodEntries, isLoading }: MoodTrendsChartProps
           tickLine={false}
           axisLine={false}
           tickMargin={8}
-          tickFormatter={(value) => format(new Date(value), 'MMM d', { locale: enUS })}
+          tickFormatter={(value) => format(new Date(value), 'MMM d', { locale })}
         />
         <YAxis
           domain={[1, 5]}
@@ -112,7 +124,7 @@ export function MoodTrendsChart({ moodEntries, isLoading }: MoodTrendsChartProps
         <ChartTooltip
           cursor={false}
           content={<ChartTooltipContent 
-            labelFormatter={(label, payload) => payload[0]?.payload.date ? format(new Date(payload[0]?.payload.date + 'T00:00:00'), 'PPPP', { locale: enUS }) : label}
+            labelFormatter={(label, payload) => payload[0]?.payload.date ? format(new Date(payload[0]?.payload.date + 'T00:00:00'), 'PPPP', { locale }) : label}
             indicator="line" 
             formatter={(value) => value ? value.toFixed(1) : "N/A"}
           />}

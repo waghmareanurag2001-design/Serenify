@@ -89,6 +89,7 @@
     "phoneLabel": "Phone Number",
     "phonePlaceholder": "Your Phone Number",
     "phoneDescription": "Used for progress notifications.",
+    "languageSectionTitle": "Language Settings",
     "languageLabel": "Language",
     "languagePlaceholder": "Select a language",
     "languageDescription": "Choose your preferred language for the app interface.",

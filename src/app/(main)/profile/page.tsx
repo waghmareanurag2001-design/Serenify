@@ -13,6 +13,13 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
   User,
   Bell,
   Shield,
@@ -52,13 +59,23 @@ const profileFormSchema = z.object({
     .max(50, { message: "Name is too long." }),
   birthday: z.string().optional(),
   phoneNumber: z.string().optional(),
+  language: z.string(),
 });
+
+type UserProfileData = {
+    name: string;
+    birthday: string;
+    phoneNumber: string;
+    profilePictureUrl?: string;
+    lastDetectedMood?: string;
+    language?: string;
+}
 
 export default function ProfilePage() {
   const { user } = useUser();
   const firestore = useFirestore();
   const { toast } = useToast();
-  const { t, language } = useTranslation();
+  const { t, setLanguage, language } = useTranslation();
   
   const profileAvatar = PlaceHolderImages.find(p => p.id === 'profile-avatar');
 
@@ -67,7 +84,7 @@ export default function ProfilePage() {
     return doc(firestore, "users", user.uid, "user_profile", user.uid);
   }, [firestore, user]);
 
-  const { data: userProfile, isLoading: isLoadingProfile } = useDoc<{ name: string, birthday: string, phoneNumber: string, profilePictureUrl?: string, lastDetectedMood?: string }>(userProfileRef);
+  const { data: userProfile, isLoading: isLoadingProfile } = useDoc<UserProfileData>(userProfileRef);
 
   const form = useForm<z.infer<typeof profileFormSchema>>({
     resolver: zodResolver(profileFormSchema),
@@ -75,6 +92,7 @@ export default function ProfilePage() {
       name: "",
       birthday: "",
       phoneNumber: "",
+      language: language,
     },
   });
 
@@ -83,8 +101,12 @@ export default function ProfilePage() {
       name: userProfile?.name || user?.displayName || "",
       birthday: userProfile?.birthday || "",
       phoneNumber: userProfile?.phoneNumber || user?.phoneNumber || "",
+      language: userProfile?.language || language,
     });
-  }, [userProfile, user, form]);
+    if (userProfile?.language) {
+      setLanguage(userProfile.language);
+    }
+  }, [userProfile, user, form, language, setLanguage]);
 
   async function onSubmit(values: z.infer<typeof profileFormSchema>) {
     if (!user || !firestore) {
@@ -99,18 +121,16 @@ export default function ProfilePage() {
     try {
       const userDocRef = doc(firestore, "users", user.uid, "user_profile", user.uid);
       
-      const updatedProfileData = {
-        id: user.uid,
+      const updatedProfileData: Partial<UserProfileData> = {
         name: values.name,
-        birthday: values.birthday || null,
-        phoneNumber: values.phoneNumber || null,
-        email: user.email,
-        userName: values.name,
+        birthday: values.birthday || undefined,
+        phoneNumber: values.phoneNumber || undefined,
+        language: values.language,
         profilePictureUrl: userProfile?.profilePictureUrl || profileAvatar?.imageUrl,
-        lastDetectedMood: userProfile?.lastDetectedMood || null,
       };
 
       await setDoc(userDocRef, updatedProfileData, { merge: true });
+      setLanguage(values.language);
       
       if(user.displayName !== values.name || user.photoURL !== (userProfile?.profilePictureUrl || profileAvatar?.imageUrl)) {
         await updateProfile(user, { displayName: values.name, photoURL: userProfile?.profilePictureUrl || profileAvatar?.imageUrl });
@@ -144,142 +164,179 @@ export default function ProfilePage() {
           </p>
         </header>
 
-        <div className="space-y-8">
-          <Card>
-            <CardHeader>
-              <CardTitle className="font-headline flex items-center gap-2">
-                <User /> {t('profile.personalInfoTitle')}
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="flex items-center gap-6 mb-6">
-                <div className="relative group">
-                   <Avatar className="w-20 h-20 text-3xl">
-                    <AvatarImage
-                      src={userProfile?.profilePictureUrl ?? profileAvatar?.imageUrl}
-                      alt={user?.displayName || "User avatar"}
-                    />
-                    <AvatarFallback>
-                      <User />
-                    </AvatarFallback>
-                  </Avatar>
-                </div>
-                <div>
-                  <p className="text-xl font-semibold">{userProfile?.name || user?.displayName || t('profile.anonymousUser')}</p>
-                  <p className="text-sm text-muted-foreground">
-                    {t('profile.anonymousMessage')}
-                  </p>
-                  <Button asChild variant="link" className="p-0 h-auto">
-                    <Link href="#">{t('profile.signInToSave')}</Link>
-                  </Button>
-                </div>
-              </div>
-              <Form {...form}>
-                <form
-                  onSubmit={form.handleSubmit(onSubmit)}
-                  className="space-y-6"
-                >
-                  <FormField
-                    control={form.control}
-                    name="name"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>{t('profile.nameLabel')}</FormLabel>
-                        <FormControl>
-                          <Input placeholder={t('profile.namePlaceholder')} {...field} />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <FormField
-                    control={form.control}
-                    name="birthday"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>{t('profile.birthdayLabel')}</FormLabel>
-                        <FormControl>
-                          <Input type="text" placeholder={t('profile.birthdayPlaceholder')} {...field} />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                   <FormField
-                    control={form.control}
-                    name="phoneNumber"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="flex items-center gap-2">
-                          <Phone className="w-4 h-4" /> {t('profile.phoneLabel')}
-                        </FormLabel>
-                        <FormControl>
-                          <Input type="tel" placeholder={t('profile.phonePlaceholder')} {...field} />
-                        </FormControl>
-                        <FormDescription>
-                          {t('profile.phoneDescription')}
-                        </FormDescription>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <Button type="submit" disabled={isSubmitting || isLoadingProfile}>
-                    {isSubmitting ? <><Loader2 className="mr-2 h-4 w-4 animate-spin"/>{t('profile.savingButton')}</> : t('profile.saveButton')}
+        <Form {...form}>
+          <form
+            onSubmit={form.handleSubmit(onSubmit)}
+            className="space-y-8"
+          >
+            <Card>
+              <CardHeader>
+                <CardTitle className="font-headline flex items-center gap-2">
+                  <User /> {t('profile.personalInfoTitle')}
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                <div className="flex items-center gap-6 mb-6">
+                  <div className="relative group">
+                    <Avatar className="w-20 h-20 text-3xl">
+                      <AvatarImage
+                        src={userProfile?.profilePictureUrl ?? profileAvatar?.imageUrl}
+                        alt={user?.displayName || "User avatar"}
+                      />
+                      <AvatarFallback>
+                        <User />
+                      </AvatarFallback>
+                    </Avatar>
+                  </div>
+                  <div>
+                    <p className="text-xl font-semibold">{userProfile?.name || user?.displayName || t('profile.anonymousUser')}</p>
+                    <p className="text-sm text-muted-foreground">
+                      {t('profile.anonymousMessage')}
+                    </p>
+                    <Button asChild variant="link" className="p-0 h-auto">
+                      <Link href="#">{t('profile.signInToSave')}</Link>
                     </Button>
-                </form>
-              </Form>
-            </CardContent>
-          </Card>
+                  </div>
+                </div>
+                
+                <FormField
+                  control={form.control}
+                  name="name"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>{t('profile.nameLabel')}</FormLabel>
+                      <FormControl>
+                        <Input placeholder={t('profile.namePlaceholder')} {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="birthday"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>{t('profile.birthdayLabel')}</FormLabel>
+                      <FormControl>
+                        <Input type="text" placeholder={t('profile.birthdayPlaceholder')} {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="phoneNumber"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="flex items-center gap-2">
+                        <Phone className="w-4 h-4" /> {t('profile.phoneLabel')}
+                      </FormLabel>
+                      <FormControl>
+                        <Input type="tel" placeholder={t('profile.phonePlaceholder')} {...field} />
+                      </FormControl>
+                      <FormDescription>
+                        {t('profile.phoneDescription')}
+                      </FormDescription>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </CardContent>
+            </Card>
 
-          <Card>
-            <CardHeader>
-              <CardTitle className="font-headline flex items-center gap-2">
-                <Bell /> {t('profile.notificationsTitle')}
-              </CardTitle>
-              <CardDescription>
-                {t('profile.notificationsDescription')}
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="flex items-center justify-between p-4 rounded-lg bg-background border">
-                <Label
-                  htmlFor="mood-reminders"
-                  className="flex-1 text-base"
-                >
-                  {t('profile.moodReminders')}
-                </Label>
-                <Switch id="mood-reminders" defaultChecked />
-              </div>
-              <div className="flex items-center justify-between p-4 rounded-lg bg-background border">
-                <Label htmlFor="session-prompts" className="flex-1 text-base">
-                 {t('profile.sessionPrompts')}
-                </Label>
-                <Switch id="session-prompts" defaultChecked />
-              </div>
-              <div className="flex items-center justify-between p-4 rounded-lg bg-background border">
-                <Label htmlFor="achievements" className="flex-1 text-base">
-                  {t('profile.achievementNotifications')}
-                </Label>
-                <Switch id="achievements" />
-              </div>
-            </CardContent>
-          </Card>
+            <Card>
+                <CardHeader>
+                <CardTitle className="font-headline flex items-center gap-2">
+                    <Languages /> {t('profile.languageSectionTitle')}
+                </CardTitle>
+                <CardDescription>
+                    {t('profile.languageDescription')}
+                </CardDescription>
+                </CardHeader>
+                <CardContent>
+                <FormField
+                    control={form.control}
+                    name="language"
+                    render={({ field }) => (
+                    <FormItem>
+                        <FormLabel>{t('profile.languageLabel')}</FormLabel>
+                        <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormControl>
+                            <SelectTrigger>
+                            <SelectValue placeholder={t('profile.languagePlaceholder')} />
+                            </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                            <SelectItem value="en">English</SelectItem>
+                            <SelectItem value="hi">हिन्दी</SelectItem>
+                            <SelectItem value="mr">मराठी</SelectItem>
+                        </SelectContent>
+                        </Select>
+                        <FormMessage />
+                    </FormItem>
+                    )}
+                />
+                </CardContent>
+            </Card>
 
-          <Card>
-            <CardHeader>
-              <CardTitle className="font-headline flex items-center gap-2">
-                <Shield /> {t('profile.accountActionsTitle')}
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <Button asChild className="w-full justify-start gap-2">
-                <Link href="#">
-                  <LogIn className="w-4 h-4" /> {t('profile.signInOrCreate')}
-                </Link>
+            <Card>
+              <CardHeader>
+                <CardTitle className="font-headline flex items-center gap-2">
+                  <Bell /> {t('profile.notificationsTitle')}
+                </CardTitle>
+                <CardDescription>
+                  {t('profile.notificationsDescription')}
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="flex items-center justify-between p-4 rounded-lg bg-background border">
+                  <Label
+                    htmlFor="mood-reminders"
+                    className="flex-1 text-base"
+                  >
+                    {t('profile.moodReminders')}
+                  </Label>
+                  <Switch id="mood-reminders" defaultChecked />
+                </div>
+                <div className="flex items-center justify-between p-4 rounded-lg bg-background border">
+                  <Label htmlFor="session-prompts" className="flex-1 text-base">
+                  {t('profile.sessionPrompts')}
+                  </Label>
+                  <Switch id="session-prompts" defaultChecked />
+                </div>
+                <div className="flex items-center justify-between p-4 rounded-lg bg-background border">
+                  <Label htmlFor="achievements" className="flex-1 text-base">
+                    {t('profile.achievementNotifications')}
+                  </Label>
+                  <Switch id="achievements" />
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle className="font-headline flex items-center gap-2">
+                  <Shield /> {t('profile.accountActionsTitle')}
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <Button asChild className="w-full justify-start gap-2">
+                  <Link href="#">
+                    <LogIn className="w-4 h-4" /> {t('profile.signInOrCreate')}
+                  </Link>
+                </Button>
+              </CardContent>
+            </Card>
+
+            <div className="flex justify-end">
+              <Button type="submit" disabled={isSubmitting || isLoadingProfile}>
+                {isSubmitting ? <><Loader2 className="mr-2 h-4 w-4 animate-spin"/>{t('profile.savingButton')}</> : t('profile.saveButton')}
               </Button>
-            </CardContent>
-          </Card>
-        </div>
+            </div>
+          </form>
+        </Form>
       </div>
     </main>
   );

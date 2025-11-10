@@ -25,7 +25,7 @@
     "analyzeButton": "माझ्या मूडचे विश्लेषण करा",
     "analyzingButton": "विश्लेषण करत आहे...",
     "aiInsightTitle": "तुमची AI अंतर्दृष्टी",
-    "aiInsightDescription": "आमच्या AI ने तुमच्या नोंदीतून काय समजले તે येथे आहे.",
+    "aiInsightDescription": "आमच्या AI ने तुमच्या नोंदीतून काय समजले ते येथे आहे.",
     "detectedMood": "शोधलेला मूड",
     "recommendation": "वैयक्तिक शिफारस"
   },
@@ -89,13 +89,14 @@
     "phoneLabel": "फोन नंबर",
     "phonePlaceholder": "तुमचा फोन नंबर",
     "phoneDescription": "प्रगती सूचनांसाठी वापरले जाते.",
+    "languageSectionTitle": "भाषा सेटिंग्ज",
     "languageLabel": "भाषा",
     "languagePlaceholder": "एक भाषा निवडा",
     "languageDescription": "अ‍ॅप ইন্টারফেসसाठी तुमची आवडती भाषा निवडा.",
     "saveButton": "बदल जतन करा",
     "savingButton": "जतन करत आहे...",
     "notificationsTitle": "सूचना सेटिंग्ज",
-    "notificationsDescription": "आम्ही तुम्हाला सावध राहण्याची आठवण कशी आणि केव्हा करून देतो તે नियंत्रित करा.",
+    "notificationsDescription": "आम्ही तुम्हाला सावध राहण्याची आठवण कशी आणि केव्हा करून देतो ते नियंत्रित करा.",
     "moodReminders": "मूड चेक-इन स्मरणपत्रे",
     "sessionPrompts": "सत्र प्रॉम्प्ट्स",
     "achievementNotifications": "उपलब्धी सूचना",
@@ -104,7 +105,7 @@
     "updateSuccessTitle": "प्रोफाइल अद्यतनित",
     "updateSuccessDescription": "तुमची माहिती यशस्वीरित्या जतन केली आहे.",
     "updateErrorTitle": "अरेरे! काहीतरी चूक झाली.",
-    "updateErrorDescription": "तुमची प्रोफाइल अद्यतनિત करू शकलो नाही. कृपया पुन्हा प्रयत्न करा."
+    "updateErrorDescription": "तुमची प्रोफाइल अद्यतनित करू शकलो नाही. कृपया पुन्हा प्रयत्न करा."
   },
   "disclaimer": {
     "title": "महत्वाची सूचना",
