@@ -41,7 +41,19 @@ const provideAiStressReliefCoachingFlow = ai.defineFlow(
     outputSchema: ProvideAiStressReliefCoachingOutputSchema,
   },
   async input => {
-    const {output} = await prompt(input);
-    return output!;
+    try {
+      const {output} = await prompt(input);
+      if (!output) {
+        throw new Error('AI response was empty.');
+      }
+      return output;
+    } catch (error) {
+      console.error('Error in provideAiStressReliefCoachingFlow:', error);
+      // Return a friendly error message to the user instead of throwing
+      return {
+        response:
+          "I'm having a little trouble connecting to my thoughts right now. The service might be busy. Please try again in a moment.",
+      };
+    }
   }
 );
