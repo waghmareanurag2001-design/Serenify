@@ -31,6 +31,10 @@ const TranslationContext = createContext<TranslationContextType | undefined>(und
 
 // Helper function to safely get from localStorage
 const getLanguageFromStorage = (): string => {
+    // This function should only run on the client
+    if (typeof window === 'undefined') {
+        return 'en';
+    }
     try {
         const storedLang = localStorage.getItem('appLanguage');
         return storedLang && translations[storedLang] ? storedLang : 'en';
@@ -40,10 +44,13 @@ const getLanguageFromStorage = (): string => {
 };
 
 export const TranslationProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  const [language, setLanguageState] = useState(getLanguageFromStorage);
+  // Start with a default language ('en') and don't access localStorage on the server.
+  const [language, setLanguageState] = useState('en');
+  const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
-    // This effect runs once on mount to get the language from storage.
+    setIsMounted(true);
+    // After the component has mounted on the client, read the language from localStorage.
     setLanguageState(getLanguageFromStorage());
   }, []);
 
@@ -93,6 +100,13 @@ export const TranslationProvider: React.FC<{ children: ReactNode }> = ({ childre
     return fallback ?? key;
   }, [language]);
 
+  // To prevent hydration mismatch, we can render a loading state or nothing on the server
+  // and until the client has mounted and determined the correct language.
+  if (!isMounted) {
+    // Returning null or a loading spinner until the client has mounted and set the language.
+    // This ensures the server render and initial client render are identical.
+    return null;
+  }
 
   return (
     <TranslationContext.Provider value={{ language, setLanguage, t }}>
