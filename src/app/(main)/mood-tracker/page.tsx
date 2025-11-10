@@ -33,6 +33,7 @@ import { Separator } from "@/components/ui/separator";
 import { useUser, useFirestore, addDocumentNonBlocking } from "@/firebase";
 import { collection, doc } from "firebase/firestore";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { useTranslation } from "@/hooks/use-translation";
 
 const formSchema = z.object({
   text: z.string().min(10, {
@@ -48,6 +49,7 @@ export default function MoodTrackerPage() {
   const [isLoading, setIsLoading] = useState(false);
   const { user } = useUser();
   const firestore = useFirestore();
+  const { t } = useTranslation();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -106,18 +108,18 @@ export default function MoodTrackerPage() {
       <div className="max-w-4xl mx-auto">
         <header className="mb-8">
           <h1 className="font-headline text-3xl md:text-4xl font-bold text-foreground">
-            Mood Journal
+            {t('moodTracker.journalTitle')}
           </h1>
           <p className="text-muted-foreground mt-2 text-lg">
-            Let it all out. We're here to listen and help you understand your feelings.
+            {t('moodTracker.journalSubtitle')}
           </p>
         </header>
 
          <Alert className="mb-8 bg-accent/50 border-accent/70 text-accent-foreground/80 [&>svg]:text-accent-foreground/80">
             <AlertTriangle className="h-4 w-4" />
-            <AlertTitle className="font-bold">Important Disclaimer</AlertTitle>
+            <AlertTitle className="font-bold">{t('disclaimer.title')}</AlertTitle>
             <AlertDescription className="text-accent-foreground/70">
-                This tool is for journaling and self-reflection. It is not a substitute for professional medical advice. If you are in distress, please consult a qualified healthcare specialist.
+                {t('disclaimer.moodTracker')}
             </AlertDescription>
         </Alert>
 
@@ -125,9 +127,9 @@ export default function MoodTrackerPage() {
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)}>
               <CardHeader>
-                <CardTitle className="font-headline">How are you feeling today?</CardTitle>
+                <CardTitle className="font-headline">{t('moodTracker.formTitle')}</CardTitle>
                 <CardDescription>
-                  Describe your current emotional state, what's on your mind, or anything you'd like to share.
+                  {t('moodTracker.formDescription')}
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-8">
@@ -138,7 +140,7 @@ export default function MoodTrackerPage() {
                     <FormItem>
                       <FormControl>
                         <Textarea
-                          placeholder="For example: 'I'm feeling a bit overwhelmed with work today...'"
+                          placeholder={t('moodTracker.textareaPlaceholder')}
                           className="min-h-[150px] text-base"
                           {...field}
                           disabled={isLoading}
@@ -153,7 +155,7 @@ export default function MoodTrackerPage() {
                   name="intensity"
                   render={({ field }) => (
                     <FormItem>
-                       <FormLabel>Intensity: {field.value[0]}</FormLabel>
+                       <FormLabel>{t('moodTracker.intensityLabel')}: {field.value[0]}</FormLabel>
                       <FormControl>
                         <Slider
                             min={1}
@@ -174,12 +176,12 @@ export default function MoodTrackerPage() {
                   {isLoading ? (
                     <>
                       <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                      Analyzing...
+                      {t('moodTracker.analyzingButton')}
                     </>
                   ) : (
                     <>
                       <Wand2 className="mr-2 h-4 w-4" />
-                      Analyze My Mood
+                      {t('moodTracker.analyzeButton')}
                     </>
                   )}
                 </Button>
@@ -191,9 +193,9 @@ export default function MoodTrackerPage() {
         {analysis && (
           <Card className="mt-8 animate-in fade-in duration-500">
             <CardHeader>
-              <CardTitle className="font-headline text-2xl">Your AI Insight</CardTitle>
+              <CardTitle className="font-headline text-2xl">{t('moodTracker.aiInsightTitle')}</CardTitle>
               <CardDescription>
-                Here's what our AI understood from your entry.
+                {t('moodTracker.aiInsightDescription')}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
@@ -202,7 +204,7 @@ export default function MoodTrackerPage() {
                         <Lightbulb className="w-6 h-6 text-primary" />
                     </div>
                     <div>
-                        <h3 className="font-headline text-lg font-semibold">Detected Mood</h3>
+                        <h3 className="font-headline text-lg font-semibold">{t('moodTracker.detectedMood')}</h3>
                         <p className="text-muted-foreground capitalize text-lg">{analysis.mood}</p>
                     </div>
                 </div>
@@ -212,7 +214,7 @@ export default function MoodTrackerPage() {
                         <Activity className="w-6 h-6 text-accent-foreground" />
                     </div>
                     <div>
-                        <h3 className="font-headline text-lg font-semibold">Personalized Recommendation</h3>
+                        <h3 className="font-headline text-lg font-semibold">{t('moodTracker.recommendation')}</h3>
                         <p className="text-muted-foreground text-lg">{analysis.recommendation}</p>
                     </div>
                 </div>

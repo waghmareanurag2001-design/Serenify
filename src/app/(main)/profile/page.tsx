@@ -50,6 +50,7 @@ import { useDoc } from "@/firebase/firestore/use-doc";
 import { useMemoFirebase } from "@/hooks/use-memo-firebase";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import Image from "next/image";
+import { useTranslation } from "@/hooks/use-translation";
 
 const profileFormSchema = z.object({
   name: z
@@ -65,6 +66,7 @@ export default function ProfilePage() {
   const { user } = useUser();
   const firestore = useFirestore();
   const { toast } = useToast();
+  const { t, setLanguage, language } = useTranslation();
   
   const profileAvatar = PlaceHolderImages.find(p => p.id === 'profile-avatar');
 
@@ -93,6 +95,9 @@ export default function ProfilePage() {
         phoneNumber: userProfile.phoneNumber || user?.phoneNumber || "",
         language: userProfile.language || "en",
       });
+      if (userProfile.language && userProfile.language !== language) {
+        setLanguage(userProfile.language);
+      }
     } else if(user) {
         form.reset({
           name: user.displayName || "",
@@ -101,7 +106,7 @@ export default function ProfilePage() {
           language: "en",
         });
     }
-  }, [userProfile, user, form]);
+  }, [userProfile, user, form, language, setLanguage]);
 
   async function onSubmit(values: z.infer<typeof profileFormSchema>) {
     if (!user || !firestore) {
@@ -130,21 +135,25 @@ export default function ProfilePage() {
         },
         { merge: true }
       );
+      
+      if(values.language) {
+          setLanguage(values.language);
+      }
 
       if(user.displayName !== values.name || user.photoURL !== (userProfile?.profilePictureUrl || profileAvatar?.imageUrl)) {
         await updateProfile(user, { displayName: values.name, photoURL: userProfile?.profilePictureUrl || profileAvatar?.imageUrl });
       }
 
       toast({
-        title: "Profile Updated",
-        description: "Your information has been saved successfully.",
+        title: t('profile.updateSuccessTitle'),
+        description: t('profile.updateSuccessDescription'),
       });
     } catch (error) {
       console.error("Error updating profile:", error);
       toast({
         variant: "destructive",
-        title: "Uh oh! Something went wrong.",
-        description: "Could not update your profile. Please try again.",
+        title: t('profile.updateErrorTitle'),
+        description: t('profile.updateErrorDescription'),
       });
     }
   }
@@ -156,10 +165,10 @@ export default function ProfilePage() {
       <div className="max-w-4xl mx-auto">
         <header className="mb-8">
           <h1 className="font-headline text-3xl md:text-4xl font-bold text-foreground">
-            Profile & Settings
+            {t('profile.pageTitle')}
           </h1>
           <p className="text-muted-foreground mt-2 text-lg">
-            Manage your account and customize your Serenify experience.
+            {t('profile.pageSubtitle')}
           </p>
         </header>
 
@@ -167,7 +176,7 @@ export default function ProfilePage() {
           <Card>
             <CardHeader>
               <CardTitle className="font-headline flex items-center gap-2">
-                <User /> Personal Information
+                <User /> {t('profile.personalInfoTitle')}
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -179,17 +188,17 @@ export default function ProfilePage() {
                       alt={user?.displayName || "User avatar"}
                     />
                     <AvatarFallback>
-                      <User />
+                      {userProfile?.name ? userProfile.name.charAt(0) : <User />}
                     </AvatarFallback>
                   </Avatar>
                 </div>
                 <div>
-                  <p className="text-xl font-semibold">{userProfile?.name || user?.displayName || 'Anonymous User'}</p>
+                  <p className="text-xl font-semibold">{userProfile?.name || user?.displayName || t('profile.anonymousUser')}</p>
                   <p className="text-sm text-muted-foreground">
-                    You are currently signed in as an anonymous user.
+                    {t('profile.anonymousMessage')}
                   </p>
                   <Button asChild variant="link" className="p-0 h-auto">
-                    <Link href="#">Sign in to save your progress</Link>
+                    <Link href="#">{t('profile.signInToSave')}</Link>
                   </Button>
                 </div>
               </div>
@@ -203,9 +212,9 @@ export default function ProfilePage() {
                     name="name"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Name</FormLabel>
+                        <FormLabel>{t('profile.nameLabel')}</FormLabel>
                         <FormControl>
-                          <Input placeholder="Your Name" {...field} />
+                          <Input placeholder={t('profile.namePlaceholder')} {...field} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -216,9 +225,9 @@ export default function ProfilePage() {
                     name="birthday"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Birthday</FormLabel>
+                        <FormLabel>{t('profile.birthdayLabel')}</FormLabel>
                         <FormControl>
-                          <Input type="text" placeholder="e.g., January 1, 1990" {...field} />
+                          <Input type="text" placeholder={t('profile.birthdayPlaceholder')} {...field} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -230,13 +239,13 @@ export default function ProfilePage() {
                     render={({ field }) => (
                       <FormItem>
                         <FormLabel className="flex items-center gap-2">
-                          <Phone className="w-4 h-4" /> Phone Number
+                          <Phone className="w-4 h-4" /> {t('profile.phoneLabel')}
                         </FormLabel>
                         <FormControl>
-                          <Input type="tel" placeholder="Your Phone Number" {...field} />
+                          <Input type="tel" placeholder={t('profile.phonePlaceholder')} {...field} />
                         </FormControl>
                         <FormDescription>
-                          Used for progress notifications.
+                          {t('profile.phoneDescription')}
                         </FormDescription>
                         <FormMessage />
                       </FormItem>
@@ -248,12 +257,12 @@ export default function ProfilePage() {
                     render={({ field }) => (
                       <FormItem>
                         <FormLabel className="flex items-center gap-2">
-                          <Languages className="w-4 h-4" /> Language
+                          <Languages className="w-4 h-4" /> {t('profile.languageLabel')}
                         </FormLabel>
                         <Select onValueChange={field.onChange} defaultValue={field.value}>
                           <FormControl>
                             <SelectTrigger>
-                              <SelectValue placeholder="Select a language" />
+                              <SelectValue placeholder={t('profile.languagePlaceholder')} />
                             </SelectTrigger>
                           </FormControl>
                           <SelectContent>
@@ -267,14 +276,14 @@ export default function ProfilePage() {
                           </SelectContent>
                         </Select>
                         <FormDescription>
-                          Choose your preferred language for the app interface.
+                          {t('profile.languageDescription')}
                         </FormDescription>
                         <FormMessage />
                       </FormItem>
                     )}
                   />
                   <Button type="submit" disabled={isSubmitting || isLoadingProfile}>
-                    {isSubmitting ? <><Loader2 className="mr-2 h-4 w-4 animate-spin"/>Saving...</> : "Save Changes"}
+                    {isSubmitting ? <><Loader2 className="mr-2 h-4 w-4 animate-spin"/>{t('profile.savingButton')}</> : t('profile.saveButton')}
                     </Button>
                 </form>
               </Form>
@@ -284,10 +293,10 @@ export default function ProfilePage() {
           <Card>
             <CardHeader>
               <CardTitle className="font-headline flex items-center gap-2">
-                <Bell /> Notification Settings
+                <Bell /> {t('profile.notificationsTitle')}
               </CardTitle>
               <CardDescription>
-                Control how and when we remind you to be mindful.
+                {t('profile.notificationsDescription')}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -296,19 +305,19 @@ export default function ProfilePage() {
                   htmlFor="mood-reminders"
                   className="flex-1 text-base"
                 >
-                  Mood Check-in Reminders
+                  {t('profile.moodReminders')}
                 </Label>
                 <Switch id="mood-reminders" defaultChecked />
               </div>
               <div className="flex items-center justify-between p-4 rounded-lg bg-background border">
                 <Label htmlFor="session-prompts" className="flex-1 text-base">
-                  Session Prompts
+                 {t('profile.sessionPrompts')}
                 </Label>
                 <Switch id="session-prompts" defaultChecked />
               </div>
               <div className="flex items-center justify-between p-4 rounded-lg bg-background border">
                 <Label htmlFor="achievements" className="flex-1 text-base">
-                  Achievement Notifications
+                  {t('profile.achievementNotifications')}
                 </Label>
                 <Switch id="achievements" />
               </div>
@@ -318,13 +327,13 @@ export default function ProfilePage() {
           <Card>
             <CardHeader>
               <CardTitle className="font-headline flex items-center gap-2">
-                <Shield /> Account Actions
+                <Shield /> {t('profile.accountActionsTitle')}
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <Button asChild className="w-full justify-start gap-2">
                 <Link href="#">
-                  <LogIn className="w-4 h-4" /> Sign In or Create Account
+                  <LogIn className="w-4 h-4" /> {t('profile.signInOrCreate')}
                 </Link>
               </Button>
             </CardContent>

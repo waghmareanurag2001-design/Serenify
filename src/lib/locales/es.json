@@ -1,0 +1,220 @@
+{
+  "appName": "Serenify",
+  "dashboard": {
+    "title": "Panel",
+    "welcome": "Bienvenido al espacio de serenidad",
+    "welcomeSubtitle": "¿Listo para encontrar tu momento de calma hoy?",
+    "moodTrackerDescription": "Registra tus emociones y obtén información sobre tu panorama mental.",
+    "logMood": "Registrar estado de ánimo",
+    "aiCoachDescription": "Chatea con nuestra IA para obtener apoyo y orientación empáticos.",
+    "startChatting": "Comenzar a chatear",
+    "techniquesDescription": "Explora ejercicios personalizados para encontrar la calma.",
+    "explore": "Explorar",
+    "viewProgressDescription": "Mira tu viaje y celebra tu crecimiento.",
+    "viewAnalytics": "Ver análisis"
+  },
+  "moodTracker": {
+    "title": "Seguimiento de estado de ánimo",
+    "journalTitle": "Diario de estado de ánimo",
+    "journalSubtitle": "Sácalo todo. Estamos aquí para escuchar y ayudarte a comprender tus sentimientos.",
+    "formTitle": "¿Cómo te sientes hoy?",
+    "formDescription": "Describe tu estado emocional actual, lo que tienes en mente o cualquier cosa que quieras compartir.",
+    "textareaPlaceholder": "Por ejemplo: 'Hoy me siento un poco abrumado con el trabajo...'",
+    "intensityLabel": "Intensidad",
+    "analyzeButton": "Analizar mi estado de ánimo",
+    "analyzingButton": "Analizando...",
+    "aiInsightTitle": "Tu perspectiva de la IA",
+    "aiInsightDescription": "Esto es lo que nuestra IA entendió de tu entrada.",
+    "detectedMood": "Estado de ánimo detectado",
+    "recommendation": "Recomendación personalizada"
+  },
+  "aiCoach": {
+    "title": "Entrenador de IA",
+    "subtitle": "Un espacio seguro para hablar sobre tus sentimientos y obtener orientación de apoyo.",
+    "initialMessage": "¡Hola! Soy tu Entrenador de Alivio del Estrés con IA. ¿Cómo te sientes hoy? No dudes en compartir lo que tienes en mente.",
+    "errorMessage": "Lo siento, tengo problemas para conectarme en este momento. Inténtalo de nuevo en un momento.",
+    "inputPlaceholder": "Escribe tu mensaje..."
+  },
+  "techniques": {
+    "title": "Técnicas",
+    "pageTitle": "Técnicas de relajación",
+    "pageSubtitle": "Descubre prácticas personalizadas para ti o explora nuestra extensa biblioteca.",
+    "curateTitle": "Encuentra tu calma",
+    "curateDescription": "Dinos cómo te sientes y qué te gusta, y nuestra IA te sugerirá algunas técnicas.",
+    "emotionalStateLabel": "Estado emocional actual",
+    "emotionalStatePlaceholder": "p. ej., ansioso, estresado, cansado",
+    "preferencesLabel": "Preferencias (opcional)",
+    "preferencesPlaceholder": "p. ej., ejercicios de respiración cortos, sonidos de la naturaleza",
+    "curateButton": "Seleccionar para mí",
+    "findingButton": "Buscando técnicas...",
+    "personalizedTitle": "Tus técnicas personalizadas",
+    "libraryTitle": "Biblioteca de contenido",
+    "librarySubtitle": "Explora nuestra colección de recursos para la atención plena y la relajación.",
+    "articlesTitle": "Artículos de atención plena",
+    "articlesDescription": "Lee artículos para profundizar tu comprensión del manejo del estrés.",
+    "soundscapesTitle": "Paisajes sonoros de relajación",
+    "soundscapesDescription": "Escucha audio relajante para encontrar tu concentración.",
+    "meditationsTitle": "Meditaciones guiadas",
+    "meditationsDescription": "Sesiones guiadas visualmente para ayudarte a relajarte.",
+    "browseButton": "Explorar",
+    "comingSoonButton": "Próximamente"
+  },
+  "progress": {
+    "title": "Progreso",
+    "pageTitle": "Tu progreso",
+    "pageSubtitle": "Celebra tu viaje y obtén información sobre tu bienestar.",
+    "encouragementTitle": "Un poco de aliento",
+    "moodStatsTitle": "Estadísticas de estado de ánimo",
+    "moodStatsDescription": "Un vistazo rápido a tus patrones generales de estado de ánimo.",
+    "moodTrendsTitle": "Tendencias del estado de ánimo",
+    "moodTrendsDescription": "Tus fluctuaciones diarias de estado de ánimo en los últimos 30 días.",
+    "frequentMood": "Estado de ánimo más frecuente",
+    "averageIntensity": "Intensidad promedio",
+    "noDataTitle": "Aún no hay datos de estado de ánimo",
+    "noDataDescription": "Registra tu estado de ánimo para ver tus estadísticas aquí."
+  },
+  "profile": {
+    "title": "Perfil",
+    "pageTitle": "Perfil y configuración",
+    "pageSubtitle": "Administra tu cuenta y personaliza tu experiencia en Serenify.",
+    "personalInfoTitle": "Información personal",
+    "anonymousUser": "Usuario anónimo",
+    "anonymousMessage": "Actualmente has iniciado sesión como usuario anónimo.",
+    "signInToSave": "Inicia sesión para guardar tu progreso",
+    "nameLabel": "Nombre",
+    "namePlaceholder": "Tu nombre",
+    "birthdayLabel": "Cumpleaños",
+    "birthdayPlaceholder": "p. ej., 1 de enero de 1990",
+    "phoneLabel": "Número de teléfono",
+    "phonePlaceholder": "Tu número de teléfono",
+    "phoneDescription": "Se utiliza para notificaciones de progreso.",
+    "languageLabel": "Idioma",
+    "languagePlaceholder": "Selecciona un idioma",
+    "languageDescription": "Elige tu idioma preferido para la interfaz de la aplicación.",
+    "saveButton": "Guardar cambios",
+    "savingButton": "Guardando...",
+    "notificationsTitle": "Configuración de notificaciones",
+    "notificationsDescription": "Controla cómo y cuándo te recordamos que seas consciente.",
+    "moodReminders": "Recordatorios de registro de estado de ánimo",
+    "sessionPrompts": "Indicaciones de sesión",
+    "achievementNotifications": "Notificaciones de logros",
+    "accountActionsTitle": "Acciones de la cuenta",
+    "signInOrCreate": "Iniciar sesión o crear cuenta",
+    "updateSuccessTitle": "Perfil actualizado",
+    "updateSuccessDescription": "Tu información se ha guardado correctamente.",
+    "updateErrorTitle": "¡Oh, oh! Algo salió mal.",
+    "updateErrorDescription": "No se pudo actualizar tu perfil. Inténtalo de nuevo."
+  },
+  "disclaimer": {
+    "title": "Descargo de responsabilidad importante",
+    "dashboard": "Esta aplicación es para orientación de apoyo y autorreflexión. No reemplaza el consejo médico profesional. Si estás angustiado, consulta a un especialista de la salud calificado.",
+    "chat": "Este Entrenador de IA es para orientación de apoyo y no reemplaza el consejo médico profesional. Si estás angustiado, consulta a un especialista de la salud calificado.",
+    "moodTracker": "Esta herramienta es para llevar un diario y para la autorreflexión. No sustituye el consejo médico profesional. Si te encuentras en una situación de angustia, por favor consulta a un especialista de la salud cualificado."
+  },
+  "dailyAffirmation": {
+    "title": "Afirmación diaria",
+    "fallback": "Hoy seré amable conmigo mismo y abrazaré la calma interior."
+  },
+  "guidedMeditations": {
+    "pageTitle": "Meditaciones generadas por IA",
+    "pageSubtitle": "Crea una experiencia de meditación visual única. Selecciona un tema a continuación para generar un video.",
+    "generationFailedTitle": "Falló la generación",
+    "generationFailedError": "Lo sentimos, no pudimos crear el video de meditación en este momento. Inténtalo de nuevo más tarde.",
+    "themeForestTitle": "Bosque encantado",
+    "themeForestDescription": "Un majestuoso dragón volando sobre un bosque místico al amanecer.",
+    "themeBeachTitle": "Playa tranquila",
+    "themeBeachDescription": "Olas suaves que lamen una playa serena y bañada por el sol.",
+    "themeGalaxyTitle": "Viaje cósmico",
+    "themeGalaxyDescription": "Flotando pacíficamente a través de una galaxia vibrante y llena de estrellas.",
+    "generating": "Generando tu meditación...",
+    "clickToGenerate": "Haz clic a continuación para generar",
+    "creatingButton": "Creando...",
+    "regenerateButton": "Regenerar",
+    "generateButton": "Generar video"
+  },
+  "articles": {
+    "pageTitle": "Artículos de Mindfulness",
+    "pageSubtitle": "Profundiza en tu comprensión del mindfulness y la gestión del estrés.",
+    "intro": {
+      "title": "Una introducción al Mindfulness",
+      "heading1": "¿Qué es el Mindfulness?",
+      "body1": "El mindfulness es la capacidad humana básica de estar plenamente presente, consciente de dónde estamos y de lo que estamos haciendo, y no excesivamente reactivo o abrumado por lo que sucede a nuestro alrededor. Si bien el mindfulness es algo que todos poseemos de forma natural, está más disponible para nosotros cuando practicamos de forma regular.",
+      "heading2": "Los beneficios de la práctica",
+      "body2": "La práctica del mindfulness puede traer mejoras tanto en los síntomas físicos como psicológicos, así como cambios positivos en la salud, las actitudes y los comportamientos. Se ha demostrado que reduce el estrés, mejora la concentración y aumenta la sensación de bienestar."
+    },
+    "stress": {
+      "title": "Comprender la respuesta al estrés",
+      "heading1": "Lucha, huida o parálisis",
+      "body1": "La respuesta al estrés es la reacción natural de tu cuerpo ante una amenaza percibida. Cuando te sientes amenazado, tu sistema nervioso responde liberando un torrente de hormonas del estrés, como la adrenalina y el cortisol, que preparan al cuerpo para una acción de emergencia. Esto se conoce como la respuesta de estrés de 'lucha o huida' o de movilización.",
+      "heading2": "Estrés crónico",
+      "body2": "Si bien la respuesta al estrés es un mecanismo de supervivencia, cuando se activa constantemente durante un largo período de tiempo debido a factores estresantes que no ponen en peligro la vida (como la presión laboral o los problemas de relación), puede tener un grave impacto en tu salud. El estrés crónico puede provocar una serie de problemas, como ansiedad, depresión, problemas digestivos y enfermedades cardíacas."
+    },
+    "breathing": {
+      "title": "Técnicas de respiración sencillas",
+      "heading1": "Respiración de caja",
+      "body1": "Una técnica simple pero poderosa para calmar tu sistema nervioso. Inhala durante cuatro segundos, mantén la respiración durante cuatro segundos, exhala durante cuatro segundos y luego vuelve a mantener la respiración durante cuatro segundos. Repite este ciclo durante varios minutos.",
+      "heading2": "Respiración 4-7-8",
+      "body2": "Esta técnica, también conocida como 'respiración relajante', consiste en inhalar durante 4 segundos, mantener la respiración durante 7 segundos y exhalar durante 8 segundos. Este patrón puede ayudar a reducir la ansiedad y a conciliar el sueño."
+    },
+    "affirmations": {
+      "title": "El poder de las afirmaciones positivas",
+      "heading1": "¿Qué son las afirmaciones?",
+      "body1": "Las afirmaciones positivas son declaraciones cortas y poderosas que te repites a ti mismo para desafiar los pensamientos negativos o inútiles. Pueden ayudarte a construir una mentalidad más optimista y a mejorar tu autoestima con el tiempo. El objetivo es reemplazar los pensamientos autosaboteadores por otros más constructivos y autoempoderadores.",
+      "heading2": "Cómo practicar",
+      "body2": "Para empezar, elige algunas afirmaciones que resuenen contigo, como 'Estoy tranquilo y en control de mis sentimientos' o 'Soy digno de paz'. Repítelas a ti mismo durante unos minutos cada día, especialmente por la mañana o antes de acostarte. La constancia es la clave para que sean eficaces."
+    },
+    "storyCalm": {
+      "title": "Encontrar la calma en lo cotidiano: un cuento corto",
+      "heading1": "El río caudaloso",
+      "body1": "Elara siempre se sentía arrastrada por un río caudaloso de tareas, preocupaciones y plazos. Una tarde, abrumada, se sentó junto a un río de verdad. Se dio cuenta de cómo el agua fluía alrededor de una roca grande e inmóvil. No luchaba contra la roca; simplemente se movía a su alrededor. Fue un momento de claridad.",
+      "heading2": "Ser la roca",
+      "body2": "Se dio cuenta de que podía ser como la roca: presente e inmóvil en su núcleo, incluso mientras el 'río' de su vida fluía a su alrededor. No necesitaba detener el río, solo encontrar su quietud dentro de él. Esta simple observación se convirtió en su ancla, una imagen mental a la que podía volver cada vez que se sentía abrumada, ayudándola a encontrar la paz en medio del caos."
+    },
+    "storyAnxiety": {
+      "title": "Superar la ansiedad: un viaje personal",
+      "heading1": "El peso del 'qué pasaría si'",
+      "body1": "Durante años, Leo vivió bajo el pesado peso del 'qué pasaría si'. ¿Qué pasaría si suspendía el examen? ¿Qué pasaría si no les gustaba? Su mundo era pequeño y lleno de miedo. La ansiedad era una compañera constante, susurrándole dudas al oído y oprimiéndole el pecho.",
+      "heading2": "Un paso a la vez",
+      "body2": "Su viaje hacia la recuperación no fue un salto de gigante, sino una serie de pequeños y deliberados pasos. Empezó por reconocer la ansiedad en lugar de luchar contra ella. Aprendió a decir: 'Me siento ansioso en este momento, y está bien'. Practicó la atención plena para anclarse en el momento presente, centrándose en su respiración en lugar de en sus miedos. Poco a poco, paso a paso, el peso empezó a aligerarse. Los 'qué pasaría si' no desaparecieron, pero ya no lo controlaban. Aprendió que el valor no era la ausencia de miedo, sino la elección de caminar a su lado."
+    }
+  },
+  "soundscapes": {
+    "pageTitle": "Paisajes sonoros de relajación",
+    "pageSubtitle": "Una selección de experiencias de audio para ayudarte a relajarte y concentrarte.",
+    "rainTitle": "Lluvia suave",
+    "rainDescription": "Lluvia relajante para eliminar el estrés.",
+    "forestTitle": "Ambiente de bosque",
+    "forestDescription": "Los sonidos relajantes de un bosque vibrante.",
+    "oceanTitle": "Olas del mar",
+    "oceanDescription": "Relájate al ritmo de las olas del mar.",
+    "noSoundscapesTitle": "No hay paisajes sonoros disponibles",
+    "noSoundscapesDescription": "Edita el código fuente para añadir tus propios archivos de audio."
+  },
+  "encouragement": {
+    "sad": "Está bien sentirse triste. Recuerda ser amable contigo mismo. Este sentimiento pasará.",
+    "anxious": "Sentirse ansioso es difícil. Respira hondo unas cuantas veces. Estás a salvo y lo superarás.",
+    "stressed": "El estrés puede ser abrumador. Tómate un breve descanso o da un paseo rápido. Tú puedes con esto.",
+    "overwhelmed": "Es completamente normal sentirse abrumado a veces. Divide las cosas en pasos más pequeños.",
+    "angry": "Es válido sentirse enfadado. Intenta canalizar esa energía en algo constructivo, o simplemente permítete sentirla y déjala ir.",
+    "lonely": "Sentirse solo es difícil. Recuerda que no estás solo en este sentimiento. Considera la posibilidad de contactar a un amigo o familiar."
+  },
+  "moods": {
+    "happy": "Feliz",
+    "sad": "Triste",
+    "anxious": "Ansioso",
+    "stressed": "Estresado",
+    "angry": "Enfadado",
+    "overwhelmed": "Abrumado",
+    "lonely": "Solo",
+    "calm": "Calmado",
+    "relaxed": "Relajado",
+    "content": "Contento"
+  },
+  "intensityLevels": {
+    "1": "Bajo",
+    "2": "Medio",
+    "3": "Bueno",
+    "4": "Genial",
+    "5": "Excelente"
+  }
+}

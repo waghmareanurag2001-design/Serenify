@@ -3,14 +3,6 @@
 import { TrendingUp, Loader2 } from "lucide-react"
 import { CartesianGrid, Line, LineChart, XAxis, YAxis } from "recharts"
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
-import {
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
@@ -18,6 +10,7 @@ import {
 import { WithId } from "@/firebase"
 import { useMemo } from "react"
 import { subDays, format, startOfDay } from 'date-fns';
+import { useTranslation } from "@/hooks/use-translation"
 
 interface MoodEntry {
   mood: string;
@@ -38,6 +31,7 @@ const chartConfig = {
 }
 
 export function MoodTrendsChart({ moodEntries, isLoading }: MoodTrendsChartProps) {
+  const { t, language } = useTranslation();
 
   const chartData = useMemo(() => {
     const last30Days = Array.from({ length: 30 }, (_, i) => {
@@ -80,11 +74,19 @@ export function MoodTrendsChart({ moodEntries, isLoading }: MoodTrendsChartProps
     return (
         <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-center">
             <TrendingUp className="w-12 h-12 text-muted-foreground" />
-            <h3 className="font-headline text-xl font-bold">No Mood Data Yet</h3>
-            <p className="text-muted-foreground">Log your mood to see your trends here.</p>
+            <h3 className="font-headline text-xl font-bold">{t('progress.noDataTitle')}</h3>
+            <p className="text-muted-foreground">{t('progress.noDataDescription')}</p>
         </div>
     )
   }
+
+  const locale = useMemo(() => {
+    try {
+        return require(`date-fns/locale/${language}`);
+    } catch (e) {
+        return require('date-fns/locale/en-US');
+    }
+  }, [language]);
 
   return (
     <ChartContainer config={chartConfig} className="h-full w-full">
@@ -104,23 +106,20 @@ export function MoodTrendsChart({ moodEntries, isLoading }: MoodTrendsChartProps
           tickLine={false}
           axisLine={false}
           tickMargin={8}
-          tickFormatter={(value) => new Date(value).toLocaleDateString('en-US', { day: 'numeric', month: 'short' })}
+          tickFormatter={(value) => format(new Date(value), 'MMM d', { locale })}
         />
         <YAxis
           domain={[1, 5]}
           tickLine={false}
           axisLine={false}
           tickMargin={8}
-          tickFormatter={(value) => {
-            const labels = ["", "Low", "Mid", "Good", "Great", "Excellent"];
-            return labels[value];
-          }}
+          tickFormatter={(value) => t(`intensityLevels.${value}`, String(value))}
           allowDecimals={false}
         />
         <ChartTooltip
           cursor={false}
           content={<ChartTooltipContent 
-            labelFormatter={(label, payload) => payload[0]?.payload.date ? new Date(payload[0]?.payload.date + 'T00:00:00').toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) : label}
+            labelFormatter={(label, payload) => payload[0]?.payload.date ? format(new Date(payload[0]?.payload.date + 'T00:00:00'), 'PPPP', { locale }) : label}
             indicator="line" 
             formatter={(value) => value ? value.toFixed(1) : "N/A"}
           />}

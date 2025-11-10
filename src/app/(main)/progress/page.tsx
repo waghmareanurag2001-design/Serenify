@@ -33,6 +33,7 @@ import {
 } from '@/firebase';
 import { collection, query, doc } from 'firebase/firestore';
 import React from 'react';
+import { useTranslation } from '@/hooks/use-translation';
 
 interface MoodEntry {
   mood: string;
@@ -49,27 +50,16 @@ function EncouragementMessage({
 }: {
   lastDetectedMood?: string;
 }) {
+  const { t } = useTranslation();
   if (!lastDetectedMood) {
     return null;
   }
 
-  const messages: { [key: string]: string } = {
-    sad: "It's okay to feel sad. Remember to be kind to yourself. This feeling will pass.",
-    anxious:
-      'Feeling anxious is tough. Take a few deep breaths. You are safe and you will get through this.',
-    stressed:
-      "Stress can be overwhelming. Try a short break or a quick walk. You've got this.",
-    overwhelmed:
-      "It's completely normal to feel overwhelmed sometimes. Break things down into smaller steps.",
-    angry:
-      "It's valid to feel angry. Try to channel that energy into something constructive, or simply allow yourself to feel it and let it go.",
-    lonely:
-      'Feeling lonely is difficult. Remember that you are not alone in feeling this way. Consider reaching out to a friend or family member.',
-  };
+  const messageKey = `encouragement.${lastDetectedMood.toLowerCase()}`;
+  const message = t(messageKey);
 
-  const message = messages[lastDetectedMood.toLowerCase()];
-
-  if (!message) {
+  // If there's no specific message, don't render anything
+  if (!message || message === messageKey) {
     return null;
   }
 
@@ -77,7 +67,7 @@ function EncouragementMessage({
     <Card className="lg:col-span-2 bg-accent/50 border-accent">
       <CardHeader>
         <CardTitle className="font-headline flex items-center gap-2">
-          <Heart className="text-primary" /> A Little Encouragement
+          <Heart className="text-primary" /> {t('progress.encouragementTitle')}
         </CardTitle>
       </CardHeader>
       <CardContent>
@@ -94,6 +84,7 @@ function MoodStatistics({
   moodEntries: WithId<MoodEntry>[] | null;
   isLoading: boolean;
 }) {
+  const { t } = useTranslation();
   const stats = React.useMemo(() => {
     if (!moodEntries || moodEntries.length === 0) {
       return { frequentMood: null, averageIntensity: 0 };
@@ -155,9 +146,9 @@ function MoodStatistics({
     return (
       <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-center p-8">
         <TrendingUp className="w-12 h-12 text-muted-foreground" />
-        <h3 className="font-headline text-xl font-bold">No Mood Data Yet</h3>
+        <h3 className="font-headline text-xl font-bold">{t('progress.noDataTitle')}</h3>
         <p className="text-muted-foreground">
-          Log your mood to see your stats here.
+          {t('progress.noDataDescription')}
         </p>
       </div>
     );
@@ -170,9 +161,9 @@ function MoodStatistics({
           <MoodIcon className="w-6 h-6 text-primary" />
         </div>
         <div>
-          <p className="text-sm text-muted-foreground">Most Frequent Mood</p>
+          <p className="text-sm text-muted-foreground">{t('progress.frequentMood')}</p>
           <p className="text-xl font-bold capitalize">
-            {stats.frequentMood || 'N/A'}
+            {stats.frequentMood ? t(`moods.${stats.frequentMood}`, stats.frequentMood) : 'N/A'}
           </p>
         </div>
       </div>
@@ -181,7 +172,7 @@ function MoodStatistics({
           <Meh className="w-6 h-6 text-primary" />
         </div>
         <div>
-          <p className="text-sm text-muted-foreground">Average Intensity</p>
+          <p className="text-sm text-muted-foreground">{t('progress.averageIntensity')}</p>
           <p className="text-xl font-bold">
             {stats.averageIntensity.toFixed(1)} / 5
           </p>
@@ -194,6 +185,7 @@ function MoodStatistics({
 export default function ProgressPage() {
   const { user } = useUser();
   const firestore = useFirestore();
+  const { t } = useTranslation();
 
   const moodEntriesQuery = useMemoFirebase(() => {
     if (!user || !firestore) return null;
@@ -215,10 +207,10 @@ export default function ProgressPage() {
       <div className="max-w-7xl mx-auto">
         <header className="mb-8">
           <h1 className="font-headline text-3xl md:text-4xl font-bold text-foreground">
-            Your Progress
+            {t('progress.pageTitle')}
           </h1>
           <p className="text-muted-foreground mt-2 text-lg">
-            Celebrate your journey and gain insights into your well-being.
+            {t('progress.pageSubtitle')}
           </p>
         </header>
 
@@ -226,9 +218,9 @@ export default function ProgressPage() {
           <EncouragementMessage lastDetectedMood={userProfile?.lastDetectedMood} />
           <Card className="lg:col-span-2">
             <CardHeader>
-              <CardTitle className="font-headline">Mood Statistics</CardTitle>
+              <CardTitle className="font-headline">{t('progress.moodStatsTitle')}</CardTitle>
               <CardDescription>
-                A quick look at your overall mood patterns.
+                {t('progress.moodStatsDescription')}
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -240,9 +232,9 @@ export default function ProgressPage() {
           </Card>
           <Card className="lg:col-span-2">
             <CardHeader>
-              <CardTitle className="font-headline">Mood Trends</CardTitle>
+              <CardTitle className="font-headline">{t('progress.moodTrendsTitle')}</CardTitle>
               <CardDescription>
-                Your daily mood fluctuations over the last 30 days.
+                {t('progress.moodTrendsDescription')}
               </CardDescription>
             </CardHeader>
             <CardContent>

@@ -12,6 +12,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { useTranslation } from "@/hooks/use-translation";
 
 interface Message {
   role: "user" | "assistant";
@@ -19,10 +20,11 @@ interface Message {
 }
 
 export default function ChatPage() {
+  const { t } = useTranslation();
   const [messages, setMessages] = useState<Message[]>([
     {
       role: "assistant",
-      content: "Hello! I'm your AI Stress Relief Coach. How are you feeling today? Feel free to share what's on your mind.",
+      content: t('aiCoach.initialMessage'),
     },
   ]);
   const [input, setInput] = useState("");
@@ -61,7 +63,7 @@ export default function ChatPage() {
       console.error("Error with AI response:", error);
        const errorMessage: Message = {
         role: "assistant",
-        content: "I'm sorry, I'm having trouble connecting right now. Please try again in a moment.",
+        content: t('aiCoach.errorMessage'),
       };
       setMessages((prev) => [...prev, errorMessage]);
     } finally {
@@ -73,23 +75,23 @@ export default function ChatPage() {
     <main className="h-[calc(100vh-var(--header-height,0px))] md:h-screen flex flex-col p-0 md:p-4">
       <header className="md:hidden p-4 border-b">
          <h1 className="font-headline text-xl font-bold text-foreground text-center">
-            AI Coach
+            {t('aiCoach.title')}
           </h1>
       </header>
        <div className="hidden md:block mb-4 md:mb-8 text-center">
         <h1 className="font-headline text-3xl md:text-4xl font-bold text-foreground">
-          AI Coach
+          {t('aiCoach.title')}
         </h1>
         <p className="text-muted-foreground mt-2 text-lg max-w-2xl mx-auto">
-          A safe space to talk about your feelings and get supportive guidance.
+          {t('aiCoach.subtitle')}
         </p>
       </div>
 
        <Alert className="mb-4 bg-accent/50 border-accent/70 text-accent-foreground/80 [&>svg]:text-accent-foreground/80">
         <AlertTriangle className="h-4 w-4" />
-        <AlertTitle className="font-bold">Important Disclaimer</AlertTitle>
+        <AlertTitle className="font-bold">{t('disclaimer.title')}</AlertTitle>
         <AlertDescription className="text-accent-foreground/70">
-            This AI Coach is for supportive guidance and is not a replacement for professional medical advice. If you are in distress, please consult a qualified healthcare specialist.
+            {t('disclaimer.chat')}
         </AlertDescription>
       </Alert>
 
@@ -149,7 +151,7 @@ export default function ChatPage() {
             <Input
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Type your message..."
+              placeholder={t('aiCoach.inputPlaceholder')}
               className="flex-1"
               disabled={isLoading}
             />

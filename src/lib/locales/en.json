@@ -1,0 +1,221 @@
+
+{
+  "appName": "Serenify",
+  "dashboard": {
+    "title": "Dashboard",
+    "welcome": "Welcome to serenity space",
+    "welcomeSubtitle": "Ready to find your moment of calm today?",
+    "moodTrackerDescription": "Log your emotions and gain insights into your mental landscape.",
+    "logMood": "Log Mood",
+    "aiCoachDescription": "Chat with our AI for empathetic support and guidance.",
+    "startChatting": "Start Chatting",
+    "techniquesDescription": "Explore personalized exercises to find your calm.",
+    "explore": "Explore",
+    "viewProgressDescription": "See your journey and celebrate your growth.",
+    "viewAnalytics": "View Analytics"
+  },
+  "moodTracker": {
+    "title": "Mood Tracker",
+    "journalTitle": "Mood Journal",
+    "journalSubtitle": "Let it all out. We're here to listen and help you understand your feelings.",
+    "formTitle": "How are you feeling today?",
+    "formDescription": "Describe your current emotional state, what's on your mind, or anything you'd like to share.",
+    "textareaPlaceholder": "For example: 'I'm feeling a bit overwhelmed with work today...'",
+    "intensityLabel": "Intensity",
+    "analyzeButton": "Analyze My Mood",
+    "analyzingButton": "Analyzing...",
+    "aiInsightTitle": "Your AI Insight",
+    "aiInsightDescription": "Here's what our AI understood from your entry.",
+    "detectedMood": "Detected Mood",
+    "recommendation": "Personalized Recommendation"
+  },
+  "aiCoach": {
+    "title": "AI Coach",
+    "subtitle": "A safe space to talk about your feelings and get supportive guidance.",
+    "initialMessage": "Hello! I'm your AI Stress Relief Coach. How are you feeling today? Feel free to share what's on your mind.",
+    "errorMessage": "I'm sorry, I'm having trouble connecting right now. Please try again in a moment.",
+    "inputPlaceholder": "Type your message..."
+  },
+  "techniques": {
+    "title": "Techniques",
+    "pageTitle": "Relaxation Techniques",
+    "pageSubtitle": "Discover practices tailored for you, or browse our extensive library.",
+    "curateTitle": "Find Your Calm",
+    "curateDescription": "Tell us how you're feeling and what you like, and our AI will suggest some techniques for you.",
+    "emotionalStateLabel": "Current emotional state",
+    "emotionalStatePlaceholder": "e.g., Anxious, Stressed, Tired",
+    "preferencesLabel": "Preferences (optional)",
+    "preferencesPlaceholder": "e.g., Short breathing exercises, nature sounds",
+    "curateButton": "Curate for Me",
+    "findingButton": "Finding Techniques...",
+    "personalizedTitle": "Your Personalized Techniques",
+    "libraryTitle": "Content Library",
+    "librarySubtitle": "Explore our collection of resources for mindfulness and relaxation.",
+    "articlesTitle": "Mindfulness Articles",
+    "articlesDescription": "Read articles to deepen your understanding of stress management.",
+    "soundscapesTitle": "Relaxation Soundscapes",
+    "soundscapesDescription": "Listen to calming audio to find your focus.",
+    "meditationsTitle": "Guided Meditations",
+    "meditationsDescription": "Visually guided sessions to help you relax.",
+    "browseButton": "Browse",
+    "comingSoonButton": "Coming Soon"
+  },
+  "progress": {
+    "title": "Progress",
+    "pageTitle": "Your Progress",
+    "pageSubtitle": "Celebrate your journey and gain insights into your well-being.",
+    "encouragementTitle": "A Little Encouragement",
+    "moodStatsTitle": "Mood Statistics",
+    "moodStatsDescription": "A quick look at your overall mood patterns.",
+    "moodTrendsTitle": "Mood Trends",
+    "moodTrendsDescription": "Your daily mood fluctuations over the last 30 days.",
+    "frequentMood": "Most Frequent Mood",
+    "averageIntensity": "Average Intensity",
+    "noDataTitle": "No Mood Data Yet",
+    "noDataDescription": "Log your mood to see your stats here."
+  },
+  "profile": {
+    "title": "Profile",
+    "pageTitle": "Profile & Settings",
+    "pageSubtitle": "Manage your account and customize your Serenify experience.",
+    "personalInfoTitle": "Personal Information",
+    "anonymousUser": "Anonymous User",
+    "anonymousMessage": "You are currently signed in as an anonymous user.",
+    "signInToSave": "Sign in to save your progress",
+    "nameLabel": "Name",
+    "namePlaceholder": "Your Name",
+    "birthdayLabel": "Birthday",
+    "birthdayPlaceholder": "e.g., January 1, 1990",
+    "phoneLabel": "Phone Number",
+    "phonePlaceholder": "Your Phone Number",
+    "phoneDescription": "Used for progress notifications.",
+    "languageLabel": "Language",
+    "languagePlaceholder": "Select a language",
+    "languageDescription": "Choose your preferred language for the app interface.",
+    "saveButton": "Save Changes",
+    "savingButton": "Saving...",
+    "notificationsTitle": "Notification Settings",
+    "notificationsDescription": "Control how and when we remind you to be mindful.",
+    "moodReminders": "Mood Check-in Reminders",
+    "sessionPrompts": "Session Prompts",
+    "achievementNotifications": "Achievement Notifications",
+    "accountActionsTitle": "Account Actions",
+    "signInOrCreate": "Sign In or Create Account",
+    "updateSuccessTitle": "Profile Updated",
+    "updateSuccessDescription": "Your information has been saved successfully.",
+    "updateErrorTitle": "Uh oh! Something went wrong.",
+    "updateErrorDescription": "Could not update your profile. Please try again."
+  },
+  "disclaimer": {
+    "title": "Important Disclaimer",
+    "dashboard": "This app is for supportive guidance and self-reflection. It is not a replacement for professional medical advice. If you are in distress, please consult a qualified healthcare specialist.",
+    "chat": "This AI Coach is for supportive guidance and is not a replacement for professional medical advice. If you are in distress, please consult a qualified healthcare specialist.",
+    "moodTracker": "This tool is for journaling and self-reflection. It is not a substitute for professional medical advice. If you are in distress, please consult a qualified healthcare specialist."
+  },
+  "dailyAffirmation": {
+    "title": "Daily Affirmation",
+    "fallback": "Today, I will be kind to myself and embrace the calm within."
+  },
+  "guidedMeditations": {
+    "pageTitle": "AI Generated Meditations",
+    "pageSubtitle": "Create a unique visual meditation experience. Select a theme below to generate a video.",
+    "generationFailedTitle": "Generation Failed",
+    "generationFailedError": "Sorry, we couldn't create the meditation video right now. Please try again later.",
+    "themeForestTitle": "Enchanted Forest",
+    "themeForestDescription": "A majestic dragon soaring over a mystical forest at dawn.",
+    "themeBeachTitle": "Calm Beach",
+    "themeBeachDescription": "Gentle waves lapping on a serene, sun-kissed beach.",
+    "themeGalaxyTitle": "Cosmic Journey",
+    "themeGalaxyDescription": "Drifting peacefully through a vibrant, star-filled galaxy.",
+    "generating": "Generating your meditation...",
+    "clickToGenerate": "Click below to generate",
+    "creatingButton": "Creating...",
+    "regenerateButton": "Regenerate",
+    "generateButton": "Generate Video"
+  },
+  "articles": {
+    "pageTitle": "Mindfulness Articles",
+    "pageSubtitle": "Deepen your understanding of mindfulness and stress management.",
+    "intro": {
+      "title": "An Introduction to Mindfulness",
+      "heading1": "What is Mindfulness?",
+      "body1": "Mindfulness is the basic human ability to be fully present, aware of where we are and what we’re doing, and not overly reactive or overwhelmed by what’s going on around us. While mindfulness is something we all naturally possess, it’s more readily available to us when we practice on a regular basis.",
+      "heading2": "The Benefits of Practice",
+      "body2": "Practicing mindfulness can bring improvements in both physical and psychological symptoms as well as positive changes in health, attitudes, and behaviors. It has been shown to reduce stress, improve focus, and increase one's sense of well-being."
+    },
+    "stress": {
+      "title": "Understanding the Stress Response",
+      "heading1": "Fight, Flight, or Freeze",
+      "body1": "The stress response is your body’s natural reaction to a perceived threat. When you feel threatened, your nervous system responds by releasing a flood of stress hormones, including adrenaline and cortisol, which rouse the body for emergency action. This is known as the 'fight-or-flight' or mobilization stress response.",
+      "heading2": "Chronic Stress",
+      "body2": "While the stress response is a survival mechanism, when it's constantly activated over a long period due to non-life-threatening stressors (like work pressure or relationship problems), it can take a serious toll on your health. Chronic stress can lead to a host of issues, including anxiety, depression, digestive problems, and heart disease."
+    },
+    "breathing": {
+      "title": "Simple Breathing Techniques",
+      "heading1": "Box Breathing",
+      "body1": "A simple yet powerful technique to calm your nervous system. Inhale for a count of four, hold your breath for a count of four, exhale for a count of four, and then hold your breath again for a count of four. Repeat this cycle for several minutes.",
+      "heading2": "4-7-8 Breathing",
+      "body2": "This technique, also known as the 'relaxing breath,' involves inhaling for 4 seconds, holding the breath for 7 seconds, and exhaling for 8 seconds. This pattern can help reduce anxiety and help you fall asleep."
+    },
+    "affirmations": {
+      "title": "The Power of Positive Affirmations",
+      "heading1": "What are Affirmations?",
+      "body1": "Positive affirmations are short, powerful statements that you repeat to yourself to challenge negative or unhelpful thoughts. They can help you build a more optimistic mindset and improve your self-esteem over time. The goal is to replace self-sabotaging thoughts with more constructive, self-empowering ones.",
+      "heading2": "How to Practice",
+      "body2": "To start, choose a few affirmations that resonate with you, such as 'I am calm and in control of my feelings' or 'I am worthy of peace.' Repeat them to yourself for a few minutes each day, especially in the morning or before bed. Consistency is key to making them effective."
+    },
+    "storyCalm": {
+      "title": "Finding Calm in the Everyday: A Short Story",
+      "heading1": "The Rushing River",
+      "body1": "Elara always felt like she was being swept away by a rushing river of tasks, worries, and deadlines. One afternoon, overwhelmed, she sat by a real river. She noticed how the water flowed around a large, still rock. It didn't fight the rock; it simply moved around it. It was a moment of clarity.",
+      "heading2": "Being the Rock",
+      "body2": "She realized she could be like the rock—present and unmoving in her core, even as the 'river' of her life flowed around her. She didn't need to stop the river, just find her stillness within it. This simple observation became her anchor, a mental image she could return to whenever she felt overwhelmed, helping her find peace amidst the chaos."
+    },
+    "storyAnxiety": {
+      "title": "Overcoming Anxiety: A Personal Journey",
+      "heading1": "The Weight of 'What If'",
+      "body1": "For years, Leo lived under the heavy weight of 'what if.' What if he failed the exam? What if they didn't like him? His world was small and full of fear. The anxiety was a constant companion, whispering doubts in his ear and making his chest feel tight.",
+      "heading2": "One Step at a Time",
+      "body2": "His journey to recovery wasn't a giant leap but a series of small, deliberate steps. It started with acknowledging the anxiety instead of fighting it. He learned to say, 'I feel anxious right now, and that's okay.' He practiced mindfulness to ground himself in the present moment, focusing on his breath instead of his fears. Slowly, step by step, the weight began to lift. The 'what ifs' didn't disappear, but they no longer controlled him. He learned that courage wasn't the absence of fear, but the choice to walk alongside it."
+    }
+  },
+  "soundscapes": {
+    "pageTitle": "Relaxation Soundscapes",
+    "pageSubtitle": "A selection of audio experiences to help you relax and focus.",
+    "rainTitle": "Gentle Rain",
+    "rainDescription": "Soothing rainfall to wash away stress.",
+    "forestTitle": "Forest Ambience",
+    "forestDescription": "The calming sounds of a vibrant forest.",
+    "oceanTitle": "Ocean Waves",
+    "oceanDescription": "Relax to the rhythm of ocean waves.",
+    "noSoundscapesTitle": "No Soundscapes Available",
+    "noSoundscapesDescription": "Please edit the source code to add your own audio files."
+  },
+  "encouragement": {
+    "sad": "It's okay to feel sad. Remember to be kind to yourself. This feeling will pass.",
+    "anxious": "Feeling anxious is tough. Take a few deep breaths. You are safe and you will get through this.",
+    "stressed": "Stress can be overwhelming. Try a short break or a quick walk. You've got this.",
+    "overwhelmed": "It's completely normal to feel overwhelmed sometimes. Break things down into smaller steps.",
+    "angry": "It's valid to feel angry. Try to channel that energy into something constructive, or simply allow yourself to feel it and let it go.",
+    "lonely": "Feeling lonely is difficult. Remember that you are not alone in feeling this way. Consider reaching out to a friend or family member."
+  },
+  "moods": {
+    "happy": "Happy",
+    "sad": "Sad",
+    "anxious": "Anxious",
+    "stressed": "Stressed",
+    "angry": "Angry",
+    "overwhelmed": "Overwhelmed",
+    "lonely": "Lonely",
+    "calm": "Calm",
+    "relaxed": "Relaxed",
+    "content": "Content"
+  },
+  "intensityLevels": {
+    "1": "Low",
+    "2": "Mid",
+    "3": "Good",
+    "4": "Great",
+    "5": "Excellent"
+  }
+}

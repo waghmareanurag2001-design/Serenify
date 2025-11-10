@@ -1,0 +1,220 @@
+{
+  "appName": "Serenify",
+  "dashboard": {
+    "title": "Tableau de bord",
+    "welcome": "Bienvenue dans l'espace de sérénité",
+    "welcomeSubtitle": "Prêt à trouver votre moment de calme aujourd'hui ?",
+    "moodTrackerDescription": "Enregistrez vos émotions et obtenez des informations sur votre paysage mental.",
+    "logMood": "Enregistrer l'humeur",
+    "aiCoachDescription": "Discutez avec notre IA pour un soutien et des conseils empathiques.",
+    "startChatting": "Commencer à discuter",
+    "techniquesDescription": "Explorez des exercices personnalisés pour trouver votre calme.",
+    "explore": "Explorer",
+    "viewProgressDescription": "Voyez votre parcours et célébrez votre croissance.",
+    "viewAnalytics": "Voir les analyses"
+  },
+  "moodTracker": {
+    "title": "Suivi de l'humeur",
+    "journalTitle": "Journal de l'humeur",
+    "journalSubtitle": "Laissez tout sortir. Nous sommes là pour écouter et vous aider à comprendre vos sentiments.",
+    "formTitle": "Comment vous sentez-vous aujourd'hui ?",
+    "formDescription": "Décrivez votre état émotionnel actuel, ce qui vous préoccupe ou tout ce que vous souhaitez partager.",
+    "textareaPlaceholder": "Par exemple : 'Je me sens un peu dépassé par le travail aujourd'hui...'",
+    "intensityLabel": "Intensité",
+    "analyzeButton": "Analyser mon humeur",
+    "analyzingButton": "Analyse en cours...",
+    "aiInsightTitle": "Votre aperçu IA",
+    "aiInsightDescription": "Voici ce que notre IA a compris de votre saisie.",
+    "detectedMood": "Humeur détectée",
+    "recommendation": "Recommandation personnalisée"
+  },
+  "aiCoach": {
+    "title": "Coach IA",
+    "subtitle": "Un espace sûr pour parler de vos sentiments et obtenir des conseils de soutien.",
+    "initialMessage": "Bonjour ! Je suis votre coach IA en gestion du stress. Comment vous sentez-vous aujourd'hui ? N'hésitez pas à partager ce qui vous préoccupe.",
+    "errorMessage": "Je suis désolé, j'ai des difficultés à me connecter en ce moment. Veuillez réessayer dans un instant.",
+    "inputPlaceholder": "Tapez votre message..."
+  },
+  "techniques": {
+    "title": "Techniques",
+    "pageTitle": "Techniques de relaxation",
+    "pageSubtitle": "Découvrez des pratiques sur mesure pour vous, ou parcourez notre vaste bibliothèque.",
+    "curateTitle": "Trouvez votre calme",
+    "curateDescription": "Dites-nous comment vous vous sentez et ce que vous aimez, et notre IA vous proposera des techniques.",
+    "emotionalStateLabel": "État émotionnel actuel",
+    "emotionalStatePlaceholder": "par ex. anxieux, stressé, fatigué",
+    "preferencesLabel": "Préférences (facultatif)",
+    "preferencesPlaceholder": "par ex. exercices de respiration courts, sons de la nature",
+    "curateButton": "Sélectionner pour moi",
+    "findingButton": "Recherche de techniques...",
+    "personalizedTitle": "Vos techniques personnalisées",
+    "libraryTitle": "Bibliothèque de contenu",
+    "librarySubtitle": "Explorez notre collection de ressources pour la pleine conscience et la relaxation.",
+    "articlesTitle": "Articles sur la pleine conscience",
+    "articlesDescription": "Lisez des articles pour approfondir votre compréhension de la gestion du stress.",
+    "soundscapesTitle": "Paysages sonores de relaxation",
+    "soundscapesDescription": "Écoutez un son apaisant pour trouver votre concentration.",
+    "meditationsTitle": "Méditations guidées",
+    "meditationsDescription": "Séances guidées visuellement pour vous aider à vous détendre.",
+    "browseButton": "Parcourir",
+    "comingSoonButton": "Bientôt disponible"
+  },
+  "progress": {
+    "title": "Progrès",
+    "pageTitle": "Votre progression",
+    "pageSubtitle": "Célébrez votre parcours et obtenez des informations sur votre bien-être.",
+    "encouragementTitle": "Un petit encouragement",
+    "moodStatsTitle": "Statistiques d'humeur",
+    "moodStatsDescription": "Un aperçu rapide de vos schémas d'humeur généraux.",
+    "moodTrendsTitle": "Tendances de l'humeur",
+    "moodTrendsDescription": "Vos fluctuations d'humeur quotidiennes au cours des 30 derniers jours.",
+    "frequentMood": "Humeur la plus fréquente",
+    "averageIntensity": "Intensité moyenne",
+    "noDataTitle": "Aucune donnée d'humeur pour le moment",
+    "noDataDescription": "Enregistrez votre humeur pour voir vos statistiques ici."
+  },
+  "profile": {
+    "title": "Profil",
+    "pageTitle": "Profil et paramètres",
+    "pageSubtitle": "Gérez votre compte et personnalisez votre expérience Serenify.",
+    "personalInfoTitle": "Informations personnelles",
+    "anonymousUser": "Utilisateur anonyme",
+    "anonymousMessage": "Vous êtes actuellement connecté en tant qu'utilisateur anonyme.",
+    "signInToSave": "Connectez-vous pour enregistrer votre progression",
+    "nameLabel": "Nom",
+    "namePlaceholder": "Votre nom",
+    "birthdayLabel": "Anniversaire",
+    "birthdayPlaceholder": "par ex. 1er janvier 1990",
+    "phoneLabel": "Numéro de téléphone",
+    "phonePlaceholder": "Votre numéro de téléphone",
+    "phoneDescription": "Utilisé pour les notifications de progression.",
+    "languageLabel": "Langue",
+    "languagePlaceholder": "Sélectionnez une langue",
+    "languageDescription": "Choisissez votre langue préférée pour l'interface de l'application.",
+    "saveButton": "Enregistrer les modifications",
+    "savingButton": "Enregistrement...",
+    "notificationsTitle": "Paramètres de notification",
+    "notificationsDescription": "Contrôlez comment et quand nous vous rappelons d'être attentif.",
+    "moodReminders": "Rappels d'enregistrement de l'humeur",
+    "sessionPrompts": "Invites de session",
+    "achievementNotifications": "Notifications de réussite",
+    "accountActionsTitle": "Actions du compte",
+    "signInOrCreate": "Se connecter ou créer un compte",
+    "updateSuccessTitle": "Profil mis à jour",
+    "updateSuccessDescription": "Vos informations ont été enregistrées avec succès.",
+    "updateErrorTitle": "Oh oh ! Quelque chose s'est mal passé.",
+    "updateErrorDescription": "Impossible de mettre à jour votre profil. Veuillez réessayer."
+  },
+  "disclaimer": {
+    "title": "Avis de non-responsabilité important",
+    "dashboard": "Cette application est destinée à un soutien et à une réflexion personnelle. Elle ne remplace pas un avis médical professionnel. Si vous êtes en détresse, veuillez consulter un spécialiste de la santé qualifié.",
+    "chat": "Ce coach IA est destiné à un soutien et ne remplace pas un avis médical professionnel. Si vous êtes en détresse, veuillez consulter un spécialiste de la santé qualifié.",
+    "moodTracker": "Cet outil est destiné à la journalisation et à l'autoréflexion. Il ne remplace pas un avis médical professionnel. Si vous êtes en détresse, veuillez consulter un spécialiste de la santé qualifié."
+  },
+  "dailyAffirmation": {
+    "title": "Affirmation quotidienne",
+    "fallback": "Aujourd'hui, je serai gentil avec moi-même et j'embrasserai le calme intérieur."
+  },
+  "guidedMeditations": {
+    "pageTitle": "Méditations générées par l'IA",
+    "pageSubtitle": "Créez une expérience de méditation visuelle unique. Sélectionnez un thème ci-dessous pour générer une vidéo.",
+    "generationFailedTitle": "Échec de la génération",
+    "generationFailedError": "Désolé, nous n'avons pas pu créer la vidéo de méditation pour le moment. Veuillez réessayer plus tard.",
+    "themeForestTitle": "Forêt enchantée",
+    "themeForestDescription": "Un dragon majestueux planant au-dessus d'une forêt mystique à l'aube.",
+    "themeBeachTitle": "Plage calme",
+    "themeBeachDescription": "Des vagues douces qui lèchent une plage sereine et ensoleillée.",
+    "themeGalaxyTitle": "Voyage cosmique",
+    "themeGalaxyDescription": "Dériver paisiblement à travers une galaxie vibrante et remplie d'étoiles.",
+    "generating": "Génération de votre méditation...",
+    "clickToGenerate": "Cliquez ci-dessous pour générer",
+    "creatingButton": "Création...",
+    "regenerateButton": "Régénérer",
+    "generateButton": "Générer la vidéo"
+  },
+  "articles": {
+    "pageTitle": "Articles sur la pleine conscience",
+    "pageSubtitle": "Approfondissez votre compréhension de la pleine conscience et de la gestion du stress.",
+    "intro": {
+      "title": "Introduction à la pleine conscience",
+      "heading1": "Qu'est-ce que la pleine conscience ?",
+      "body1": "La pleine conscience est la capacité humaine fondamentale d'être pleinement présent, conscient de l'endroit où nous sommes et de ce que nous faisons, et de ne pas être trop réactif ou dépassé par ce qui se passe autour de nous. Bien que la pleine conscience soit quelque chose que nous possédons tous naturellement, elle est plus facilement accessible lorsque nous la pratiquons régulièrement.",
+      "heading2": "Les bienfaits de la pratique",
+      "body2": "La pratique de la pleine conscience peut apporter des améliorations des symptômes physiques et psychologiques ainsi que des changements positifs dans la santé, les attitudes et les comportements. Il a été démontré qu'elle réduit le stress, améliore la concentration et augmente le sentiment de bien-être."
+    },
+    "stress": {
+      "title": "Comprendre la réponse au stress",
+      "heading1": "Combat, fuite ou figement",
+      "body1": "La réponse au stress est la réaction naturelle de votre corps à une menace perçue. Lorsque vous vous sentez menacé, votre système nerveux réagit en libérant un flot d'hormones de stress, notamment l'adrénaline et le cortisol, qui préparent le corps à une action d'urgence. C'est ce qu'on appelle la réponse de stress de « combat ou fuite » ou de mobilisation.",
+      "heading2": "Stress chronique",
+      "body2": "Bien que la réponse au stress soit un mécanisme de survie, lorsqu'elle est constamment activée sur une longue période en raison de stresseurs non mortels (comme la pression au travail ou des problèmes relationnels), elle peut avoir de graves conséquences sur votre santé. Le stress chronique peut entraîner une foule de problèmes, notamment l'anxiété, la dépression, des problèmes digestifs et des maladies cardiaques."
+    },
+    "breathing": {
+      "title": "Techniques de respiration simples",
+      "heading1": "Respiration carrée",
+      "body1": "Une technique simple mais puissante pour calmer votre système nerveux. Inspirez pendant quatre temps, retenez votre souffle pendant quatre temps, expirez pendant quatre temps, puis retenez à nouveau votre souffle pendant quatre temps. Répétez ce cycle pendant several minutes.",
+      "heading2": "Respiration 4-7-8",
+      "body2": "Cette technique, également connue sous le nom de « respiration relaxante », consiste à inspirer pendant 4 secondes, à retenir sa respiration pendant 7 secondes et à expirer pendant 8 secondes. Ce schéma peut aider à réduire l'anxiété et à vous endormir."
+    },
+    "affirmations": {
+      "title": "Le pouvoir des affirmations positives",
+      "heading1": "Que sont les affirmations ?",
+      "body1": "Les affirmations positives sont des déclarations courtes et puissantes que vous vous répétez pour remettre en question les pensées négatives ou inutiles. Elles peuvent vous aider à développer un état d'esprit plus optimiste et à améliorer votre estime de soi au fil du temps. L'objectif est de remplacer les pensées d'autosabotage par des pensées plus constructives et responsabilisantes.",
+      "heading2": "Comment pratiquer",
+      "body2": "Pour commencer, choisissez quelques affirmations qui vous parlent, telles que « Je suis calme et je contrôle mes sentiments » ou « Je suis digne de paix ». Répétez-les-vous pendant quelques minutes chaque jour, surtout le matin ou avant de vous coucher. La constance est la clé de leur efficacité."
+    },
+    "storyCalm": {
+      "title": "Trouver le calme au quotidien : une nouvelle",
+      "heading1": "Le fleuve tumultueux",
+      "body1": "Elara avait toujours l'impression d'être emportée par un fleuve tumultueux de tâches, de soucis et d'échéances. Un après-midi, submergée, elle s'assit au bord d'un vrai fleuve. Elle remarqua comment l'eau coulait autour d'un gros rocher immobile. Elle ne luttait pas contre le rocher ; elle se contentait de le contourner. Ce fut un moment de clarté.",
+      "heading2": "Être le rocher",
+      "body2": "Elle réalisa qu'elle pouvait être comme le rocher — présente et immobile dans son for intérieur, même si le « fleuve » de sa vie coulait autour d'elle. Elle n'avait pas besoin d'arrêter le fleuve, juste de trouver son immobilité en son sein. Cette simple observation devint son ancre, une image mentale à laquelle elle pouvait revenir chaque fois qu'elle se sentait dépassée, l'aidant à trouver la paix au milieu du chaos."
+    },
+    "storyAnxiety": {
+      "title": "Surmonter l'anxiété : un parcours personnel",
+      "heading1": "Le poids du « et si »",
+      "body1": "Pendant des années, Léo a vécu sous le poids écrasant du « et si ». Et s'il ratait l'examen ? Et s'ils ne l'aimaient pas ? Son monde était petit et plein de peur. L'anxiété était une compagne constante, lui chuchotant des doutes à l'oreille et lui serrant la poitrine.",
+      "heading2": "Un pas à la fois",
+      "body2": "Son chemin vers la guérison n'a pas été un bond de géant, mais une série de petits pas délibérés. Il a commencé par reconnaître l'anxiété au lieu de la combattre. Il a appris à dire : « Je me sens anxieux en ce moment, et c'est normal. » Il a pratiqué la pleine conscience pour s'ancrer dans le moment présent, en se concentrant sur sa respiration plutôt que sur ses peurs. Lentement, pas à pas, le poids a commencé à se lever. Les « et si » n'ont pas disparu, mais ils ne le contrôlaient plus. Il a appris que le courage n'était pas l'absence de peur, mais le choix de marcher à ses côtés."
+    }
+  },
+  "soundscapes": {
+    "pageTitle": "Paysages sonores de relaxation",
+    "pageSubtitle": "Une sélection d'expériences audio pour vous aider à vous détendre et à vous concentrer.",
+    "rainTitle": "Pluie douce",
+    "rainDescription": "Une pluie apaisante pour évacuer le stress.",
+    "forestTitle": "Ambiance de forêt",
+    "forestDescription": "Les sons apaisants d'une forêt animée.",
+    "oceanTitle": "Vagues de l'océan",
+    "oceanDescription": "Détendez-vous au rythme des vagues de l'océan.",
+    "noSoundscapesTitle": "Aucun paysage sonore disponible",
+    "noSoundscapesDescription": "Veuillez modifier le code source pour ajouter vos propres fichiers audio."
+  },
+  "encouragement": {
+    "sad": "C'est normal de se sentir triste. N'oubliez pas d'être gentil avec vous-même. Ce sentiment passera.",
+    "anxious": "Se sentir anxieux est difficile. Prenez quelques respirations profondes. Vous êtes en sécurité et vous allez vous en sortir.",
+    "stressed": "Le stress peut être accablant. Essayez une courte pause ou une petite marche. Vous pouvez le faire.",
+    "overwhelmed": "Il est tout à fait normal de se sentir parfois dépassé. Divisez les choses en petites étapes.",
+    "angry": "Il est légitime de se sentir en colère. Essayez de canaliser cette énergie dans quelque chose de constructif, ou permettez-vous simplement de la ressentir et de la laisser partir.",
+    "lonely": "Se sentir seul est difficile. Rappelez-vous que vous n'êtes pas seul à ressentir cela. Envisagez de contacter un ami ou un membre de votre famille."
+  },
+  "moods": {
+    "happy": "Heureux",
+    "sad": "Triste",
+    "anxious": "Anxieux",
+    "stressed": "Stressé",
+    "angry": "En colère",
+    "overwhelmed": "Dépassé",
+    "lonely": "Seul",
+    "calm": "Calme",
+    "relaxed": "Détendu",
+    "content": "Content"
+  },
+  "intensityLevels": {
+    "1": "Faible",
+    "2": "Moyen",
+    "3": "Bon",
+    "4": "Génial",
+    "5": "Excellent"
+  }
+}

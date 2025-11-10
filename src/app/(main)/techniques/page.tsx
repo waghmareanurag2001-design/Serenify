@@ -32,25 +32,38 @@ import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Separator } from "@/components/ui/separator";
 import Link from "next/link";
+import { useTranslation } from "@/hooks/use-translation";
 
 const formSchema = z.object({
   emotionalState: z.string().min(3, "Please describe your emotional state."),
   userPreferences: z.string().optional(),
 });
 
-const libraryItems = [
-  {
-    title: "Mindfulness Articles",
-    description: "Read articles to deepen your understanding of stress management.",
-    image: PlaceHolderImages.find((img) => img.id === "articles-card"),
-    href: "/techniques/mindfulness-articles",
-  },
-];
-
-
 export default function TechniquesPage() {
   const [techniques, setTechniques] = useState<CuratePersonalizedRelaxationTechniquesOutput | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+  const { t } = useTranslation();
+
+  const libraryItems = [
+    {
+      title: t('techniques.articlesTitle'),
+      description: t('techniques.articlesDescription'),
+      image: PlaceHolderImages.find((img) => img.id === "articles-card"),
+      href: "/techniques/mindfulness-articles",
+    },
+    {
+      title: t('techniques.soundscapesTitle'),
+      description: t('techniques.soundscapesDescription'),
+      image: PlaceHolderImages.find((img) => img.id === "sounds-card"),
+      href: "/techniques/relaxation-soundscapes",
+    },
+     {
+      title: t('techniques.meditationsTitle'),
+      description: t('techniques.meditationsDescription'),
+      image: PlaceHolderImages.find((img) => img.id === "meditation-card"),
+      href: "/techniques/guided-meditations",
+    },
+  ];
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -78,10 +91,10 @@ export default function TechniquesPage() {
       <div className="max-w-4xl mx-auto">
         <header className="mb-8">
           <h1 className="font-headline text-3xl md:text-4xl font-bold text-foreground">
-            Relaxation Techniques
+            {t('techniques.pageTitle')}
           </h1>
           <p className="text-muted-foreground mt-2 text-lg">
-            Discover practices tailored for you, or browse our extensive library.
+            {t('techniques.pageSubtitle')}
           </p>
         </header>
 
@@ -89,9 +102,9 @@ export default function TechniquesPage() {
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)}>
               <CardHeader>
-                <CardTitle className="font-headline">Find Your Calm</CardTitle>
+                <CardTitle className="font-headline">{t('techniques.curateTitle')}</CardTitle>
                 <CardDescription>
-                  Tell us how you're feeling and what you like, and our AI will suggest some techniques for you.
+                  {t('techniques.curateDescription')}
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
@@ -100,9 +113,9 @@ export default function TechniquesPage() {
                   name="emotionalState"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Current emotional state</FormLabel>
+                      <FormLabel>{t('techniques.emotionalStateLabel')}</FormLabel>
                       <FormControl>
-                        <Input placeholder="e.g., Anxious, Stressed, Tired" {...field} />
+                        <Input placeholder={t('techniques.emotionalStatePlaceholder')} {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -113,9 +126,9 @@ export default function TechniquesPage() {
                   name="userPreferences"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Preferences (optional)</FormLabel>
+                      <FormLabel>{t('techniques.preferencesLabel')}</FormLabel>
                       <FormControl>
-                        <Input placeholder="e.g., Short breathing exercises, nature sounds" {...field} />
+                        <Input placeholder={t('techniques.preferencesPlaceholder')} {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -125,9 +138,9 @@ export default function TechniquesPage() {
               <CardFooter>
                 <Button type="submit" disabled={isLoading}>
                   {isLoading ? (
-                    <><Loader2 className="mr-2 h-4 w-4 animate-spin" />Finding Techniques...</>
+                    <><Loader2 className="mr-2 h-4 w-4 animate-spin" />{t('techniques.findingButton')}</>
                   ) : (
-                    <><Wand2 className="mr-2 h-4 w-4" />Curate for Me</>
+                    <><Wand2 className="mr-2 h-4 w-4" />{t('techniques.curateButton')}</>
                   )}
                 </Button>
               </CardFooter>
@@ -138,7 +151,7 @@ export default function TechniquesPage() {
         {techniques && techniques.techniques.length > 0 && (
           <Card className="mt-8 animate-in fade-in duration-500">
             <CardHeader>
-              <CardTitle className="font-headline text-2xl">Your Personalized Techniques</CardTitle>
+              <CardTitle className="font-headline text-2xl">{t('techniques.personalizedTitle')}</CardTitle>
             </CardHeader>
             <CardContent>
               <ul className="space-y-4">
@@ -160,10 +173,10 @@ export default function TechniquesPage() {
         <section>
           <header className="mb-8">
             <h2 className="font-headline text-3xl font-bold text-foreground">
-              Content Library
+              {t('techniques.libraryTitle')}
             </h2>
             <p className="text-muted-foreground mt-2 text-lg">
-              Explore our collection of resources for mindfulness and relaxation.
+              {t('techniques.librarySubtitle')}
             </p>
           </header>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -187,7 +200,7 @@ export default function TechniquesPage() {
                 </CardHeader>
                 <CardFooter>
                     <Button asChild variant="secondary" className="w-full">
-                      <Link href={item.href || "#"}>{item.href !== "#" ? "Browse" : "Coming Soon"}</Link>
+                      <Link href={item.href || "#"}>{item.href !== "#" ? t('techniques.browseButton') : t('techniques.comingSoonButton')}</Link>
                     </Button>
                 </CardFooter>
               </Card>
