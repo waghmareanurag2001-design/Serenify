@@ -20,6 +20,7 @@ import {
   BrainCircuit,
   Cloudy,
   Laugh,
+  Sparkles,
   type LucideIcon,
 } from 'lucide-react';
 import { MoodTrendsChart } from './mood-trends-chart';
@@ -220,10 +221,14 @@ export default function ProgressPage() {
   return (
     <main className="p-4 sm:p-6 md:p-8">
       <div className="max-w-7xl mx-auto">
-        <header className="mb-8">
-          <h1 className="font-headline text-3xl md:text-4xl font-bold text-foreground">
-            Your Progress
-          </h1>
+        <header className="mb-8 text-center">
+          <div className="flex items-center justify-center gap-4">
+            <Sparkles className="w-6 h-6 text-primary/70 -rotate-12" />
+            <h1 className="font-headline text-3xl md:text-4xl font-bold text-foreground">
+              Your Progress
+            </h1>
+            <Sparkles className="w-6 h-6 text-primary/70 rotate-12" />
+          </div>
           <p className="text-muted-foreground mt-2 text-lg">
             Celebrate your journey and gain insights into your well-being.
           </p>
