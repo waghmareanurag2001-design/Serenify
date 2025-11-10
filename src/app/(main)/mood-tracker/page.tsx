@@ -27,7 +27,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Textarea } from "@/components/ui/textarea";
-import { Loader2, Wand2, Lightbulb, Activity, AlertTriangle } from "lucide-react";
+import { Loader2, Wand2, Lightbulb, Activity, AlertTriangle, Sparkles } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
 import { useUser, useFirestore, addDocumentNonBlocking } from "@/firebase";
 import { collection } from "firebase/firestore";
@@ -39,7 +39,9 @@ const formSchema = z.object({
   }),
 });
 
-const downMoods = ["sad", "anxious", "stressed", "overwhelmed", "angry", "lonely", "frustrated", "worried", "irritable"];
+const downMoods = ["sad", "anxious", "stressed", "overwhelmed", "angry", "lonely", "frustrated", "worried", "irritable", "depressed", "hopeless", "empty", "numb", "gloomy"];
+const upMoods = ["happy", "joyful", "excited", "grateful", "proud", "optimistic", "energetic", "peaceful", "calm", "relaxed", "content"];
+
 
 export default function MoodTrackerPage() {
   const [analysis, setAnalysis] = useState<AnalyzeUserMoodOutput | null>(null);
@@ -64,10 +66,17 @@ export default function MoodTrackerPage() {
       if (user && firestore) {
         const moodEntriesCollectionRef = collection(firestore, `users/${user.uid}/mood_entries`);
         const moodLower = result.mood.toLowerCase();
+        
+        let intensity = 3; // Default intensity
+        if (downMoods.some(m => moodLower.includes(m))) {
+          intensity = 4;
+        } else if (upMoods.some(m => moodLower.includes(m))) {
+          intensity = 2;
+        }
 
         const moodEntryData = {
           mood: result.mood,
-          intensity: 3, // Default intensity
+          intensity: intensity,
           note: values.text,
           timestamp: new Date(),
           userProfileId: user.uid,
@@ -77,7 +86,7 @@ export default function MoodTrackerPage() {
         if (downMoods.some(m => moodLower.includes(m))) {
              addDocumentNonBlocking(collection(firestore, `users/${user.uid}/mood_entries`), { 
                 lastDetectedMood: result.mood,
-                intensity: 3,
+                intensity: intensity,
                 note: values.text,
                 timestamp: new Date(),
                 userProfileId: user.uid,
@@ -96,10 +105,14 @@ export default function MoodTrackerPage() {
   return (
     <main className="p-4 sm:p-6 md:p-8">
       <div className="max-w-4xl mx-auto">
-        <header className="mb-8">
-          <h1 className="font-headline text-3xl md:text-4xl font-bold text-foreground">
-            Mood Journal
-          </h1>
+        <header className="mb-8 text-center">
+            <div className="flex items-center justify-center gap-4">
+                <Sparkles className="w-6 h-6 text-primary/70 -rotate-12" />
+                 <h1 className="font-headline text-3xl md:text-4xl font-bold text-foreground">
+                    Mood Journal
+                </h1>
+                <Sparkles className="w-6 h-6 text-primary/70 rotate-12" />
+            </div>
           <p className="text-muted-foreground mt-2 text-lg">
             Let it all out. We're here to listen and help you understand your feelings.
           </p>
