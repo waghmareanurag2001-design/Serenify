@@ -19,6 +19,7 @@ import {
   LogIn,
   Phone,
   Loader2,
+  Languages,
 } from "lucide-react";
 import { useAuth, useUser, useFirestore, useStorage } from "@/firebase";
 import Link from "next/link";
@@ -34,6 +35,13 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { doc, setDoc } from "firebase/firestore";
 import { updateProfile } from "firebase/auth";
 import { useToast } from "@/hooks/use-toast";
@@ -50,6 +58,7 @@ const profileFormSchema = z.object({
     .max(50, { message: "Name is too long." }),
   birthday: z.string().optional(),
   phoneNumber: z.string().optional(),
+  language: z.string().optional(),
 });
 
 export default function ProfilePage() {
@@ -64,7 +73,7 @@ export default function ProfilePage() {
     return doc(firestore, "users", user.uid, "user_profile", user.uid);
   }, [firestore, user]);
 
-  const { data: userProfile, isLoading: isLoadingProfile } = useDoc<{ name: string, birthday: string, phoneNumber: string, profilePictureUrl?: string, lastDetectedMood?: string }>(userProfileRef);
+  const { data: userProfile, isLoading: isLoadingProfile } = useDoc<{ name: string, birthday: string, phoneNumber: string, profilePictureUrl?: string, lastDetectedMood?: string, language?: string }>(userProfileRef);
 
   const form = useForm<z.infer<typeof profileFormSchema>>({
     resolver: zodResolver(profileFormSchema),
@@ -72,6 +81,7 @@ export default function ProfilePage() {
       name: "",
       birthday: "",
       phoneNumber: "",
+      language: "en",
     },
   });
 
@@ -81,12 +91,14 @@ export default function ProfilePage() {
         name: userProfile.name || user?.displayName || "",
         birthday: userProfile.birthday || "",
         phoneNumber: userProfile.phoneNumber || user?.phoneNumber || "",
+        language: userProfile.language || "en",
       });
     } else if(user) {
         form.reset({
           name: user.displayName || "",
           birthday: "",
           phoneNumber: user.phoneNumber || "",
+          language: "en",
         });
     }
   }, [userProfile, user, form]);
@@ -114,6 +126,7 @@ export default function ProfilePage() {
           userName: values.name,
           profilePictureUrl: userProfile?.profilePictureUrl || profileAvatar?.imageUrl,
           lastDetectedMood: userProfile?.lastDetectedMood || null,
+          language: values.language,
         },
         { merge: true }
       );
@@ -224,6 +237,35 @@ export default function ProfilePage() {
                         </FormControl>
                         <FormDescription>
                           Used for progress notifications.
+                        </FormDescription>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                   <FormField
+                    control={form.control}
+                    name="language"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="flex items-center gap-2">
+                          <Languages className="w-4 h-4" /> Language
+                        </FormLabel>
+                        <Select onValueChange={field.onChange} defaultValue={field.value}>
+                          <FormControl>
+                            <SelectTrigger>
+                              <SelectValue placeholder="Select a language" />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent>
+                            <SelectItem value="en">English</SelectItem>
+                            <SelectItem value="es">Español</SelectItem>
+                            <SelectItem value="fr">Français</SelectItem>
+                            <SelectItem value="de">Deutsch</SelectItem>
+                            <SelectItem value="ja">日本語</SelectItem>
+                          </SelectContent>
+                        </Select>
+                        <FormDescription>
+                          Choose your preferred language for the app interface.
                         </FormDescription>
                         <FormMessage />
                       </FormItem>
