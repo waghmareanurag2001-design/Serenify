@@ -13,31 +13,29 @@ import { Button } from "@/components/ui/button";
 import { Loader2, Wand2 } from "lucide-react";
 import { generateMeditationVideo } from "@/ai/flows/generate-meditation-video";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { useTranslation } from "@/hooks/use-translation";
 
 export default function GuidedMeditationsPage() {
   const [generatedVideo, setGeneratedVideo] = useState<{ [key: string]: string | null }>({});
   const [loadingStates, setLoadingStates] = useState<{ [key: string]: boolean }>({});
   const [error, setError] = useState<string | null>(null);
-  const { t } = useTranslation();
 
   const meditationThemes = [
     {
       id: "forest",
-      title: t('guidedMeditations.themeForestTitle'),
-      description: t('guidedMeditations.themeForestDescription'),
+      title: "Enchanted Forest",
+      description: "A majestic dragon soaring over a mystical forest at dawn.",
       prompt: "A majestic dragon soaring over a mystical forest at dawn.",
     },
     {
       id: "beach",
-      title: t('guidedMeditations.themeBeachTitle'),
-      description: t('guidedMeditations.themeBeachDescription'),
+      title: "Calm Beach",
+      description: "Gentle waves lapping on a serene, sun-kissed beach.",
       prompt: "A cinematic shot of gentle turquoise waves lapping on a serene, sun-kissed beach with fine white sand. The sun is low on the horizon, casting a warm, golden glow.",
     },
     {
       id: "galaxy",
-      title: t('guidedMeditations.themeGalaxyTitle'),
-      description: t('guidedMeditations.themeGalaxyDescription'),
+      title: "Cosmic Journey",
+      description: "Drifting peacefully through a vibrant, star-filled galaxy.",
       prompt: "A slow journey drifting through a vibrant, colorful nebula in a distant galaxy. Stars of blue, purple, and gold twinkle in the distance.",
     },
   ];
@@ -56,7 +54,7 @@ export default function GuidedMeditationsPage() {
       }
     } catch (err) {
       console.error("Error generating video:", err);
-      setError(t('guidedMeditations.generationFailedError'));
+      setError("Sorry, we couldn't create the meditation video right now. Please try again later.");
     } finally {
       setLoadingStates((prev) => ({ ...prev, [themeId]: false }));
     }
@@ -67,16 +65,16 @@ export default function GuidedMeditationsPage() {
       <div className="max-w-4xl mx-auto">
         <header className="mb-8">
           <h1 className="font-headline text-3xl md:text-4xl font-bold text-foreground">
-            {t('guidedMeditations.pageTitle')}
+            AI Generated Meditations
           </h1>
           <p className="text-muted-foreground mt-2 text-lg">
-            {t('guidedMeditations.pageSubtitle')}
+            Create a unique visual meditation experience. Select a theme below to generate a video.
           </p>
         </header>
         
         {error && (
             <Alert variant="destructive" className="mb-6">
-                <AlertTitle>{t('guidedMeditations.generationFailedTitle')}</AlertTitle>
+                <AlertTitle>Generation Failed</AlertTitle>
                 <AlertDescription>{error}</AlertDescription>
             </Alert>
         )}
@@ -92,7 +90,7 @@ export default function GuidedMeditationsPage() {
                 {loadingStates[theme.id] ? (
                   <div className="w-full aspect-video bg-muted rounded-lg flex flex-col items-center justify-center">
                     <Loader2 className="h-8 w-8 animate-spin text-primary" />
-                    <p className="mt-4 text-muted-foreground">{t('guidedMeditations.generating')}</p>
+                    <p className="mt-4 text-muted-foreground">Generating your meditation...</p>
                   </div>
                 ) : generatedVideo[theme.id] ? (
                   <div className="aspect-video w-full rounded-lg overflow-hidden">
@@ -107,7 +105,7 @@ export default function GuidedMeditationsPage() {
                   </div>
                 ) : (
                   <div className="w-full aspect-video bg-muted rounded-lg flex items-center justify-center">
-                     <p className="text-muted-foreground">{t('guidedMeditations.clickToGenerate')}</p>
+                     <p className="text-muted-foreground">Click below to generate</p>
                   </div>
                 )}
               </CardContent>
@@ -120,12 +118,12 @@ export default function GuidedMeditationsPage() {
                     {loadingStates[theme.id] ? (
                       <>
                         <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                        {t('guidedMeditations.creatingButton')}
+                        Creating...
                       </>
                     ) : (
                        <>
                         <Wand2 className="mr-2 h-4 w-4" />
-                        {generatedVideo[theme.id] ? t('guidedMeditations.regenerateButton') : t('guidedMeditations.generateButton')}
+                        {generatedVideo[theme.id] ? "Regenerate" : "Generate Video"}
                       </>
                     )}
                 </Button>

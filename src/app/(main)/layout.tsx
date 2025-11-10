@@ -25,14 +25,12 @@ import { Button } from "@/components/ui/button";
 import { usePathname, useRouter } from "next/navigation";
 import { useUser } from "@/firebase";
 import { Loader2 } from "lucide-react";
-import { useTranslation } from "@/hooks/use-translation";
 
 function Logo() {
-    const { t } = useTranslation();
     return (
         <div className="flex items-center gap-2">
             <Leaf className="w-8 h-8 text-primary" />
-            <span className="font-headline text-2xl font-semibold text-foreground">{t('appName')}</span>
+            <span className="font-headline text-2xl font-semibold text-foreground">Serenify</span>
         </div>
     )
 }
@@ -40,15 +38,14 @@ function Logo() {
 function AppSidebar() {
   const pathname = usePathname();
   const { isMobile, setOpenMobile } = useSidebar();
-  const { t } = useTranslation();
   
   const menuItems = [
-    { href: "/dashboard", label: t('dashboard.title'), icon: LayoutGrid },
-    { href: "/mood-tracker", label: t('moodTracker.title'), icon: HeartPulse },
-    { href: "/techniques", label: t('techniques.title'), icon: Sparkles },
-    { href: "/chat", label: t('aiCoach.title'), icon: MessageSquare },
-    { href: "/progress", label: t('progress.title'), icon: TrendingUp },
-    { href: "/profile", label: t('profile.title'), icon: User },
+    { href: "/dashboard", label: "Dashboard", icon: LayoutGrid },
+    { href: "/mood-tracker", label: "Mood Tracker", icon: HeartPulse },
+    { href: "/techniques", label: "Techniques", icon: Sparkles },
+    { href: "/chat", label: "AI Coach", icon: MessageSquare },
+    { href: "/progress", label: "Progress", icon: TrendingUp },
+    { href: "/profile", label: "Profile", icon: User },
   ];
 
   const handleLinkClick = () => {
