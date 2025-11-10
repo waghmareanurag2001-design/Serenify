@@ -115,7 +115,7 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
         <AppSidebar />
         <div className="flex-1 flex flex-col">
           <MobileHeader />
-          <SidebarInset className="bg-background flex-1 overflow-auto">
+          <SidebarInset className="bg-background flex-1 overflow-auto animate-fade-in">
             {children}
           </SidebarInset>
         </div>
