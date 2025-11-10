@@ -3,7 +3,7 @@
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { ArrowRight, HeartPulse, MessageSquare, Sparkles, TrendingUp, Loader2, AlertTriangle } from "lucide-react";
+import { ArrowRight, HeartPulse, MessageSquare, Sparkles, TrendingUp, Loader2, AlertTriangle, Leaf } from "lucide-react";
 import { generateDailyAffirmation } from "@/ai/flows/generate-daily-affirmation";
 import { useEffect, useState } from "react";
 import Image from "next/image";
@@ -105,11 +105,11 @@ export default function DashboardPage() {
       <div className="max-w-7xl mx-auto">
         <div className="mb-8 text-center">
             <div className="flex items-center justify-center gap-4">
-                <Sparkles className="w-8 h-8 text-primary/70 -rotate-12" />
+                <Leaf className="w-8 h-8 text-primary/70 -rotate-12" />
                  <h1 className="font-headline text-3xl md:text-4xl font-bold text-foreground">
                     Welcome to serenity space
                 </h1>
-                <Sparkles className="w-8 h-8 text-primary/70 rotate-12" />
+                <Leaf className="w-8 h-8 text-primary/70 rotate-12" />
             </div>
             <p className="text-sm text-muted-foreground whitespace-nowrap mt-2">by Sharvari and Vedantika</p>
           <p className="text-muted-foreground mt-2 text-lg">
