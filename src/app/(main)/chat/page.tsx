@@ -51,16 +51,20 @@ export default function ChatPage() {
 
     try {
       const response = await provideAiStressReliefCoaching({ message: input });
-      const assistantMessage: Message = {
-        role: "assistant",
-        content: response.response,
-      };
-      setMessages((prev) => [...prev, assistantMessage]);
+      if (response && response.response) {
+        const assistantMessage: Message = {
+          role: "assistant",
+          content: response.response,
+        };
+        setMessages((prev) => [...prev, assistantMessage]);
+      } else {
+         throw new Error("Received an empty response from the AI.");
+      }
     } catch (error) {
       console.error("Error with AI response:", error);
        const errorMessage: Message = {
         role: "assistant",
-        content: "I'm sorry, I'm having trouble connecting right now. Please try again in a moment.",
+        content: "I'm sorry, I seem to be having trouble connecting to my thoughts right now. The service may be temporarily unavailable. Please try again in a few moments.",
       };
       setMessages((prev) => [...prev, errorMessage]);
     } finally {
