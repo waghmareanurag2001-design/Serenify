@@ -27,7 +27,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { Loader2, Wand2, List } from "lucide-react";
+import { Loader2, Wand2, List, Sparkles } from "lucide-react";
 import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Separator } from "@/components/ui/separator";
@@ -87,10 +87,14 @@ export default function TechniquesPage() {
   return (
     <main className="p-4 sm:p-6 md:p-8">
       <div className="max-w-4xl mx-auto">
-        <header className="mb-8">
-          <h1 className="font-headline text-3xl md:text-4xl font-bold text-foreground">
-            Relaxation Techniques
-          </h1>
+        <header className="mb-8 text-center">
+          <div className="flex items-center justify-center gap-4">
+            <Sparkles className="w-6 h-6 text-primary/70 -rotate-12" />
+            <h1 className="font-headline text-3xl md:text-4xl font-bold text-foreground">
+              Relaxation Techniques
+            </h1>
+            <Sparkles className="w-6 h-6 text-primary/70 rotate-12" />
+          </div>
           <p className="text-muted-foreground mt-2 text-lg">
             Discover practices tailored for you, or browse our extensive library.
           </p>
