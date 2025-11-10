@@ -7,7 +7,7 @@ import {
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Send, User, Bot, Loader2, AlertTriangle } from "lucide-react";
+import { Send, User, Bot, Loader2, AlertTriangle, Sparkles } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -71,14 +71,22 @@ export default function ChatPage() {
   return (
     <main className="h-[calc(100vh-var(--header-height,0px))] md:h-screen flex flex-col p-0 md:p-4">
       <header className="md:hidden p-4 border-b">
-         <h1 className="font-headline text-xl font-bold text-foreground text-center">
-            AI Coach
-          </h1>
+         <div className="flex items-center justify-center gap-3">
+            <Sparkles className="w-5 h-5 text-primary/70 -rotate-12" />
+            <h1 className="font-headline text-xl font-bold text-foreground text-center">
+                AI Coach
+            </h1>
+            <Sparkles className="w-5 h-5 text-primary/70 rotate-12" />
+         </div>
       </header>
        <div className="hidden md:block mb-4 md:mb-8 text-center">
-        <h1 className="font-headline text-3xl md:text-4xl font-bold text-foreground">
-          AI Coach
-        </h1>
+        <div className="flex items-center justify-center gap-4">
+            <Sparkles className="w-6 h-6 text-primary/70 -rotate-12" />
+            <h1 className="font-headline text-3xl md:text-4xl font-bold text-foreground">
+              AI Coach
+            </h1>
+            <Sparkles className="w-6 h-6 text-primary/70 rotate-12" />
+        </div>
         <p className="text-muted-foreground mt-2 text-lg max-w-2xl mx-auto">
           A safe space to talk about your feelings and get supportive guidance.
         </p>
