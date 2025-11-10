@@ -42,8 +42,8 @@ const formSchema = z.object({
   intensity: z.array(z.number()).min(1).max(1),
 });
 
-const downMoods = ["sad", "anxious", "stressed", "overwhelmed", "angry", "lonely"];
-const upMoods = ["happy", "content", "relaxed", "calm"];
+const downMoods = ["sad", "anxious", "stressed", "overwhelmed", "angry", "lonely", "frustrated", "worried", "irritable"];
+const upMoods = ["happy", "content", "relaxed", "calm", "joyful", "excited", "peaceful"];
 
 const intensityLabels: { [key: number]: string } = {
   1: "Very Low",
@@ -74,33 +74,36 @@ export default function MoodTrackerPage() {
       const result = await analyzeUserMood({text: values.text});
       setAnalysis(result);
 
-      let intensity = values.intensity[0];
+      let newIntensity = values.intensity[0];
       const moodLower = result.mood.toLowerCase();
-
-      if (downMoods.includes(moodLower)) {
-        if(intensity < 3) intensity = 4;
-      } else if (upMoods.includes(moodLower)) {
-        if(intensity > 3) intensity = 2;
+      
+      if (downMoods.some(m => moodLower.includes(m))) {
+        // If user is feeling down, and they've set a low intensity, bump it up.
+        if (newIntensity < 3) newIntensity = 4;
+      } else if (upMoods.some(m => moodLower.includes(m))) {
+        // If user is feeling good, and they've set a high intensity, bring it down.
+        if (newIntensity > 3) newIntensity = 2;
       }
       
-      form.setValue("intensity", [intensity]);
+      // Update the form state, which will re-render the slider
+      form.setValue("intensity", [newIntensity]);
 
       if (user && firestore) {
         const moodEntriesCollectionRef = collection(firestore, `users/${user.uid}/mood_entries`);
         
         const moodEntryData = {
           mood: result.mood,
-          intensity: intensity,
+          intensity: newIntensity,
           note: values.text,
           timestamp: new Date(),
           userProfileId: user.uid,
         };
         addDocumentNonBlocking(moodEntriesCollectionRef, moodEntryData);
         
-        if (downMoods.includes(moodLower)) {
+        if (downMoods.some(m => moodLower.includes(m))) {
              addDocumentNonBlocking(collection(firestore, `users/${user.uid}/mood_entries`), { 
                 lastDetectedMood: result.mood,
-                intensity: intensity,
+                intensity: newIntensity,
                 note: values.text,
                 timestamp: new Date(),
                 userProfileId: user.uid,
