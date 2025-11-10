@@ -119,19 +119,13 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
     useEffect(() => {
         if (isUserLoading || isProfileLoading) return;
 
-        const storedLang = localStorage.getItem('appLanguage');
         const profileLang = userProfile?.language;
-
         if (profileLang && profileLang !== language) {
             setLanguage(profileLang);
-        } else if (storedLang && storedLang !== language) {
-            setLanguage(storedLang);
-        } else if (!profileLang && !storedLang && language !== 'en') {
-            setLanguage('en');
         }
     }, [userProfile, isUserLoading, isProfileLoading, language, setLanguage]);
 
-    if (isUserLoading) {
+    if (isUserLoading || (user && !user.isAnonymous && isProfileLoading)) {
       return (
         <div className="flex h-screen items-center justify-center">
           <Loader2 className="h-12 w-12 animate-spin text-primary" />

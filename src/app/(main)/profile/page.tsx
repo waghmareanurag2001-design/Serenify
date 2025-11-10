@@ -88,17 +88,13 @@ export default function ProfilePage() {
   });
 
   useEffect(() => {
-    const currentLanguage = userProfile?.language || language || "en";
     form.reset({
       name: userProfile?.name || user?.displayName || "",
       birthday: userProfile?.birthday || "",
       phoneNumber: userProfile?.phoneNumber || user?.phoneNumber || "",
-      language: currentLanguage,
+      language: userProfile?.language || language || "en",
     });
-    if (currentLanguage !== language) {
-        setLanguage(currentLanguage);
-    }
-  }, [userProfile, user, form, language, setLanguage]);
+  }, [userProfile, user, form, language]);
 
   async function onSubmit(values: z.infer<typeof profileFormSchema>) {
     if (!user || !firestore) {
