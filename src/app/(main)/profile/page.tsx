@@ -19,6 +19,7 @@ import {
   LogIn,
   Phone,
   Loader2,
+  Sparkles,
 } from "lucide-react";
 import { useAuth, useUser, useFirestore } from "@/firebase";
 import Link from "next/link";
@@ -135,10 +136,14 @@ export default function ProfilePage() {
   return (
     <main className="p-4 sm:p-6 md:p-8">
       <div className="max-w-4xl mx-auto">
-        <header className="mb-8">
-          <h1 className="font-headline text-3xl md:text-4xl font-bold text-foreground">
-            Profile & Settings
-          </h1>
+        <header className="mb-8 text-center">
+          <div className="flex items-center justify-center gap-4">
+            <Sparkles className="w-6 h-6 text-primary/70 -rotate-12" />
+            <h1 className="font-headline text-3xl md:text-4xl font-bold text-foreground">
+              Profile & Settings
+            </h1>
+            <Sparkles className="w-6 h-6 text-primary/70 rotate-12" />
+          </div>
           <p className="text-muted-foreground mt-2 text-lg">
             Manage your account and customize your Serenify experience.
           </p>
