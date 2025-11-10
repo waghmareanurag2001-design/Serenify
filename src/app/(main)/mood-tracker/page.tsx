@@ -24,34 +24,22 @@ import {
   FormControl,
   FormField,
   FormItem,
-  FormLabel,
   FormMessage,
 } from "@/components/ui/form";
 import { Textarea } from "@/components/ui/textarea";
-import { Slider } from "@/components/ui/slider";
 import { Loader2, Wand2, Lightbulb, Activity, AlertTriangle } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
 import { useUser, useFirestore, addDocumentNonBlocking } from "@/firebase";
-import { collection, doc } from "firebase/firestore";
+import { collection } from "firebase/firestore";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 const formSchema = z.object({
   text: z.string().min(10, {
     message: "Please tell us a bit more about how you're feeling.",
   }),
-  intensity: z.array(z.number()).min(1).max(1),
 });
 
 const downMoods = ["sad", "anxious", "stressed", "overwhelmed", "angry", "lonely", "frustrated", "worried", "irritable"];
-const upMoods = ["happy", "content", "relaxed", "calm", "joyful", "excited", "peaceful"];
-
-const intensityLabels: { [key: number]: string } = {
-  1: "Very Low",
-  2: "Low",
-  3: "Moderate",
-  4: "High",
-  5: "Very High",
-};
 
 export default function MoodTrackerPage() {
   const [analysis, setAnalysis] = useState<AnalyzeUserMoodOutput | null>(null);
@@ -63,7 +51,6 @@ export default function MoodTrackerPage() {
     resolver: zodResolver(formSchema),
     defaultValues: {
       text: "",
-      intensity: [3],
     },
   });
 
@@ -74,26 +61,13 @@ export default function MoodTrackerPage() {
       const result = await analyzeUserMood({text: values.text});
       setAnalysis(result);
 
-      let newIntensity = values.intensity[0];
-      const moodLower = result.mood.toLowerCase();
-      
-      if (downMoods.some(m => moodLower.includes(m))) {
-        // If user is feeling down, and they've set a low intensity, bump it up.
-        if (newIntensity < 3) newIntensity = 4;
-      } else if (upMoods.some(m => moodLower.includes(m))) {
-        // If user is feeling good, and they've set a high intensity, bring it down.
-        if (newIntensity > 3) newIntensity = 2;
-      }
-      
-      // Update the form state, which will re-render the slider
-      form.setValue("intensity", [newIntensity]);
-
       if (user && firestore) {
         const moodEntriesCollectionRef = collection(firestore, `users/${user.uid}/mood_entries`);
-        
+        const moodLower = result.mood.toLowerCase();
+
         const moodEntryData = {
           mood: result.mood,
-          intensity: newIntensity,
+          intensity: 3, // Default intensity
           note: values.text,
           timestamp: new Date(),
           userProfileId: user.uid,
@@ -103,7 +77,7 @@ export default function MoodTrackerPage() {
         if (downMoods.some(m => moodLower.includes(m))) {
              addDocumentNonBlocking(collection(firestore, `users/${user.uid}/mood_entries`), { 
                 lastDetectedMood: result.mood,
-                intensity: newIntensity,
+                intensity: 3,
                 note: values.text,
                 timestamp: new Date(),
                 userProfileId: user.uid,
@@ -160,26 +134,6 @@ export default function MoodTrackerPage() {
                           className="min-h-[150px] text-base"
                           {...field}
                           disabled={isLoading}
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                 <FormField
-                  control={form.control}
-                  name="intensity"
-                  render={({ field }) => (
-                    <FormItem>
-                       <FormLabel>Intensity: {intensityLabels[field.value[0]]} ({field.value[0]})</FormLabel>
-                      <FormControl>
-                        <Slider
-                            min={1}
-                            max={5}
-                            step={1}
-                            value={field.value}
-                            onValueChange={field.onChange}
-                            disabled={isLoading}
                         />
                       </FormControl>
                       <FormMessage />
