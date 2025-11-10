@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -42,10 +43,11 @@ const formSchema = z.object({
 });
 
 const downMoods = ["sad", "anxious", "stressed", "overwhelmed", "angry", "lonely"];
+const upMoods = ["happy", "content", "relaxed", "calm"];
 
 const intensityLabels: { [key: number]: string } = {
-  1: "Low",
-  2: "Mild",
+  1: "Very Low",
+  2: "Low",
   3: "Moderate",
   4: "High",
   5: "Very High",
@@ -72,14 +74,20 @@ export default function MoodTrackerPage() {
       const result = await analyzeUserMood({text: values.text});
       setAnalysis(result);
 
+      let intensity = values.intensity[0];
+      const moodLower = result.mood.toLowerCase();
+
+      if (downMoods.includes(moodLower)) {
+        if(intensity < 3) intensity = 4;
+      } else if (upMoods.includes(moodLower)) {
+        if(intensity > 3) intensity = 2;
+      }
+      
+      form.setValue("intensity", [intensity]);
+
       if (user && firestore) {
         const moodEntriesCollectionRef = collection(firestore, `users/${user.uid}/mood_entries`);
         
-        let intensity = values.intensity[0];
-        if (result.mood.toLowerCase() === 'calm' && intensity > 2) {
-            intensity = 2;
-        }
-
         const moodEntryData = {
           mood: result.mood,
           intensity: intensity,
@@ -89,8 +97,7 @@ export default function MoodTrackerPage() {
         };
         addDocumentNonBlocking(moodEntriesCollectionRef, moodEntryData);
         
-        if (downMoods.includes(result.mood.toLowerCase())) {
-            const userProfileRef = doc(firestore, `users/${user.uid}/user_profile/${user.uid}`);
+        if (downMoods.includes(moodLower)) {
              addDocumentNonBlocking(collection(firestore, `users/${user.uid}/mood_entries`), { 
                 lastDetectedMood: result.mood,
                 intensity: intensity,
