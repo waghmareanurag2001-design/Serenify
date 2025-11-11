@@ -49,18 +49,6 @@ export default function TechniquesPage() {
       image: PlaceHolderImages.find((img) => img.id === "articles-card"),
       href: "/techniques/mindfulness-articles",
     },
-    {
-      title: "Relaxation Soundscapes",
-      description: "Listen to calming audio to find your focus.",
-      image: PlaceHolderImages.find((img) => img.id === "sounds-card"),
-      href: "/techniques/relaxation-soundscapes",
-    },
-     {
-      title: "Guided Meditations",
-      description: "Visually guided sessions to help you relax.",
-      image: PlaceHolderImages.find((img) => img.id === "meditation-card"),
-      href: "/techniques/guided-meditations",
-    },
   ];
 
   const form = useForm<z.infer<typeof formSchema>>({
@@ -183,7 +171,7 @@ export default function TechniquesPage() {
           </header>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {libraryItems.map((item) => (
-              <Card key={item.title} className="overflow-hidden hover:shadow-xl transition-shadow duration-300 group">
+              <Card key={item.title} className="overflow-hidden hover:shadow-xl transition-shadow duration-300 group sm:col-span-2 lg:col-span-3">
                 {item.image && (
                   <div className="aspect-video overflow-hidden">
                     <Image
