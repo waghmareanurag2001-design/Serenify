@@ -32,7 +32,19 @@ const generateDailyAffirmationFlow = ai.defineFlow(
     outputSchema: DailyAffirmationOutputSchema,
   },
   async () => {
-    const {output} = await prompt();
-    return output!;
+    try {
+      const {output} = await prompt();
+      if (!output) {
+        throw new Error('AI response was empty.');
+      }
+      return output;
+    } catch (error) {
+      console.error('Error in generateDailyAffirmationFlow:', error);
+      // Return a default affirmation as a fallback
+      return {
+        affirmation:
+          'Today, I will be kind to myself and embrace the calm within.',
+      };
+    }
   }
 );
