@@ -63,7 +63,7 @@ export default function ChatPage() {
         // If response is null or empty, show a friendly error message in the chat.
         const errorMessage: Message = {
             role: "assistant",
-            content: "I'm having a little trouble connecting to my thoughts right now. The service might be busy. Please try again in a moment.",
+            content: "I'm sorry, I'm having a little trouble connecting right now as the AI service seems to be busy. Please try again in a few moments.",
         };
         setMessages((prev) => [...prev, errorMessage]);
       }
