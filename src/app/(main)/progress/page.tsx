@@ -172,7 +172,7 @@ function MoodStatistics({
   }
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div className="grid grid-cols-1 gap-4">
       <div className="flex items-center gap-4 p-4 bg-background rounded-lg border">
         <div className="bg-primary/10 p-3 rounded-lg">
           <MoodIcon className="w-6 h-6 text-primary" />
@@ -181,17 +181,6 @@ function MoodStatistics({
           <p className="text-sm text-muted-foreground">Most Frequent Mood</p>
           <p className="text-xl font-bold capitalize">
             {stats.frequentMood ? (moodDisplayNames[stats.frequentMood] || stats.frequentMood) : 'N/A'}
-          </p>
-        </div>
-      </div>
-      <div className="flex items-center gap-4 p-4 bg-background rounded-lg border">
-        <div className="bg-primary/10 p-3 rounded-lg">
-          <Meh className="w-6 h-6 text-primary" />
-        </div>
-        <div>
-          <p className="text-sm text-muted-foreground">Average Intensity</p>
-          <p className="text-xl font-bold">
-            {stats.averageIntensity.toFixed(1)} / 5
           </p>
         </div>
       </div>
