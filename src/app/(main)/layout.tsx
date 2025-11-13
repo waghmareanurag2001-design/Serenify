@@ -25,7 +25,7 @@ import { Button } from "@/components/ui/button";
 import { usePathname, useRouter } from "next/navigation";
 import { useUser, useAuth, initiateAnonymousSignIn } from "@/firebase";
 import { Loader2 } from "lucide-react";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 function Logo() {
     return (
@@ -102,14 +102,19 @@ function MobileHeader() {
 export default function MainLayout({ children }: { children: React.ReactNode }) {
     const { user, isUserLoading } = useUser();
     const auth = useAuth();
+    const [isClient, setIsClient] = useState(false);
     
     useEffect(() => {
-        if (!isUserLoading && !user && auth) {
+        setIsClient(true);
+    }, []);
+
+    useEffect(() => {
+        if (isClient && !isUserLoading && !user && auth) {
             initiateAnonymousSignIn(auth);
         }
-    }, [isUserLoading, user, auth]);
+    }, [isClient, isUserLoading, user, auth]);
 
-    if (isUserLoading || !user) {
+    if (isClient && (isUserLoading || !user)) {
       return (
         <div className="flex h-screen items-center justify-center">
           <Loader2 className="h-12 w-12 animate-spin text-primary" />
@@ -124,7 +129,7 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
         <div className="flex-1 flex flex-col">
           <MobileHeader />
           <SidebarInset className="bg-background flex-1 overflow-auto animate-fade-in">
-            {children}
+            {user ? children : null}
           </SidebarInset>
         </div>
       </div>
