@@ -103,7 +103,7 @@ export default function MoodTrackerPage() {
   }
 
   return (
-    <main className="p-4 sm:p-6 md:p-8">
+    <div className="p-4 sm:p-6 md:p-8">
       <div className="max-w-4xl mx-auto">
         <header className="mb-8 text-center">
             <div className="flex items-center justify-center gap-4">
@@ -205,6 +205,6 @@ export default function MoodTrackerPage() {
           </Card>
         )}
       </div>
-    </main>
+    </div>
   );
 }

@@ -1,3 +1,4 @@
+
 "use client";
 
 import {
@@ -111,7 +112,7 @@ export default function MindfulnessArticlesPage() {
 
 
   return (
-    <main className="p-4 sm:p-6 md:p-8">
+    <div className="p-4 sm:p-6 md:p-8">
       <div className="max-w-4xl mx-auto">
         <header className="mb-8">
           <h1 className="font-headline text-3xl md:text-4xl font-bold text-foreground">
@@ -152,6 +153,6 @@ export default function MindfulnessArticlesPage() {
           })}
         </div>
       </div>
-    </main>
+    </div>
   );
 }

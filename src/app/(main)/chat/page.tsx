@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useRef, useEffect } from "react";
@@ -73,7 +74,7 @@ export default function ChatPage() {
   };
 
   return (
-    <main className="h-[calc(100vh-var(--header-height,0px))] md:h-screen flex flex-col p-0 md:p-4">
+    <div className="h-[calc(100vh-var(--header-height,0px))] md:h-screen flex flex-col p-0 md:p-4">
       <header className="md:hidden p-4 border-b">
          <div className="flex items-center justify-center gap-3">
             <Sparkles className="w-5 h-5 text-primary/70 -rotate-12" />
@@ -170,6 +171,6 @@ export default function ChatPage() {
           </form>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

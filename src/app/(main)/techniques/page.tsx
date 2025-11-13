@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -73,7 +74,7 @@ export default function TechniquesPage() {
   }
 
   return (
-    <main className="p-4 sm:p-6 md:p-8">
+    <div className="p-4 sm:p-6 md:p-8">
       <div className="max-w-4xl mx-auto">
         <header className="mb-8 text-center">
           <div className="flex items-center justify-center gap-4">
@@ -198,6 +199,6 @@ export default function TechniquesPage() {
           </div>
         </section>
       </div>
-    </main>
+    </div>
   );
 }
