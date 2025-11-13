@@ -1,3 +1,4 @@
+
 'use server';
 /**
  * @fileOverview Analyzes user mood from text input and provides personalized relaxation recommendations.
@@ -23,7 +24,7 @@ const AnalyzeUserMoodOutputSchema = z.object({
 });
 export type AnalyzeUserMoodOutput = z.infer<typeof AnalyzeUserMoodOutputSchema>;
 
-export async function analyzeUserMood(input: AnalyzeUserMoodInput): Promise<AnalyzeUserMoodOutput> {
+export async function analyzeUserMood(input: AnalyzeUserMoodInput): Promise<AnalyzeUserMoodOutput | null> {
   return analyzeUserMoodFlow(input);
 }
 
@@ -47,7 +48,7 @@ const analyzeUserMoodFlow = ai.defineFlow(
   {
     name: 'analyzeUserMoodFlow',
     inputSchema: AnalyzeUserMoodInputSchema,
-    outputSchema: AnalyzeUserMoodOutputSchema,
+    outputSchema: z.nullable(AnalyzeUserMoodOutputSchema),
   },
   async input => {
     try {
@@ -58,13 +59,8 @@ const analyzeUserMoodFlow = ai.defineFlow(
       return output;
     } catch (error) {
       console.error('Error in analyzeUserMoodFlow:', error);
-      // Instead of throwing, return a friendly error message to be displayed in the UI.
-      // This makes the app more resilient to temporary service outages.
-      return {
-        mood: 'Analysis Unavailable',
-        recommendation:
-          "I'm sorry, I'm having trouble connecting to my analysis service right now. It might be busy. Please try again in a few moments.",
-      };
+      // Return null to indicate failure, allowing the frontend to handle it.
+      return null;
     }
   }
 );

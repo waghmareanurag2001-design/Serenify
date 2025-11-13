@@ -30,7 +30,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Loader2, Wand2, Lightbulb, Activity, AlertTriangle, Sparkles } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
 import { useUser, useFirestore, addDocumentNonBlocking } from "@/firebase";
-import { collection } from "firebase/firestore";
+import { collection, doc, setDoc } from "firebase/firestore";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { useToast } from "@/hooks/use-toast";
 
@@ -64,13 +64,14 @@ export default function MoodTrackerPage() {
     try {
       const result = await analyzeUserMood({text: values.text});
 
-      if (result.mood === 'Analysis Unavailable') {
+      if (!result || result.mood === 'Analysis Unavailable') {
         toast({
             variant: "destructive",
             title: "Analysis Failed",
-            description: result.recommendation,
+            description: result?.recommendation || "The AI service is currently unavailable. Please try again later.",
         });
         setAnalysis(null);
+        setIsLoading(false);
         return;
       }
 
@@ -97,13 +98,8 @@ export default function MoodTrackerPage() {
         addDocumentNonBlocking(moodEntriesCollectionRef, moodEntryData);
         
         if (downMoods.some(m => moodLower.includes(m))) {
-             addDocumentNonBlocking(collection(firestore, `users/${user.uid}/mood_entries`), { 
-                lastDetectedMood: result.mood,
-                intensity: intensity,
-                note: values.text,
-                timestamp: new Date(),
-                userProfileId: user.uid,
-            });
+             const userProfileRef = doc(firestore, `users/${user.uid}/user_profile/${user.uid}`);
+             setDoc(userProfileRef, { lastDetectedMood: result.mood }, { merge: true });
         }
       }
 
@@ -112,7 +108,7 @@ export default function MoodTrackerPage() {
       toast({
         variant: "destructive",
         title: "Uh oh! Something went wrong.",
-        description: "An unexpected error occurred. Please try again.",
+        description: "An unexpected error occurred while analyzing your mood. Please try again.",
       });
     } finally {
       setIsLoading(false);
