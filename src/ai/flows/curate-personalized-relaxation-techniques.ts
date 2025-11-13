@@ -54,7 +54,23 @@ const curatePersonalizedRelaxationTechniquesFlow = ai.defineFlow(
     outputSchema: CuratePersonalizedRelaxationTechniquesOutputSchema,
   },
   async input => {
-    const {output} = await prompt(input);
-    return output!;
+    try {
+      const {output} = await prompt(input);
+      if (!output) {
+        throw new Error('AI response was empty.');
+      }
+      return output;
+    } catch (error) {
+      console.error('Error in curatePersonalizedRelaxationTechniquesFlow:', error);
+      // Return a default set of techniques as a fallback
+      return {
+        techniques: [
+            "Box Breathing: Inhale for 4s, hold for 4s, exhale for 4s, hold for 4s.",
+            "Take a short 5-minute walk to clear your head.",
+            "Listen to a calming piece of music.",
+            "Write down your thoughts in a journal."
+        ],
+      };
+    }
   }
 );
