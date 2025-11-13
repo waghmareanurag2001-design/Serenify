@@ -52,17 +52,21 @@ export default function ChatPage() {
 
     try {
       const response = await provideAiStressReliefCoaching({ message: input });
-      // The flow now returns a friendly error message on failure, so we can always display the response.
-      const assistantMessage: Message = {
-        role: "assistant",
-        content: response.response,
-      };
-      setMessages((prev) => [...prev, assistantMessage]);
+      
+      if (response && response.response) {
+        const assistantMessage: Message = {
+          role: "assistant",
+          content: response.response,
+        };
+        setMessages((prev) => [...prev, assistantMessage]);
+      } else {
+        throw new Error("AI service is currently unavailable.");
+      }
     } catch (error) {
       console.error("Error with AI response:", error);
        const errorMessage: Message = {
         role: "assistant",
-        content: "I'm sorry, I seem to be having trouble connecting to my thoughts right now. The service may be temporarily unavailable. Please try again in a few moments.",
+        content: "I'm sorry, I'm having a little trouble connecting right now as the AI service seems to be busy. Please try again in a few moments.",
       };
       setMessages((prev) => [...prev, errorMessage]);
     } finally {

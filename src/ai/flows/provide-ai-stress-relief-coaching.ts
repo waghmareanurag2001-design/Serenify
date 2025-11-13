@@ -1,3 +1,4 @@
+
 'use server';
 
 /**
@@ -21,7 +22,7 @@ const ProvideAiStressReliefCoachingOutputSchema = z.object({
 });
 export type ProvideAiStressReliefCoachingOutput = z.infer<typeof ProvideAiStressReliefCoachingOutputSchema>;
 
-export async function provideAiStressReliefCoaching(input: ProvideAiStressReliefCoachingInput): Promise<ProvideAiStressReliefCoachingOutput> {
+export async function provideAiStressReliefCoaching(input: ProvideAiStressReliefCoachingInput): Promise<ProvideAiStressReliefCoachingOutput | null> {
   return provideAiStressReliefCoachingFlow(input);
 }
 
@@ -38,7 +39,7 @@ const provideAiStressReliefCoachingFlow = ai.defineFlow(
   {
     name: 'provideAiStressReliefCoachingFlow',
     inputSchema: ProvideAiStressReliefCoachingInputSchema,
-    outputSchema: ProvideAiStressReliefCoachingOutputSchema,
+    outputSchema: z.nullable(ProvideAiStressReliefCoachingOutputSchema),
   },
   async input => {
     try {
@@ -49,11 +50,8 @@ const provideAiStressReliefCoachingFlow = ai.defineFlow(
       return output;
     } catch (error) {
       console.error('Error in provideAiStressReliefCoachingFlow:', error);
-      // Return a friendly error message to the user instead of throwing
-      return {
-        response:
-          "I'm having a little trouble connecting to my thoughts right now. The service might be busy. Please try again in a moment.",
-      };
+      // Return null to indicate failure, allowing the frontend to handle it.
+      return null;
     }
   }
 );
