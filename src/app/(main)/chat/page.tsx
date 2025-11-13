@@ -60,7 +60,12 @@ export default function ChatPage() {
         };
         setMessages((prev) => [...prev, assistantMessage]);
       } else {
-        throw new Error("AI service is currently unavailable.");
+        // If response is null or empty, show a friendly error message in the chat.
+        const errorMessage: Message = {
+            role: "assistant",
+            content: "I'm having a little trouble connecting to my thoughts right now. The service might be busy. Please try again in a moment.",
+        };
+        setMessages((prev) => [...prev, errorMessage]);
       }
     } catch (error) {
       console.error("Error with AI response:", error);
