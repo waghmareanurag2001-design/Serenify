@@ -50,7 +50,21 @@ const analyzeUserMoodFlow = ai.defineFlow(
     outputSchema: AnalyzeUserMoodOutputSchema,
   },
   async input => {
-    const {output} = await prompt(input);
-    return output!;
+    try {
+      const {output} = await prompt(input);
+      if (!output) {
+        throw new Error('AI response was empty.');
+      }
+      return output;
+    } catch (error) {
+      console.error('Error in analyzeUserMoodFlow:', error);
+      // Instead of throwing, return a friendly error message to be displayed in the UI.
+      // This makes the app more resilient to temporary service outages.
+      return {
+        mood: 'Analysis Unavailable',
+        recommendation:
+          "I'm sorry, I'm having trouble connecting to my analysis service right now. It might be busy. Please try again in a few moments.",
+      };
+    }
   }
 );

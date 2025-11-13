@@ -32,6 +32,7 @@ import { Separator } from "@/components/ui/separator";
 import { useUser, useFirestore, addDocumentNonBlocking } from "@/firebase";
 import { collection } from "firebase/firestore";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { useToast } from "@/hooks/use-toast";
 
 const formSchema = z.object({
   text: z.string().min(10, {
@@ -48,6 +49,7 @@ export default function MoodTrackerPage() {
   const [isLoading, setIsLoading] = useState(false);
   const { user } = useUser();
   const firestore = useFirestore();
+  const { toast } = useToast();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -61,6 +63,17 @@ export default function MoodTrackerPage() {
     setAnalysis(null);
     try {
       const result = await analyzeUserMood({text: values.text});
+
+      if (result.mood === 'Analysis Unavailable') {
+        toast({
+            variant: "destructive",
+            title: "Analysis Failed",
+            description: result.recommendation,
+        });
+        setAnalysis(null);
+        return;
+      }
+
       setAnalysis(result);
 
       if (user && firestore) {
@@ -96,7 +109,11 @@ export default function MoodTrackerPage() {
 
     } catch (error) {
       console.error("Error analyzing mood:", error);
-      // Here you would typically show a toast notification
+      toast({
+        variant: "destructive",
+        title: "Uh oh! Something went wrong.",
+        description: "An unexpected error occurred. Please try again.",
+      });
     } finally {
       setIsLoading(false);
     }
