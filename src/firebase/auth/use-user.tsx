@@ -3,7 +3,6 @@
 import { useState, useEffect } from 'react';
 import { onAuthStateChanged, type User } from 'firebase/auth';
 import { useAuth } from '@/firebase/provider';
-import { initiateAnonymousSignIn } from '../non-blocking-login';
 
 interface UseUserResult {
   user: User | null;
@@ -12,24 +11,24 @@ interface UseUserResult {
 
 export function useUser(): UseUserResult {
   const auth = useAuth();
-  const [user, setUser] = useState<User | null>(auth?.currentUser ?? null);
+  // Initialize user from auth.currentUser but still rely on the listener for the definitive state.
+  const [user, setUser] = useState<User | null>(() => auth?.currentUser ?? null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     if (!auth) {
       setLoading(false);
+      // If auth service is not ready, we are not loading and have no user.
+      if (user !== null) setUser(null); 
       return;
     }
+
+    setLoading(true);
 
     const unsubscribe = onAuthStateChanged(
       auth,
       (user) => {
-        if(user) {
-          setUser(user);
-        } else {
-            // If user is null, try anonymous sign in
-            initiateAnonymousSignIn(auth);
-        }
+        setUser(user); // This will be null if logged out, or a User object if logged in.
         setLoading(false);
       },
       (error) => {
@@ -40,7 +39,7 @@ export function useUser(): UseUserResult {
     );
 
     return () => unsubscribe();
-  }, [auth]);
+  }, [auth, user]); // Depend on auth to re-subscribe if it changes.
 
   return { user, loading };
 }

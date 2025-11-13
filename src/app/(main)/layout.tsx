@@ -23,8 +23,9 @@ import {
 } from "@/components/ui/sidebar";
 import { Button } from "@/components/ui/button";
 import { usePathname, useRouter } from "next/navigation";
-import { useUser } from "@/firebase";
+import { useUser, useAuth, initiateAnonymousSignIn } from "@/firebase";
 import { Loader2 } from "lucide-react";
+import { useEffect } from "react";
 
 function Logo() {
     return (
@@ -99,9 +100,16 @@ function MobileHeader() {
   }
 
 export default function MainLayout({ children }: { children: React.ReactNode }) {
-    const { loading: isUserLoading } = useUser();
+    const { user, isUserLoading } = useUser();
+    const auth = useAuth();
+    
+    useEffect(() => {
+        if (!isUserLoading && !user && auth) {
+            initiateAnonymousSignIn(auth);
+        }
+    }, [isUserLoading, user, auth]);
 
-    if (isUserLoading) {
+    if (isUserLoading || !user) {
       return (
         <div className="flex h-screen items-center justify-center">
           <Loader2 className="h-12 w-12 animate-spin text-primary" />
