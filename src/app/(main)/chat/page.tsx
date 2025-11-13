@@ -52,15 +52,12 @@ export default function ChatPage() {
 
     try {
       const response = await provideAiStressReliefCoaching({ message: input });
-      if (response && response.response) {
-        const assistantMessage: Message = {
-          role: "assistant",
-          content: response.response,
-        };
-        setMessages((prev) => [...prev, assistantMessage]);
-      } else {
-         throw new Error("Received an empty response from the AI.");
-      }
+      // The flow now returns a friendly error message on failure, so we can always display the response.
+      const assistantMessage: Message = {
+        role: "assistant",
+        content: response.response,
+      };
+      setMessages((prev) => [...prev, assistantMessage]);
     } catch (error) {
       console.error("Error with AI response:", error);
        const errorMessage: Message = {
